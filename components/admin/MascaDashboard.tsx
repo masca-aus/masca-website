@@ -2,7 +2,7 @@ import {mayUseCalendar} from "@/features/mediaCalendar/policy";
 import type {CalendarUser} from "@/features/mediaCalendar/types";
 import { AdminLink as Link } from './AdminNavigationContext';
 import { Suspense, type ReactNode } from 'react';
-import { ArrowUpRight, ArrowRight, Building2, Briefcase, CalendarDays, Handshake, ImageIcon, Users, Globe, FilePenLine, ClipboardCheck } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Building2, Briefcase, CalendarDays, Handshake, HeartHandshake, ImageIcon, Users, Globe, FilePenLine, ClipboardCheck } from 'lucide-react';
 import type { PayloadRequest } from 'payload';
 import { mayManagePeople, mayEditArea, contentAreas, isWorkspaceEmail, type ApprovedAccount, type ContentArea, type PermissionArea } from '@/features/access/workspacePolicy';
 import { areaScopes, collectionLink, dashboardContext, orderedAreas, type DashboardContext } from '@/features/dashboard/teamDashboard';
@@ -21,6 +21,7 @@ const tools = {
   events: { name: 'Events', Icon: CalendarDays, description: 'Events and public submissions', action: 'Create event' },
   committee: { name: 'Committee', Icon: Users, description: 'Members, roles and portraits', action: 'Add member' },
   sponsors: { name: 'Sponsors', Icon: Handshake, description: 'Partners and sponsorships', action: 'Add sponsor' },
+  'care-pathways': { name: 'Cares', Icon: HeartHandshake, description: 'Wellbeing, finance, settling-in and academic pathways', action: 'Add section' },
   organisations: { name: 'Organisations', Icon: Building2, description: 'Student organisation directory', action: 'Add organisation' },
   media: { name: 'Media', Icon: ImageIcon, description: 'Images for the website', action: 'Upload image' },
 } satisfies Record<PermissionArea, unknown>;
@@ -80,7 +81,8 @@ export function DashboardContent({ account, context = dashboardContext(account),
   const isAdmin = !account || mayManagePeople(account);
   const published = publishedRows(account, content);
   const calendarVisible = mayUseCalendar(account as CalendarUser, "view");
-  const sections = [{ title: 'Content', areas: areas.filter(area => contentAreas.includes(area as ContentArea)) }, { title: 'Resources', areas: areas.filter(area => !contentAreas.includes(area as ContentArea)) }];
+  const inContent = (area: PermissionArea) => contentAreas.includes(area as ContentArea) || area === 'care-pathways';
+  const sections = [{ title: 'Content', areas: areas.filter(inContent) }, { title: 'Resources', areas: areas.filter(area => !inContent(area)) }];
   return <DashboardTabs key={`${context.branch}:${view}`} initialView={view} branch={context.branch}
     metrics={<>{websiteInsights}{contentMetrics ?? <DashboardContentMetrics rows={published} branch={context.branch} />}</>}
     workspace={<>
