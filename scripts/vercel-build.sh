@@ -1,6 +1,13 @@
 #!/bin/sh
 set -eu
-if [ "${VERCEL_ENV:-}" = "preview" ] && [ "${WORKSPACE_AUTH_ENABLED:-}" != "true" ]; then
+# A branch-scoped preview schema (any WORKSPACE_PREVIEW_SCHEMA other than the two
+# shared ones) is initialised by init-isolated-preview.mts and never runs the
+# production migration step.
+case "${WORKSPACE_PREVIEW_SCHEMA:-}" in
+  ""|cms_auth_preview|cms_calendar_preview) branch_preview=false ;;
+  *) branch_preview=true ;;
+esac
+if [ "${VERCEL_ENV:-}" = "preview" ] && [ "${WORKSPACE_AUTH_ENABLED:-}" != "true" ] && [ "$branch_preview" != "true" ]; then
   echo "Preview builds require isolated Workspace settings; refusing production migration history." >&2
   exit 1
 fi
@@ -16,6 +23,9 @@ if [ "${VERCEL_ENV:-}" != "production" ] && [ "${MEDIA_CALENDAR_ENABLED:-}" = "t
 fi
 if [ "${MEDIA_CALENDAR_ENABLED:-}" = "true" ] && [ "${VERCEL_ENV:-}" != "production" ]; then
   node --experimental-strip-types scripts/init-calendar-preview.mts
+  npm run build
+elif [ "$branch_preview" = "true" ] && [ "${VERCEL_ENV:-}" = "preview" ]; then
+  node --experimental-strip-types scripts/init-isolated-preview.mts
   npm run build
 elif [ "${WORKSPACE_MIGRATION_REHEARSAL:-}" = "true" ] && [ "${VERCEL_ENV:-}" != "production" ]; then
   node scripts/check-workspace-migration.mjs

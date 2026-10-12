@@ -20,6 +20,7 @@ import * as migration_20261003_041050_committee_scope_defaults from './20261003_
 import * as migration_20261003_041100_seed_national_council from './20261003_041100_seed_national_council';
 
 import * as optionalSponsorDate from './20261130_120000_optional_sponsor_date';
+import * as carePathways from './20261012_063405_add_care_pathways';
 
 export const migrations = [
 
@@ -104,4 +105,5 @@ export const migrations = [
   },
   {up:accountPhotos.up,down:accountPhotos.down,name:"20261012_200000_account_photos"},
   { up: optionalSponsorDate.up, down: optionalSponsorDate.down, name: '20261130_120000_optional_sponsor_date' },
+  {up: carePathways.up, down: carePathways.down, name: "20261012_063405_add_care_pathways"},
 ];
