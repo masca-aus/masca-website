@@ -7,7 +7,7 @@
  */
 
 /**
- * These appear as tabs on this section’s own page, like the Healthcare page.
+ * Each tab is a section on this topic’s own page, like the Healthcare page.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "CarePathwaySubsection".
@@ -30,6 +30,40 @@ export type CarePathwaySubsectionLink =
   | {
       label: string;
       url: string;
+      id?: string | null;
+    }[]
+  | null;
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CarePageHelpline".
+ */
+export type CarePageHelpline =
+  | {
+      name: string;
+      category: string;
+      description?: string | null;
+      /**
+       * Shown exactly as typed. Visitors tap it to call.
+       */
+      phone: string;
+      /**
+       * Shows the number in red.
+       */
+      urgent?: boolean | null;
+      id?: string | null;
+    }[]
+  | null;
+/**
+ * States appear on the page in this order.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CarePageState".
+ */
+export type CarePageState =
+  | {
+      state: 'VIC' | 'NSW' | 'QLD' | 'WA' | 'SA' | 'ACT' | 'TAS' | 'NT';
+      instagramUrl?: string | null;
+      whatsappUrl?: string | null;
       id?: string | null;
     }[]
   | null;
@@ -134,8 +168,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'care-page': CarePage;
+  };
+  globalsSelect: {
+    'care-page': CarePageSelect<false> | CarePageSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -165,19 +203,16 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Choose whether you are adding a parent category or a child section. Child sections can be added under an existing parent category.
+ * Categories on the Cares page, and the topics inside each one.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "care-pathways".
  */
 export interface CarePathway {
   id: number;
-  /**
-   * Choose a parent category or a child section beneath an existing category.
-   */
   entryType: 'parent' | 'child';
   /**
-   * The title of this category or section.
+   * Shown on its tile on the Cares page.
    */
   title?: string | null;
   /**
@@ -185,11 +220,15 @@ export interface CarePathway {
    */
   header?: string | null;
   /**
+   * The picture on this category’s card on the Cares page. Leave blank to choose one from the title.
+   */
+  icon?: ('heart' | 'wallet' | 'home' | 'graduation' | 'briefcase' | 'shield' | 'users' | 'compass') | null;
+  /**
    * A short description shown on the Cares page.
    */
   shortDescription?: string | null;
   /**
-   * Choose an existing parent category for this child section.
+   * The category this topic sits under. Change it to move the topic.
    */
   parent?: (number | null) | CarePathway;
   subsections?: CarePathwaySubsection;
@@ -235,10 +274,6 @@ export interface Media {
  */
 export interface Career {
   id: number;
-  /**
-   * The team responsible for this record. Independent of the public event/job location.
-   */
-  owningScope: 'National' | 'QLD' | 'NSW' | 'VIC' | 'ACT' | 'SA' | 'WA' | 'TAS' | 'NT';
   changeRequestStatus?: string | null;
   cmsStatus?:
     | {
@@ -367,56 +402,30 @@ export interface CareerLifecycle {
   createdAt: string;
 }
 /**
- * Approve a MASCA Workspace email, assign access, or suspend an account.
+ * Manage the people who can sign in and update MASCA website content.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: number;
-  /**
-   * National team only. Separate from the public media library.
-   */
-  calendarAccess?:
-    | {
-        [k: string]: unknown;
-      }
-    | unknown[]
-    | string
-    | number
-    | boolean
-    | null;
-  email: string;
-  role: 'administrator' | 'editor';
-  status: 'invited' | 'active' | 'suspended';
-  /**
-   * Personalises the dashboard. Content permissions below control access.
-   */
-  departments?: ('chairs' | 'secretariat' | 'treasury' | 'amplifies' | 'careers' | 'cares' | 'unites')[] | null;
-  /**
-   * Manage all departments and states, including Organisations and Media. Account management remains restricted to administrators.
-   */
-  allContentAccess?: boolean | null;
-  permissions?:
-    | {
-        [k: string]: unknown;
-      }
-    | unknown[]
-    | string
-    | number
-    | boolean
-    | null;
-  grants?:
-    | {
-        area: 'events' | 'careers' | 'committee' | 'sponsors';
-        scope: 'National' | 'QLD' | 'NSW' | 'VIC' | 'ACT' | 'SA' | 'WA' | 'TAS' | 'NT';
-        id?: string | null;
-      }[]
-    | null;
-  googleSubject?: string | null;
-  sessionRevision?: string | null;
   updatedAt: string;
   createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
   collection: 'users';
 }
 /**
@@ -471,10 +480,6 @@ export interface EventLifecycle {
  */
 export interface Event {
   id: number;
-  /**
-   * The team responsible for this record. Independent of the public event/job location.
-   */
-  owningScope: 'National' | 'QLD' | 'NSW' | 'VIC' | 'ACT' | 'SA' | 'WA' | 'TAS' | 'NT';
   changeRequestStatus?: string | null;
   cmsStatus?:
     | {
@@ -536,10 +541,6 @@ export interface Event {
  */
 export interface Committee {
   id: number;
-  /**
-   * The team responsible for this record. Independent of the public event/job location.
-   */
-  owningScope: 'National' | 'QLD' | 'NSW' | 'VIC' | 'ACT' | 'SA' | 'WA' | 'TAS' | 'NT';
   committeePublicationStatus?:
     | {
         [k: string]: unknown;
@@ -595,10 +596,6 @@ export interface Committee {
  */
 export interface Sponsor {
   id: number;
-  /**
-   * The team responsible for this record. Independent of the public event/job location.
-   */
-  owningScope: 'National' | 'QLD' | 'NSW' | 'VIC' | 'ACT' | 'SA' | 'WA' | 'TAS' | 'NT';
   /**
    * Sponsor name — doubles as the logo's alt text.
    */
@@ -712,6 +709,7 @@ export interface CarePathwaysSelect<T extends boolean = true> {
   entryType?: T;
   title?: T;
   header?: T;
+  icon?: T;
   shortDescription?: T;
   parent?: T;
   subsections?: T | CarePathwaySubsectionSelect<T>;
@@ -744,7 +742,6 @@ export interface CarePathwaySubsectionLinkSelect<T extends boolean = true> {
  * via the `definition` "careers_select".
  */
 export interface CareersSelect<T extends boolean = true> {
-  owningScope?: T;
   changeRequestStatus?: T;
   cmsStatus?: T;
   submittedForReview?: T;
@@ -863,24 +860,22 @@ export interface EventLifecycleSelect<T extends boolean = true> {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
-  calendarAccess?: T;
-  email?: T;
-  role?: T;
-  status?: T;
-  departments?: T;
-  allContentAccess?: T;
-  permissions?: T;
-  grants?:
-    | T
-    | {
-        area?: T;
-        scope?: T;
-        id?: T;
-      };
-  googleSubject?: T;
-  sessionRevision?: T;
   updatedAt?: T;
   createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -919,7 +914,6 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "committee_select".
  */
 export interface CommitteeSelect<T extends boolean = true> {
-  owningScope?: T;
   committeePublicationStatus?: T;
   _order?: T;
   name?: T;
@@ -940,7 +934,6 @@ export interface CommitteeSelect<T extends boolean = true> {
  * via the `definition` "sponsors_select".
  */
 export interface SponsorsSelect<T extends boolean = true> {
-  owningScope?: T;
   name?: T;
   date?: T;
   logo?: T;
@@ -952,7 +945,6 @@ export interface SponsorsSelect<T extends boolean = true> {
  * via the `definition` "events_select".
  */
 export interface EventsSelect<T extends boolean = true> {
-  owningScope?: T;
   changeRequestStatus?: T;
   cmsStatus?: T;
   submittedForReview?: T;
@@ -1019,6 +1011,155 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Everything on the public Cares page apart from the categories and topics, which are managed under Cares. Any wording left blank shows the standard text.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "care-page".
+ */
+export interface CarePage {
+  id: number;
+  hero?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    headingHighlight?: string | null;
+    intro?: string | null;
+    primaryButtonLabel?: string | null;
+    secondaryButtonLabel?: string | null;
+    secondaryButtonUrl?: string | null;
+  };
+  /**
+   * The summary search engines and link previews show for the Cares page.
+   */
+  metaDescription?: string | null;
+  helplinesIntro?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    intro?: string | null;
+  };
+  helplines?: CarePageHelpline;
+  /**
+   * The blue banner under the helplines.
+   */
+  offlineCard?: {
+    heading?: string | null;
+    buttonLabel?: string | null;
+    text?: string | null;
+    /**
+     * Where the button leads. Upload the PDF to Media and paste its link, or use a page path.
+     */
+    url?: string | null;
+  };
+  pathwaysIntro?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    intro?: string | null;
+  };
+  topicPageEyebrow?: string | null;
+  statesIntro?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    intro?: string | null;
+  };
+  instagramDescription?: string | null;
+  whatsappDescription?: string | null;
+  states?: CarePageState;
+  closing?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    text?: string | null;
+    buttonLabel?: string | null;
+    buttonUrl?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "care-page_select".
+ */
+export interface CarePageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        headingHighlight?: T;
+        intro?: T;
+        primaryButtonLabel?: T;
+        secondaryButtonLabel?: T;
+        secondaryButtonUrl?: T;
+      };
+  metaDescription?: T;
+  helplinesIntro?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        intro?: T;
+      };
+  helplines?: T | CarePageHelplineSelect<T>;
+  offlineCard?:
+    | T
+    | {
+        heading?: T;
+        buttonLabel?: T;
+        text?: T;
+        url?: T;
+      };
+  pathwaysIntro?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        intro?: T;
+      };
+  topicPageEyebrow?: T;
+  statesIntro?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        intro?: T;
+      };
+  instagramDescription?: T;
+  whatsappDescription?: T;
+  states?: T | CarePageStateSelect<T>;
+  closing?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        text?: T;
+        buttonLabel?: T;
+        buttonUrl?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CarePageHelpline_select".
+ */
+export interface CarePageHelplineSelect<T extends boolean = true> {
+  name?: T;
+  category?: T;
+  description?: T;
+  phone?: T;
+  urgent?: T;
+  id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CarePageState_select".
+ */
+export interface CarePageStateSelect<T extends boolean = true> {
+  state?: T;
+  instagramUrl?: T;
+  whatsappUrl?: T;
+  id?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

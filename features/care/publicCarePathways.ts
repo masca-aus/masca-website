@@ -1,7 +1,10 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
+import { cache } from "react";
 import type { CarePathway } from "@/payload-types";
 import { defaultCarePathways } from "./carePathwayDefaults";
+import { carePathwayIcon, type CarePathwayIcon } from "./carePathwayIcons";
+import { assignCarePathwaySlugs, carePathwayHref } from "./carePathwayLinks";
 
 export type PublicCareSubsection = {
   id: string;
@@ -14,8 +17,11 @@ export type PublicCareSubsection = {
 
 export type PublicCarePathway = {
   id: number;
+  /** URL segment made from the title, unique among its siblings. */
+  slug: string;
   title: string;
   header: string;
+  icon: CarePathwayIcon;
   shortDescription: string;
   children: PublicCarePathway[];
   subsections: PublicCareSubsection[];
@@ -38,8 +44,10 @@ function buildTree(records: CarePathwayRecord[]): PublicCarePathway[] {
   for (const record of records) {
     nodes.set(record.id, {
       id: record.id,
+      slug: "",
       title: record.title ?? "",
       header: record.header ?? "",
+      icon: carePathwayIcon(record.icon, record.title ?? ""),
       shortDescription: record.shortDescription ?? "",
       children: [],
       subsections: (Array.isArray(record.subsections) ? record.subsections : []).map((section, index) => {
@@ -67,7 +75,8 @@ function buildTree(records: CarePathwayRecord[]): PublicCarePathway[] {
     if (!node) continue;
     const parent = nodes.get(relationId(record.parent) ?? -1);
     if (parent) parent.children.push(node);
-    else roots.push(node);
+    // A topic whose category is gone is hidden rather than promoted to a category.
+    else if (record.entryType !== "child") roots.push(node);
   }
 
   const sortNodes = (items: PublicCarePathway[]) => {
@@ -75,6 +84,7 @@ function buildTree(records: CarePathwayRecord[]): PublicCarePathway[] {
     items.forEach((item) => sortNodes(item.children));
   };
   sortNodes(roots);
+  assignCarePathwaySlugs(roots);
   return roots;
 }
 
@@ -82,16 +92,29 @@ function fallbackTree(): PublicCarePathway[] {
   let id = 1;
   const mapNode = (node: (typeof defaultCarePathways)[number]): PublicCarePathway => ({
     id: id++,
+    slug: "",
     title: node.title,
-    header: "",
+    header: node.header ?? "",
+    icon: carePathwayIcon(node.icon, node.title),
     shortDescription: node.shortDescription,
     children: (node.children ?? []).map(mapNode),
-    subsections: [],
+    subsections: (node.subsections ?? []).map((tab, index) => ({
+      id: `fallback-${id}-${index}`,
+      title: tab.title,
+      shortDescription: tab.shortDescription ?? "",
+      detail: tab.detail,
+      image: null,
+      links: [],
+    })),
   });
-  return defaultCarePathways.map(mapNode);
+  const roots = defaultCarePathways.map(mapNode);
+  assignCarePathwaySlugs(roots);
+  return roots;
 }
 
-export async function getPublicCarePathways(): Promise<PublicCarePathway[]> {
+// Cached per request: a pathway page asks for the tree once for its metadata
+// and again for its content, and should only read the CMS once.
+export const getPublicCarePathways = cache(async (): Promise<PublicCarePathway[]> => {
   try {
     const payload = await getPayload({ config });
     const result = await payload.find({
@@ -106,17 +129,23 @@ export async function getPublicCarePathways(): Promise<PublicCarePathway[]> {
   }
 
   return fallbackTree();
+});
+
+/** The topic at /care/<category>/<topic>, with the category it sits under. */
+export async function getPublicCareTopic(
+  categorySlug: string,
+  topicSlug: string,
+): Promise<{ category: PublicCarePathway; topic: PublicCarePathway } | null> {
+  const category = (await getPublicCarePathways()).find((item) => item.slug === categorySlug);
+  const topic = category?.children.find((item) => item.slug === topicSlug);
+  return category && topic ? { category, topic } : null;
 }
 
-export async function getPublicCarePathway(id: number): Promise<PublicCarePathway | null> {
-  const roots = await getPublicCarePathways();
-  const visit = (nodes: PublicCarePathway[]): PublicCarePathway | null => {
-    for (const node of nodes) {
-      if (node.id === id) return node;
-      const child = visit(node.children);
-      if (child) return child;
-    }
-    return null;
-  };
-  return visit(roots);
+/** Where a topic's old /care/pathways/<id> address now lives. */
+export async function getPublicCareTopicHref(id: number): Promise<string | null> {
+  for (const category of await getPublicCarePathways()) {
+    const topic = category.children.find((item) => item.id === id);
+    if (topic) return carePathwayHref(category, topic);
+  }
+  return null;
 }

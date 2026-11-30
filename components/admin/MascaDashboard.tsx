@@ -21,7 +21,7 @@ const tools = {
   events: { name: 'Events', Icon: CalendarDays, description: 'Events and public submissions', action: 'Create event' },
   committee: { name: 'Committee', Icon: Users, description: 'Members, roles and portraits', action: 'Add member' },
   sponsors: { name: 'Sponsors', Icon: Handshake, description: 'Partners and sponsorships', action: 'Add sponsor' },
-  'care-pathways': { name: 'Cares', Icon: HeartHandshake, description: 'Wellbeing, finance, settling-in and academic pathways', action: 'Add section' },
+  'care-pathways': { name: 'Cares', Icon: HeartHandshake, description: 'Categories and topics, plus the Cares page wording, helplines and state links', action: 'Edit Cares page' },
   organisations: { name: 'Organisations', Icon: Building2, description: 'Student organisation directory', action: 'Add organisation' },
   media: { name: 'Media', Icon: ImageIcon, description: 'Images for the website', action: 'Upload image' },
 } satisfies Record<PermissionArea, unknown>;
@@ -70,7 +70,7 @@ function ContentRow({ area, account, context }: { area: PermissionArea; account?
   const scoped = contentAreas.includes(area as ContentArea);
   const editable = !account || (scoped ? areaScopes(account, area as ContentArea, context.branch).length > 0 : mayEditArea(account, area));
   const href = collectionLink(area, scoped && context.branch !== 'all' ? { owningScope: { equals: context.branch } } : undefined);
-  const createHref = `/admin/collections/${area}/create${scoped && context.branch !== 'all' ? `?branch=${context.branch}` : ''}`;
+  const createHref = area === 'care-pathways' ? '/admin/globals/care-page' : `/admin/collections/${area}/create${scoped && context.branch !== 'all' ? `?branch=${context.branch}` : ''}`;
   return <div className="masca-dashboard__content-row"><span className="masca-dashboard__content-icon" data-area={area}><Icon size={21} aria-hidden="true" /></span><div className="masca-dashboard__content-label"><h3><Link href={href}>{name}</Link></h3><p>{description}</p></div><div className="masca-dashboard__row-actions"><Link className="masca-dashboard__manage" href={href}>{editable ? 'Manage' : 'Browse'}</Link>{editable && <Link className="masca-dashboard__add" href={createHref}>{action}</Link>}</div></div>;
 }
 

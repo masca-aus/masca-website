@@ -1,3 +1,5 @@
+import { DocumentBackLink as DocumentBackLink_b7eb021eac5b101e7ce71970147e89df } from '../../../components/admin/DocumentBackLink'
+import { CaresBoard as CaresBoard_42d56175e108a4f8e8001a9e40dac04d } from '../../../components/admin/cares/CaresBoard'
 import { CMSStatusHeading as CMSStatusHeading_f45eec8b84c53ac532890f2ee67945df } from '../../../components/admin/CMSStatusHeading'
 import { CareerCMSStatusCell as CareerCMSStatusCell_7b142bce0343383e5a0dfdc8f07ad33f } from '../../../components/admin/CMSStatusCell'
 import { CareerEditorHeader as CareerEditorHeader_57c74453f1f49818c0cb8c1e92524236 } from '../../../components/admin/CareerEditor'
@@ -8,7 +10,6 @@ import { CareerEditorFooter as CareerEditorFooter_57c74453f1f49818c0cb8c1e925242
 import { CareerPublicationStatusCell as CareerPublicationStatusCell_f07b37ac41f692f48fee9d222ed514bf } from '../../../components/admin/CareerStatusCell'
 import { LifecycleEmptyState as LifecycleEmptyState_42d71d9f34a8cf4069fbd1a94b7c2615 } from '../../../components/admin/LifecycleEmptyState'
 import { CareerListTools as CareerListTools_425c2154b5081b2b75b2a41486007d14 } from '../../../components/admin/CareerListTools'
-import { DocumentBackLink as DocumentBackLink_b7eb021eac5b101e7ce71970147e89df } from '../../../components/admin/DocumentBackLink'
 import { CareerPublishControl as CareerPublishControl_57c74453f1f49818c0cb8c1e92524236 } from '../../../components/admin/CareerEditor'
 import { CareerSaveControl as CareerSaveControl_57c74453f1f49818c0cb8c1e92524236 } from '../../../components/admin/CareerEditor'
 import { CareerEditorView as CareerEditorView_57c74453f1f49818c0cb8c1e92524236 } from '../../../components/admin/CareerEditor'
@@ -61,6 +62,8 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/components/admin/DocumentBackLink#DocumentBackLink": DocumentBackLink_b7eb021eac5b101e7ce71970147e89df,
+  "/components/admin/cares/CaresBoard#CaresBoard": CaresBoard_42d56175e108a4f8e8001a9e40dac04d,
   "/components/admin/CMSStatusHeading#CMSStatusHeading": CMSStatusHeading_f45eec8b84c53ac532890f2ee67945df,
   "/components/admin/CMSStatusCell#CareerCMSStatusCell": CareerCMSStatusCell_7b142bce0343383e5a0dfdc8f07ad33f,
   "/components/admin/CareerEditor#CareerEditorHeader": CareerEditorHeader_57c74453f1f49818c0cb8c1e92524236,
@@ -71,7 +74,6 @@ export const importMap = {
   "/components/admin/CareerStatusCell#CareerPublicationStatusCell": CareerPublicationStatusCell_f07b37ac41f692f48fee9d222ed514bf,
   "/components/admin/LifecycleEmptyState#LifecycleEmptyState": LifecycleEmptyState_42d71d9f34a8cf4069fbd1a94b7c2615,
   "/components/admin/CareerListTools#CareerListTools": CareerListTools_425c2154b5081b2b75b2a41486007d14,
-  "/components/admin/DocumentBackLink#DocumentBackLink": DocumentBackLink_b7eb021eac5b101e7ce71970147e89df,
   "/components/admin/CareerEditor#CareerPublishControl": CareerPublishControl_57c74453f1f49818c0cb8c1e92524236,
   "/components/admin/CareerEditor#CareerSaveControl": CareerSaveControl_57c74453f1f49818c0cb8c1e92524236,
   "/components/admin/CareerEditor#CareerEditorView": CareerEditorView_57c74453f1f49818c0cb8c1e92524236,

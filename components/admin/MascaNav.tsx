@@ -6,7 +6,7 @@ import type {CalendarUser} from "@/features/mediaCalendar/types";
 import { NavToggler, useNav, useAuth } from "@payloadcms/ui";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
-import { BriefcaseBusiness, CalendarDays, Handshake, HeartHandshake, House, Images, Building2, Users, UserRound, PanelLeftClose, PanelLeftOpen, ShieldCheck, LogOut, type LucideIcon } from "lucide-react";
+import { BriefcaseBusiness, CalendarDays, Handshake, HeartHandshake, House, LifeBuoy, Images, Building2, Users, UserRound, PanelLeftClose, PanelLeftOpen, ShieldCheck, LogOut, type LucideIcon } from "lucide-react";
 
 import { version } from "@/package.json";
 
@@ -14,12 +14,13 @@ import { AdminLink as Link } from "./AdminNavigationContext";
 import { MascaMark } from "./MascaBrand";
 import { ThemeToggle } from "./ThemeToggle";
 
-const groups: { label: string; items: { slug: string; label: string; icon: LucideIcon; color: string; href?: string }[] }[] = [
+const groups: { label: string; items: { slug: string; global?: boolean; label: string; icon: LucideIcon; color: string; href?: string }[] }[] = [
   { label: "Content", items: [
     { slug: "careers", label: "Careers", icon: BriefcaseBusiness, color: "#ffcc00" },
     { slug: "events", label: "Events", icon: CalendarDays, color: "#ef476f" },
     { slug: "media-calendar", label: "Media calendar", icon: CalendarDays, color: "#b7b1eb", href: "/admin/media-calendar" },
     { slug: "care-pathways", label: "Cares", icon: HeartHandshake, color: "#83c9b5" },
+    { slug: "care-page", global: true, label: "Cares page", icon: LifeBuoy, color: "#83c9b5" },
     { slug: "committee", label: "Committee", icon: Users, color: "#9bdd9b" },
     { slug: "sponsors", label: "Sponsors", icon: Handshake, color: "#86b8ef" },
   ] },
@@ -29,7 +30,7 @@ const groups: { label: string; items: { slug: string; label: string; icon: Lucid
   ] },
 ];
 
-export function MascaNav({ visibleEntities }: { visibleEntities: { collections: string[] } }) {
+export function MascaNav({ visibleEntities }: { visibleEntities: { collections: string[]; globals?: string[] } }) {
   const pathname = usePathname();
   const {user} = useAuth();
   const { navOpen, navRef, hydrated, shouldAnimate, setNavOpen } = useNav();
@@ -61,11 +62,11 @@ export function MascaNav({ visibleEntities }: { visibleEntities: { collections: 
         <nav aria-label="CMS navigation" className="masca-nav__links">
           {<Link restoreContext href="/admin" aria-current={dashboard ? "page" : undefined} className="masca-nav__link"><span className="masca-nav__icon"><House size={18} /></span>Dashboard</Link>}
           {groups.map(group => {
-            const items = group.items.filter(item => item.slug === "media-calendar" ? mayUseCalendar(user as unknown as CalendarUser, "view") : visibleEntities.collections.includes(item.slug));
+            const items = group.items.filter(item => item.slug === "media-calendar" ? mayUseCalendar(user as unknown as CalendarUser, "view") : (item.global ? visibleEntities.globals ?? [] : visibleEntities.collections).includes(item.slug));
             return items.length ? <section key={group.label} aria-label={group.label}>
               <h2>{group.label}</h2>
-              {items.map(({ slug, label, icon: Icon, color, href: destination }) => {
-                const href = destination ?? `/admin/collections/${slug}`;
+              {items.map(({ slug, global, label, icon: Icon, color, href: destination }) => {
+                const href = destination ?? `/admin/${global ? "globals" : "collections"}/${slug}`;
                 const active = pathname === href || pathname.startsWith(`${href}/`);
                 return <Link restoreContext={!destination} key={slug} href={href} className="masca-nav__link" aria-current={active ? "page" : undefined} style={{ "--section-accent": color } as CSSProperties}><span className="masca-nav__icon"><Icon size={18} /></span>{label}</Link>;
               })}

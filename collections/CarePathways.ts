@@ -1,9 +1,10 @@
 import { revalidatePath } from "next/cache.js";
-import type { Access, CollectionConfig } from "payload";
+import { APIError, type Access, type CollectionConfig } from "payload";
 import {
   mayManageSharedContent,
   type ApprovedAccount,
 } from "../features/access/workspacePolicy.ts";
+import { CARE_PATHWAY_ICONS } from "../features/care/carePathwayIcons.ts";
 
 const authenticated: Access = ({ req }) =>
   process.env.WORKSPACE_AUTH_ENABLED === "true"
@@ -12,15 +13,15 @@ const authenticated: Access = ({ req }) =>
 
 export const CarePathways: CollectionConfig = {
   slug: "care-pathways",
-  labels: { singular: "Care section", plural: "Cares" },
+  labels: { singular: "Cares item", plural: "Cares" },
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "entryType", "parent"],
-    description:
-      "Choose whether you are adding a parent category or a child section. Child sections can be added under an existing parent category.",
+    description: "Categories on the Cares page, and the topics inside each one.",
     hideAPIURL: true,
     components: {
-      beforeList: ["/components/admin/DocumentBackLink#CollectionBackLink"],
+      // Cares → category tiles → topic tiles, instead of one flat table.
+      views: { list: { Component: "/components/admin/cares/CaresBoard#CaresBoard" } },
       edit: {
         beforeDocumentControls: ["/components/admin/DocumentBackLink#DocumentBackLink"],
       },
@@ -36,17 +37,16 @@ export const CarePathways: CollectionConfig = {
   fields: [
     {
       name: "entryType",
-      label: "What would you like to add?",
+      label: "Kind",
       type: "select",
       required: true,
+      // The Cares board sets this from where "Add" was pressed, so editors never pick it.
+      defaultValue: "parent",
       options: [
-        { label: "Parent category", value: "parent" },
-        { label: "Child section", value: "child" },
+        { label: "Category", value: "parent" },
+        { label: "Topic", value: "child" },
       ],
-      admin: {
-        position: "main",
-        description: "Choose a parent category or a child section beneath an existing category.",
-      },
+      admin: { hidden: true },
     },
     {
       name: "title",
@@ -55,7 +55,7 @@ export const CarePathways: CollectionConfig = {
       maxLength: 90,
       admin: {
         condition: (_, siblingData) => siblingData.entryType === "parent" || siblingData.entryType === "child",
-        description: "The title of this category or section.",
+        description: "Shown on its tile on the Cares page.",
       },
     },
     {
@@ -70,6 +70,16 @@ export const CarePathways: CollectionConfig = {
       },
     },
     {
+      name: "icon",
+      label: "Icon",
+      type: "select",
+      options: CARE_PATHWAY_ICONS.map(({ label, value }) => ({ label, value })),
+      admin: {
+        condition: (_, siblingData) => siblingData.entryType === "parent",
+        description: "The picture on this category’s card on the Cares page. Leave blank to choose one from the title.",
+      },
+    },
+    {
       name: "shortDescription",
       type: "textarea",
       required: true,
@@ -81,24 +91,25 @@ export const CarePathways: CollectionConfig = {
     },
     {
       name: "parent",
+      label: "Category",
       type: "relationship",
       relationTo: "care-pathways",
       required: true,
       filterOptions: { entryType: { equals: "parent" } },
       admin: {
         condition: (_, siblingData) => siblingData.entryType === "child",
-        description: "Choose an existing parent category for this child section.",
+        description: "The category this topic sits under. Change it to move the topic.",
       },
     },
     {
       name: "subsections",
-      label: "Subsections on this page",
+      label: "Tabs on this topic’s page",
       type: "array",
       interfaceName: "CarePathwaySubsection",
-      labels: { singular: "Subsection", plural: "Subsections" },
+      labels: { singular: "Tab", plural: "Tabs" },
       admin: {
         condition: (_, siblingData) => siblingData.entryType === "child",
-        description: "These appear as tabs on this section’s own page, like the Healthcare page.",
+        description: "Each tab is a section on this topic’s own page, like the Healthcare page.",
       },
       fields: [
         { name: "title", type: "text", required: true, maxLength: 90 },
@@ -126,89 +137,74 @@ export const CarePathways: CollectionConfig = {
     },
   ],
   hooks: {
-    beforeChange: [async ({ data, originalDoc, req }) => {
-      const rawType = Object.prototype.hasOwnProperty.call(data, "entryType")
-        ? data.entryType
-        : originalDoc?.entryType;
-      if (rawType !== "parent" && rawType !== "child") {
-        throw new Error("Choose whether this item is a parent category or a child section.");
+    beforeDelete: [async ({ id, req }) => {
+      // Topics would otherwise lose their category and surface as categories.
+      const topics = await req.payload.count({
+        collection: "care-pathways",
+        where: { parent: { equals: id } },
+        overrideAccess: true,
+        req,
+      });
+      if (topics.totalDocs) {
+        throw new APIError(
+          `This category still has ${topics.totalDocs} topic${topics.totalDocs === 1 ? "" : "s"}. Move or delete them first.`,
+          400,
+          undefined,
+          true,
+        );
       }
-      const rawParent = Object.prototype.hasOwnProperty.call(data, "parent")
-        ? data.parent
-        : originalDoc?.parent;
-      if (rawType === "parent") {
+    }],
+    beforeChange: [async ({ data, originalDoc, req }) => {
+      // Two levels only: categories have no parent, topics sit under a category.
+      const fail = (message: string) => new APIError(message, 400, undefined, true);
+      const kind = "entryType" in data ? data.entryType : originalDoc?.entryType;
+      if (kind !== "parent" && kind !== "child") throw fail("Add this from the Cares board as a category or a topic.");
+      if (kind === "parent") {
         data.parent = null;
         return data;
       }
-      if (rawParent === null || rawParent === undefined || rawParent === "") {
-        throw new Error("Choose an existing parent category for this child section.");
-      }
+      const rawParent = "parent" in data ? data.parent : originalDoc?.parent;
       const parentId =
         typeof rawParent === "number"
           ? rawParent
-          : rawParent && typeof rawParent === "object" && "id" in rawParent && typeof rawParent.id === "number"
+          : rawParent && typeof rawParent === "object" && typeof rawParent.id === "number"
             ? rawParent.id
             : null;
-      if (!parentId) throw new Error("Choose an existing parent category for this child section.");
-      const selectedParent = await req.payload.findByID({
+      if (!parentId) throw fail("Choose the category this topic sits under.");
+      const category = await req.payload.findByID({
         collection: "care-pathways",
         id: parentId,
         depth: 0,
         overrideAccess: true,
+        disableErrors: true,
+        req,
       });
-      if (selectedParent.entryType !== "parent") {
-        throw new Error("Child sections can only be added beneath a parent category.");
-      }
-      const recordId = typeof originalDoc?.id === "number" ? originalDoc.id : undefined;
-      if (recordId && originalDoc?.entryType === "parent") {
-        const existingChildren = await req.payload.find({
+      if (category?.entryType !== "parent") throw fail("Topics can only sit under a category.");
+      if (originalDoc?.entryType === "parent") {
+        const topics = await req.payload.count({
           collection: "care-pathways",
-          where: { parent: { equals: recordId } },
-          limit: 1,
-          depth: 0,
+          where: { parent: { equals: originalDoc.id } },
           overrideAccess: true,
+          req,
         });
-        if (existingChildren.docs.length) {
-          throw new Error("A parent category with child sections cannot be changed to a child section.");
-        }
+        if (topics.totalDocs) throw fail("A category that has topics cannot become a topic.");
       }
-      let current: number | null = parentId;
-      const visited = new Set<number>(typeof originalDoc?.id === "number" ? [originalDoc.id] : []);
-      for (let depth = 0; current && depth < 100; depth += 1) {
-        if (visited.has(current)) {
-          throw new Error("Choose a parent that is not this section or one of its descendants.");
-        }
-        visited.add(current);
-        const ancestor = await req.payload.findByID({
-          collection: "care-pathways",
-          id: current,
-          depth: 0,
-          overrideAccess: true,
-        });
-        const parent = ancestor.parent;
-        current =
-          typeof parent === "number"
-            ? parent
-            : parent && typeof parent === "object" && "id" in parent && typeof parent.id === "number"
-              ? parent.id
-              : null;
-      }
-      if (current) throw new Error("Cares sections cannot be nested more than 100 levels deep.");
       return data;
     }],
     afterChange: [({ doc }) => {
-      for (const path of ["/care", `/care/pathways/${doc.id}`]) {
-        try {
-          revalidatePath(path);
-        } catch {
-          // Payload scripts and migrations run outside a Next.js request.
-        }
+      try {
+        revalidatePath("/care");
+        // Topic addresses come from titles, so a rename can move any of them.
+        revalidatePath("/care/[category]/[topic]", "page");
+      } catch {
+        // Payload scripts and migrations run outside a Next.js request.
       }
       return doc;
     }],
     afterDelete: [({ doc }) => {
       try {
         revalidatePath("/care");
+        revalidatePath("/care/[category]/[topic]", "page");
       } catch {
         // Payload scripts and migrations run outside a Next.js request.
       }

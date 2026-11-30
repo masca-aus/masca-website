@@ -26,6 +26,8 @@ import * as migration_20261012_081627_remove_care_pathway_sort_order from './202
 import * as migration_20261012_093000_care_pathway_parent_child_type from './20261012_093000_care_pathway_parent_child_type';
 import * as migration_20261012_110000_add_care_pathway_subsections from './20261012_110000_add_care_pathway_subsections';
 import * as migration_20261012_120000_add_care_pathway_header from './20261012_120000_add_care_pathway_header';
+import * as migration_20261201_090000_care_page_content from './20261201_090000_care_page_content';
+import * as migration_20261201_100000_seed_care_content from './20261201_100000_seed_care_content';
 
 export const migrations = [
 
@@ -139,5 +141,15 @@ export const migrations = [
     up: migration_20261012_120000_add_care_pathway_header.up,
     down: migration_20261012_120000_add_care_pathway_header.down,
     name: '20261012_120000_add_care_pathway_header'
+  },
+  {
+    up: migration_20261201_090000_care_page_content.up,
+    down: migration_20261201_090000_care_page_content.down,
+    name: '20261201_090000_care_page_content'
+  },
+  {
+    up: migration_20261201_100000_seed_care_content.up,
+    down: migration_20261201_100000_seed_care_content.down,
+    name: '20261201_100000_seed_care_content'
   },
 ];

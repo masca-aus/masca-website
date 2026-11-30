@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
 
 import Button from "@/components/Button";
+import { getPublicCarePage } from "@/features/care/publicCarePage";
 import { getPublicCarePathways } from "@/features/care/publicCarePathways";
 import { pageMetadata } from "@/utils/seo";
+import CareHelplines from "./CareHelplines";
 import CarePathways from "./CarePathways";
 import FindNextStepButton from "./FindNextStepButton";
+import StateCommunities from "./StateCommunities";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Cares",
-  description:
-    "Resources, support and community for Malaysian students settling into life in Australia.",
-  path: "/care",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const { metaDescription } = await getPublicCarePage();
+  return pageMetadata({ title: "Cares", description: metaDescription, path: "/care" });
+}
 
 export default async function MascaCaresPage() {
-  const pathways = await getPublicCarePathways();
+  const [pathways, page] = await Promise.all([getPublicCarePathways(), getPublicCarePage()]);
+  const { hero, closing } = page;
 
   return (
     <main id="main" className="overflow-hidden bg-white">
@@ -25,91 +27,36 @@ export default async function MascaCaresPage() {
 
         <div className="container relative">
           <div className="max-w-4xl">
-            <span className="eyebrow text-yellow-500">MASCA CARES &middot; WELFARE &middot; SUPPORT &middot; COMMUNITY</span>
+            <span className="eyebrow text-yellow-500">{hero.eyebrow}</span>
             <h1 className="mt-6 text-5xl leading-[0.98] text-white sm:text-6xl lg:text-7xl">
-              Life in Australia, made a little <span className="font-accent font-normal text-yellow-500">easier.</span>
+              {hero.heading} <span className="font-accent font-normal text-yellow-500">{hero.headingHighlight}</span>
             </h1>
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-blue-100 md:text-xl">
-              From wellbeing and finances to academics and settling into life in Australia, find the resources, support and contacts you need &mdash; with your Malaysian student community behind you.
-            </p>
+            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-blue-100 md:text-xl">{hero.intro}</p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <FindNextStepButton />
-              <Button href="/contact" variant="outlineLight">
-                Talk to MASCA
+              <FindNextStepButton label={hero.primaryButtonLabel} />
+              <Button href={hero.secondaryButtonUrl} variant="outlineLight">
+                {hero.secondaryButtonLabel}
               </Button>
             </div>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="helplines-heading" className="bg-blue-50">
-        <div className="container section-pad">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="eyebrow text-red-600">save these contacts</span>
-            <h2 id="helplines-heading" className="mt-4 text-blue-600">Help is one call away.</h2>
-            <p className="mt-5 text-gray-700">Keep these trusted contacts close.</p>
-          </div>
+      <CareHelplines intro={page.helplinesIntro} helplines={page.helplines} offlineCard={page.offlineCard} />
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            <article className="rounded-xl border border-blue-100 bg-white p-6 shadow-sm md:p-7">
-              <span className="eyebrow text-blue-600">crisis support</span>
-              <h3 className="mt-3 font-secondary text-2xl font-bold text-blue-600">Lifeline Australia</h3>
-              <p className="mt-3 min-h-16 leading-relaxed text-gray-700">Confidential crisis support, available 24/7.</p>
-              <div className="mt-5 flex flex-col items-center text-center">
-                <a className="text-2xl font-bold text-blue-600 underline decoration-yellow-500 decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600" href="tel:131114">13 11 14</a>
-                <a href="/contacts/lifeline-australia-131114.vcf" download className="mt-3 inline-flex min-h-10 items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-bold text-blue-600 transition hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Add To Contact</a>
-              </div>
-            </article>
+      <CarePathways intro={page.pathwaysIntro} pathways={pathways} />
 
-            <article className="rounded-xl border border-red-100 bg-white p-6 shadow-sm md:p-7">
-              <span className="eyebrow text-red-600">immediate danger</span>
-              <h3 className="mt-3 font-secondary text-2xl font-bold text-blue-600">Emergency</h3>
-              <p className="mt-3 min-h-16 leading-relaxed text-gray-700">
-                Call for police, fire or ambulance in a life-threatening emergency.
-              </p>
-              <div className="mt-5 flex flex-col items-center text-center">
-                <a className="text-2xl font-bold text-red-600 underline decoration-yellow-500 decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600" href="tel:000">000</a>
-                <a href="/contacts/triple-zero.vcf" download className="mt-3 inline-flex min-h-10 items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-bold text-blue-600 transition hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Add To Contact</a>
-              </div>
-            </article>
+      <StateCommunities intro={page.statesIntro} states={page.states} descriptions={page.communities} />
 
-            <article className="rounded-xl border border-blue-100 bg-white p-6 shadow-sm md:p-7">
-              <span className="eyebrow text-blue-600">student support</span>
-              <h3 className="mt-3 font-secondary text-2xl font-bold text-blue-600">Education Malaysia Australia</h3>
-              <p className="mt-3 min-h-16 leading-relaxed text-gray-700">
-                Contact EMA for support and enquiries for Malaysian students in Australia.
-              </p>
-              <div className="mt-5 flex flex-col items-center text-center">
-                <a className="text-xl font-bold text-blue-600 underline decoration-yellow-500 decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600" href="tel:+61293277565">+61 2 9327 7565</a>
-                <a href="/contacts/education-malaysia-australia-7565.vcf" download className="mt-3 inline-flex min-h-10 items-center justify-center rounded-lg border border-blue-600 px-4 py-2 text-sm font-bold text-blue-600 transition hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Add To Contact</a>
-              </div>
-            </article>
-          </div>
-
-          <div className="mt-8 flex flex-col items-center gap-4 rounded-xl bg-blue-600 px-6 py-8 text-center text-white md:flex-row md:justify-between md:px-9 md:text-left">
-            <div>
-              <h3 className="font-secondary text-2xl font-bold text-white">Keep help close, even offline.</h3>
-              <p className="mt-2 max-w-2xl text-blue-100">Download the emergency numbers card so these contacts are there when you need them, even without internet.</p>
-            </div>
-            <Button href="/care-emergency-numbers.pdf" variant="accent" className="shrink-0" target="_blank" rel="noopener">
-              Download PDF
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <CarePathways pathways={pathways} />
-
-      <section id="quick-support" className="bg-blue-50">
-        <div className="container section-pad">
+      {/* Shares the state section's background, so it only needs bottom spacing. */}
+      <section id="quick-support" aria-labelledby="quick-support-heading" className="bg-blue-50">
+        <div className="container pb-20 md:pb-28 lg:pb-32">
           <div className="rounded-xl bg-blue-600 px-7 py-10 text-center shadow-brand md:px-12 md:py-14">
-            <span className="eyebrow text-yellow-500">still unsure?</span>
-            <h2 className="mx-auto mt-4 max-w-3xl text-white">Begin with one conversation.</h2>
-            <p className="mx-auto mt-5 max-w-2xl text-blue-100">
-              Tell us where you are and what you need. We&apos;ll help you find the right place to start.
-            </p>
-            <Button href="/contact" variant="accent" className="mt-8">
-              Talk to MASCA <span aria-hidden>&rarr;</span>
+            <span className="eyebrow text-yellow-500">{closing.eyebrow}</span>
+            <h2 id="quick-support-heading" className="mx-auto mt-4 max-w-3xl text-white">{closing.heading}</h2>
+            <p className="mx-auto mt-5 max-w-2xl text-blue-100">{closing.text}</p>
+            <Button href={closing.buttonUrl} variant="accent" className="mt-8">
+              {closing.buttonLabel} <span aria-hidden>&rarr;</span>
             </Button>
           </div>
         </div>

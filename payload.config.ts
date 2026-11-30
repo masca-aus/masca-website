@@ -23,6 +23,7 @@ import { EventLifecycle } from "./collections/EventLifecycle.ts";
 import { Careers } from "./collections/Careers.ts";
 import { CareerLifecycle } from "./collections/CareerLifecycle.ts";
 import { CarePathways } from "./collections/CarePathways.ts";
+import { CarePage } from "./globals/CarePage.ts";
 import { Events } from "./collections/Events.ts";
 import { COMMITTEE_DEPARTMENT_OPTIONS } from "./utils/committeeDepartments.js";
 import { editorSection } from "./utils/editorSection.ts";
@@ -167,6 +168,7 @@ export default buildConfig({
       baseDir: dirname,
     },
   },
+  globals: [CarePage],
   collections: process.env.WORKSPACE_AUTH_ENABLED === "true" ? configureWorkspace(workspaceCollections()) : workspaceCollections(),
   /* Collections are declared below to share the existing public configuration. */
   db: postgresAdapter({

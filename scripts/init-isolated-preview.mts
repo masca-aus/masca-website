@@ -2,6 +2,7 @@
 // preview's CMS schema to the live public collection tables.
 import pg from "pg";
 import { defaultCarePathways } from "../features/care/carePathwayDefaults.ts";
+import { seedCareContent } from "../features/care/seedCareContent.ts";
 
 const schema = process.env.WORKSPACE_PREVIEW_SCHEMA;
 if (
@@ -181,6 +182,7 @@ try {
     };
     await seedChildren(defaultCarePathways);
   }
+  await seedCareContent({ payload });
 
   const access = new pg.Client({ connectionString: process.env.DATABASE_URI });
   await access.connect();
