@@ -543,9 +543,9 @@ export interface Sponsor {
    */
   name: string;
   /**
-   * When they came on board — newest sponsors lead the marquee.
+   * Optional. Add the partnership start date if known.
    */
-  date: string;
+  date?: string | null;
   /**
    * Choose an existing logo or upload an image. Large JPEG and PNG images are automatically compressed. A transparent background works best.
    */

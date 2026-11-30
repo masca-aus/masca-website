@@ -19,6 +19,8 @@ import * as migration_20261003_041014_committee_drafts from './20261003_041014_c
 import * as migration_20261003_041050_committee_scope_defaults from './20261003_041050_committee_scope_defaults';
 import * as migration_20261003_041100_seed_national_council from './20261003_041100_seed_national_council';
 
+import * as optionalSponsorDate from './20261130_120000_optional_sponsor_date';
+
 export const migrations = [
 
   {
@@ -101,4 +103,5 @@ export const migrations = [
     name: '20261008_033000_account_departments',
   },
   {up:accountPhotos.up,down:accountPhotos.down,name:"20261012_200000_account_photos"},
+  { up: optionalSponsorDate.up, down: optionalSponsorDate.down, name: '20261130_120000_optional_sponsor_date' },
 ];

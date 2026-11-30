@@ -1,8 +1,9 @@
 import { describe,expect,it } from 'vitest';
 import { sponsorStepErrors,sponsorFieldStep } from '@/features/sponsors/sponsorEditor';
 describe('sponsor editor steps',()=>{
- it('requires a name and valid date before leaving details',()=>{
-  expect(sponsorStepErrors({},0)).toEqual(expect.objectContaining({name:expect.any(String),date:expect.any(String)}));
+ it('requires a name and validates the date only when supplied',()=>{
+  expect(sponsorStepErrors({},0)).toEqual({name:expect.any(String)});
+  for (const date of [undefined, null, '']) expect(sponsorStepErrors({name:'Partner',date},0)).toEqual({});
   expect(sponsorStepErrors({name:'Partner',date:'bad'},0)).toHaveProperty('date');
   expect(sponsorStepErrors({name:'Partner',date:'2026-09-17T00:00:00.000Z'},0)).toEqual({});
  });

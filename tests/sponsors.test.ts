@@ -28,14 +28,14 @@ const getField = async (name: string) => {
 };
 
 describe("sponsors collection (Payload-served marquee)", () => {
-  it("mirrors the sponsor shape: required name and date", async () => {
+  it("requires a name and accepts an optional start date", async () => {
     const name = await getField("name");
     expect(name.type).toBe("text");
     expect("required" in name && name.required, "name required").toBe(true);
 
     const date = await getField("date");
     expect(date.type).toBe("date");
-    expect("required" in date && date.required, "date required").toBe(true);
+    expect("required" in date && date.required).toBeFalsy();
   });
 
   it("relates the logo to the Media collection and requires it", async () => {
@@ -93,6 +93,10 @@ describe("toSponsor (Payload doc → marquee shape)", () => {
       date: "2026-07-01T00:00:00.000Z",
       img: "https://test-project.storage.supabase.co/storage/v1/object/public/media/teh-tarik.png",
     });
+  });
+
+  it("keeps undated sponsors in the marquee", () => {
+    expect(toSponsor({ ...doc, date: null })).toMatchObject({ name: doc.name, date: null });
   });
 
   it("degrades to an empty img rather than crashing when the logo is unpopulated", () => {

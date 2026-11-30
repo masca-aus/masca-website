@@ -15,7 +15,7 @@ import type { Sponsor as SponsorDoc } from "@/payload-types"
 export type Sponsor = {
   id: string
   name: string
-  date: string
+  date: string | null
   img: string
 }
 
@@ -44,7 +44,7 @@ export function toSponsor(doc: SponsorDoc): Sponsor {
   return {
     id: String(doc.id),
     name: doc.name,
-    date: doc.date,
+    date: doc.date ?? null,
     img: logo?.url ?? "",
   }
 }

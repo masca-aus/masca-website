@@ -500,10 +500,8 @@ function workspaceCollections(): import("payload").CollectionConfig[] { return [
         {
           name: "date",
           type: "date",
-          required: true,
           admin: {
-            description:
-            "When they came on board — newest sponsors lead the marquee.",
+            description: "Optional. Add the partnership start date if known.",
           },
         },
         editorSection({
