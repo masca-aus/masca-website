@@ -7,6 +7,33 @@
  */
 
 /**
+ * These appear as tabs on this section’s own page, like the Healthcare page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CarePathwaySubsection".
+ */
+export type CarePathwaySubsection =
+  | {
+      title: string;
+      shortDescription?: string | null;
+      detail?: string | null;
+      image?: (number | null) | Media;
+      links?: CarePathwaySubsectionLink;
+      id?: string | null;
+    }[]
+  | null;
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CarePathwaySubsectionLink".
+ */
+export type CarePathwaySubsectionLink =
+  | {
+      label: string;
+      url: string;
+      id?: string | null;
+    }[]
+  | null;
+/**
  * Supported timezones in IANA format.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -138,25 +165,67 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Manage the four starting points on the Cares page. Update each title and short description, then add, reorder or remove the resources shown inside it.
+ * Choose whether you are adding a parent category or a child section. Child sections can be added under an existing parent category.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "care-pathways".
  */
 export interface CarePathway {
   id: number;
-  category: 'wellbeing' | 'finance' | 'settling' | 'academic';
-  title: string;
-  shortDescription: string;
-  sortOrder: number;
-  subsections?: {
-    title: string;
-    detail: string;
-    linkUrl?: string | null;
-    id?: string | null;
-  }[] | null;
+  /**
+   * Choose a parent category or a child section beneath an existing category.
+   */
+  entryType: 'parent' | 'child';
+  /**
+   * The title of this category or section.
+   */
+  title?: string | null;
+  /**
+   * Customize the small label above this category’s title on the Cares page. Leave blank to use the default label.
+   */
+  header?: string | null;
+  /**
+   * A short description shown on the Cares page.
+   */
+  shortDescription?: string | null;
+  /**
+   * Choose an existing parent category for this child section.
+   */
+  parent?: (number | null) | CarePathway;
+  subsections?: CarePathwaySubsection;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Upload images only. Large JPEG and PNG photos are automatically compressed to fit.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    'admin-preview'?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * Manage opportunities for students. Save private drafts, review details and publish when ready. Rolling roles expire after 60 days; update the listed date after reconfirming availability.
@@ -460,37 +529,6 @@ export interface Event {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Upload images only. Large JPEG and PNG photos are automatically compressed to fit.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    'admin-preview'?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
-}
-/**
  * Create committee profiles as drafts, then publish them when they are ready to appear on the website.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -671,13 +709,35 @@ export interface PayloadMigration {
  * via the `definition` "care-pathways_select".
  */
 export interface CarePathwaysSelect<T extends boolean = true> {
-  category?: T;
+  entryType?: T;
   title?: T;
+  header?: T;
   shortDescription?: T;
-  sortOrder?: T;
-  subsections?: T | { title?: T; detail?: T; linkUrl?: T; id?: T };
+  parent?: T;
+  subsections?: T | CarePathwaySubsectionSelect<T>;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CarePathwaySubsection_select".
+ */
+export interface CarePathwaySubsectionSelect<T extends boolean = true> {
+  title?: T;
+  shortDescription?: T;
+  detail?: T;
+  image?: T;
+  links?: T | CarePathwaySubsectionLinkSelect<T>;
+  id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CarePathwaySubsectionLink_select".
+ */
+export interface CarePathwaySubsectionLinkSelect<T extends boolean = true> {
+  label?: T;
+  url?: T;
+  id?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

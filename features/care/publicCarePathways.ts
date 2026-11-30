@@ -50,7 +50,7 @@ function buildTree(records: CarePathwayRecord[]): PublicCarePathway[] {
           title: section.title,
           shortDescription: section.shortDescription ?? "",
           detail: section.detail ?? "",
-          image: media && typeof media === "object" && media.url ? { url: media.url, alt: media.alt } : null,
+          image: media && typeof media === "object" && media.url ? { url: media.url, alt: media.alt ?? "" } : null,
           links: links.map((link, linkIndex) => ({
             id: link.id || `${record.id}-${index}-${linkIndex}`,
             label: link.label,
