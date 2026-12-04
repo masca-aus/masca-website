@@ -43,7 +43,7 @@
 .assemblyName { max-width: 22ch; color: #f7f5ff; font-size: clamp(1.4rem, 2.35vw, 2.35rem); font-weight: 490; letter-spacing: -.025em; line-height: 1.18; text-wrap: balance; }
 .accent { color: var(--indigo); }
 .sectionIntro p, .schedule p, .trackBody p, .venue p { color: var(--muted); }
-.art { display: block; width: min(85%, 370px); justify-self: center; background: #fffdf9; box-shadow: 0 1.4rem 3.5rem #08091f40; }
+.art { display: block; width: min(100%, 440px); justify-self: center; }
 .art img { display: block; width: 100%; height: auto; }
 .photoCredit { display: block; position: absolute; right: 1rem; bottom: .75rem; padding: .24rem .5rem; background: #13152dd9; color: white; font-size: .69rem; }
 .photoCredit:hover { text-decoration: underline; }
@@ -112,7 +112,7 @@
   .dateline { margin-top: 1.45rem; gap: .25rem .9rem; }
   .hero .actions { gap: .8rem .9rem; margin-top: 1.2rem; }
   .hero .actions a { font-size: .85rem; }
-  .art { width: min(48vw, 225px); justify-self: end; }
+  .art { width: min(59vw, 250px); justify-self: end; }
   .photoCredit { right: 5.5%; }
   .schedule .dinner { grid-template-columns: 1fr; padding-right: 4rem; }
   .dinnerYear { font-size: 5.1rem; }

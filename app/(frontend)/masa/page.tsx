@@ -61,8 +61,8 @@ export default function MasaPage() {
             </div>
           </div>
           <picture className={styles.art}>
-            <source media="(prefers-reduced-motion: reduce)" srcSet="/masa/logo.svg" />
-            <Image src="/masa/blue-unfold.svg" width={790} height={790} unoptimized loading="eager" alt="MASA. Seven coloured bars fan out from indigo to amber." />
+            <source media="(prefers-reduced-motion: reduce)" srcSet="/masa/logo.svg#on-dark" />
+            <Image src="/masa/blue-unfold.svg#on-dark" width={790} height={790} unoptimized loading="eager" alt="MASA. Seven coloured bars fan out from indigo to amber." />
           </picture>
         </div>
         <a className={styles.photoCredit} href="#museum-facade">Sasana Kijang · Photo by Vano111ru</a>
