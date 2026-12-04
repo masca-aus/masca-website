@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MASCA//MASA 2027//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:masa-2027@masca.org.au
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:MASA 2027 - Malaysian Australian Student Assembly
+LOCATION:Sasana Kijang\, 2 Jalan Dato’ Onn\, Kuala Lumpur\, Malaysia
+DESCRIPTION:Save the date. Programme and booking updates on the MASA page.
+URL:https://www.masca.org.au/masa
+END:VEVENT
+END:VCALENDAR

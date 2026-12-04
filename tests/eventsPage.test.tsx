@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import EventPage from "@/app/(frontend)/events/page";
 import EventShowcaseSection from "@/app/(frontend)/sections/eventShowcase";
@@ -15,6 +15,7 @@ vi.mock("@payload-config", () => ({ default: {} }));
 vi.mock("@/features/events/publicEvents", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/features/events/publicEvents")>(),
   getApprovedUpcomingEvents,
+  getApprovedPastEvents: async () => [],
 }));
 // Keep the rollback source unavailable without making external calendar requests.
 vi.mock("@/utils/events", async (importOriginal) => ({
@@ -37,7 +38,10 @@ const event: Event = {
   organizer: { id: "QLD", name: "MASCA Queensland" },
 };
 
+afterEach(() => { vi.restoreAllMocks(); });
+
 beforeEach(() => {
+  vi.spyOn(Date, "now").mockReturnValue(Date.parse("2027-02-01T00:00:00+08:00"));
   getApprovedUpcomingEvents.mockReset().mockResolvedValue([event]);
 });
 
@@ -69,6 +73,15 @@ describe("public Payload event surfaces", () => {
     expect(html).toContain("nothing on the calendar yet");
     expect(html).toContain("Check back soon");
     expect(html).toContain('href="/submit/event"');
+  });
+
+  it("features MASA through the last day in Kuala Lumpur, even with no other events", async () => {
+    getApprovedUpcomingEvents.mockResolvedValue([]);
+    vi.mocked(Date.now).mockReturnValue(Date.parse("2027-01-31T23:59:59+08:00"));
+    expect(renderToStaticMarkup(await EventPage())).toContain('href="/masa"');
+    expect(renderToStaticMarkup(await EventShowcaseSection())).toContain('href="/masa"');
+    vi.mocked(Date.now).mockReturnValue(Date.parse("2027-02-01T00:00:00+08:00"));
+    expect(renderToStaticMarkup(await EventPage())).not.toContain('href="/masa"');
   });
 
   it("renders a friendly unavailable calendar without exposing service errors", async () => {

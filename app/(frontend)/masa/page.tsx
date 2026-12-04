@@ -1,0 +1,93 @@
+import Image from "next/image";
+import { ArrowDown, ArrowDownToLine, ArrowUpRight, CalendarDays, ChevronDown, Mail, MapPin } from "lucide-react";
+import { masa, questionEmail, tracks } from "@/features/masa/event";
+import { pageMetadata } from "@/utils/seo";
+import styles from "./masa.module.css";
+
+const meta = pageMetadata({
+  title: "MASA 2027 | Malaysian Australian Student Assembly",
+  description: "What are you bringing home from Australia? Join MASA on Sunday 31 January 2027 at Sasana Kijang in Kuala Lumpur to unpack student life abroad and what comes next.",
+  path: "/masa",
+});
+const shareImage = { url: "/masa/event-card.jpg", width: 1200, height: 630, alt: "MASA 2027 at Sasana Kijang, Kuala Lumpur, on 31 January." };
+export const metadata = {
+  ...meta,
+  openGraph: { ...meta.openGraph, images: [shareImage] },
+  twitter: { ...meta.twitter, images: [shareImage] },
+};
+
+const programme = [
+  ["1.00 pm", "Doors open", "Registration and refreshments."],
+  ["2.00 pm", "Unpack Australia", "Welcome, keynote and a plenary on what we take home from studying abroad."],
+  ["4.00 pm", "Unpack Malaysia", "Five breakout conversations, each looking at a different part of life and work in Malaysia."],
+  ["5.30 pm", "Career fair", "Meet employers and explore pathways from university into work."],
+  ["8.00 pm", "MASCA25 networking dinner", "An evening with the MASCA community to mark its 25th anniversary."],
+] as const;
+
+export default function MasaPage() {
+  return (
+    <main id="main" className={styles.page}>
+      <section className={styles.hero} aria-labelledby="masa-heading">
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>{masa.name}</p>
+          <h1 id="masa-heading">What are you bringing home <em>from Australia?</em></h1>
+          <p className={styles.dateline}><time dateTime="2027-01-31">{masa.date}</time><a href="#venue"><MapPin size={14} aria-hidden /> {masa.venue}, Kuala Lumpur</a></p>
+          <p className={styles.intro}>Studying abroad changes the way we see home. This year’s theme, <strong>Unpack</strong>, brings students, graduates and industry leaders together to explore what we carry back from Australia.</p>
+          <div className={styles.actions}>
+            <a className={styles.primary} href={masa.calendar} download><CalendarDays size={18} aria-hidden /> Save the date</a>
+            <a className={styles.secondary} href="#programme">Explore the programme <ArrowDown size={17} aria-hidden /></a>
+          </div>
+        </div>
+        <picture className={styles.art}>
+          <source media="(prefers-reduced-motion: reduce)" srcSet="/masa/logo.svg" />
+          <Image src="/masa/blue-unfold.svg" width={790} height={790} unoptimized loading="eager" alt="MASA. Seven coloured bars fan out from indigo to amber." />
+        </picture>
+      </section>
+
+      <section id="programme" className={styles.band}>
+        <header className={styles.sectionIntro}>
+          <h2>The programme</h2>
+          <p>From the afternoon assembly to the anniversary dinner. The proposed schedule runs from 1.00 to 10.00 pm, Malaysia time (UTC+8).</p>
+        </header>
+        <ol className={styles.schedule}>
+          {programme.map(([time, name, detail]) => (
+            <li key={time}><span className={styles.time}>{time}</span><div><h3>{name}</h3><p>{detail}</p></div></li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="conversations" className={styles.conversations}>
+        <div className={styles.band}>
+          <header className={styles.sectionIntro}>
+            <h2>Bring a question <em>to MASA.</em></h2>
+            <p>Choose a proposed breakout track and email a question for its moderator. You can take part from Australia, too.</p>
+            <a className={styles.textLink} href={questionEmail()}><Mail size={16} aria-hidden /> Email a general question</a>
+          </header>
+          <div className={styles.tracks}>
+            {tracks.map(({ name, question }) => (
+              <details key={name}>
+                <summary><span>{name}</span><ChevronDown size={20} aria-hidden /></summary>
+                <div className={styles.trackBody}><p>{question}</p><a href={questionEmail(name)}>Email a question about this track <ArrowUpRight size={15} aria-hidden /></a></div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="venue" className={styles.band}>
+        <header className={styles.sectionIntro}>
+          <h2>See you in <em>Kuala Lumpur.</em></h2>
+          <p>Registration details and dinner booking information will be added here when confirmed.</p>
+          <a className={styles.textLink} href="/masa/event-card.jpg" download><ArrowDownToLine size={16} aria-hidden /> Download the event card</a>
+        </header>
+        <div className={styles.venue}>
+          <MapPin size={24} aria-hidden />
+          <h3>{masa.venue}</h3>
+          <p>Bank Negara Malaysia<br />{masa.address}</p>
+          <div className={styles.actions}><a className={styles.secondary} href={masa.directions}>Get directions <ArrowUpRight size={15} aria-hidden /></a><a className={styles.secondary} href={masa.venueGuide}>Venue information <ArrowUpRight size={15} aria-hidden /></a></div>
+          <a className={styles.contact} href={`mailto:${masa.email}`}>{masa.email}</a>
+        </div>
+      </section>
+    </main>
+  );
+}

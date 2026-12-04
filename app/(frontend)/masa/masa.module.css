@@ -1,0 +1,66 @@
+.page {
+  --ink: #101330;
+  --indigo: #433e98;
+  --muted: #52546a;
+  --line: #d5d4dc;
+  color: var(--ink);
+  background: #fff;
+  padding-top: clamp(88px, 8vw, 128px);
+}
+.hero, .band { width: min(1232px, 89%); margin-inline: auto; }
+.hero { display: grid; grid-template-columns: 1fr .92fr; align-items: center; gap: 4%; padding-block: clamp(28px, 4.5vw, 76px); }
+.heroCopy { max-width: 630px; }
+.eyebrow { font-size: .76rem; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+.eyebrow { color: var(--indigo); margin-bottom: 1.15rem; }
+.hero h1, .sectionIntro h2, .venue h3 { font-family: var(--font-crimson), Georgia, serif; font-weight: 600; }
+.hero h1 { max-width: 11.2em; font-size: clamp(3.3rem, 6.3vw, 6.1rem); line-height: .94; letter-spacing: -.055em; }
+.hero em, .sectionIntro em { color: var(--indigo); font-weight: 400; }
+.hero h1 em { display: block; }
+.intro { max-width: 52ch; line-height: 1.65; margin-top: 1.5rem; }
+.intro, .sectionIntro p, .schedule p, .trackBody p, .venue p { color: var(--muted); }
+.art { display: block; width: 100%; height: auto; max-width: 555px; justify-self: end; }
+.art img { width: 100%; height: auto; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.65rem; margin-top: 1.5rem; }
+.primary, .secondary, .textLink, .trackBody a { display: inline-flex; align-items: center; gap: .5rem; }
+.primary, .secondary, .textLink, .trackBody a, .contact { font-weight: 650; font-size: .91rem; text-decoration: none; }
+.primary { padding: .85rem 1.15rem; background: var(--indigo); color: #fff; border-radius: 5px; }
+.primary:hover { background: #302b72; }
+.secondary, .textLink, .trackBody a, .contact { color: var(--indigo); }
+.secondary:hover, .textLink:hover, .trackBody a:hover, .contact:hover { text-decoration: underline; text-underline-offset: .2em; }
+.page :is(a,summary):focus-visible { outline: 3px solid #8b4b91; outline-offset: 4px; }
+.dateline { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; margin-top: 1.35rem; font-size: .89rem; font-weight: 650; }
+.dateline a { display: inline-flex; align-items: center; gap: .25rem; }
+.dateline a:hover { text-decoration: underline; }
+.hero + .band { border-top: 1px solid var(--line); }
+.band { display: grid; grid-template-columns: .83fr 1.17fr; gap: clamp(2rem, 8vw, 8rem); padding-block: clamp(3.5rem, 7vw, 6.5rem); scroll-margin-top: 70px; }
+.sectionIntro h2, .venue h3 { font-size: clamp(2.6rem, 4.3vw, 4.2rem); letter-spacing: -.045em; line-height: 1; }
+.sectionIntro p { max-width: 41ch; line-height: 1.65; margin-top: 1.15rem; }
+.textLink { margin-top: 1.4rem; }
+.schedule { list-style: none; margin: 0; padding: 0; }
+.schedule li { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; padding-block: 1.08rem; border-top: 1px solid var(--line); }
+.time { font-size: .91rem; color: var(--indigo); font-weight: 650; font-variant-numeric: tabular-nums; }
+.schedule h3, .tracks summary { font-size: 1.12rem; font-weight: 650; }
+.schedule p, .trackBody p, .venue p { margin-top: .32rem; font-size: .97rem; line-height: 1.55; }
+.conversations { background: #f5f3f8; scroll-margin-top: 70px; }
+.tracks details { border-top: 1px solid #ccc9d6; }
+.tracks details:last-child { border-bottom: 1px solid #ccc9d6; }
+.tracks summary { padding: 1.1rem .15rem; cursor: pointer; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.tracks summary::-webkit-details-marker { display: none; }
+.tracks summary svg { color: var(--indigo); flex-shrink: 0; }
+.tracks details[open] summary svg { transform: rotate(180deg); }
+.trackBody { padding: 0 .15rem 1.15rem; }
+.trackBody p { margin: 0 0 .85rem; }
+.venue { border-left: 3px solid #f7b058; padding: .25rem 0 .25rem 1.75rem; }
+.venue > svg { color: var(--indigo); margin-bottom: .6rem; }
+.venue h3 { font-size: 2.3rem; }
+.venue p { margin-top: .7rem; }
+.contact { display: inline-block; margin-top: 1rem; }
+@media (max-width: 760px) {
+  .hero, .band { grid-template-columns: 1fr; }
+  .hero { padding-top: 22px; gap: 1rem; }
+  .hero h1 { font-size: clamp(3rem, 10vw, 4.8rem); }
+  .art { width: min(78%, 330px); justify-self: center; }
+  .eyebrow { font-size: .66rem; margin-bottom: .8rem; }
+  .intro { margin-top: 1rem; }
+  .band { gap: 1.8rem; }
+}

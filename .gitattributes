@@ -1,0 +1,2 @@
+# Preserve the CRLF lines required by iCalendar downloads.
+*.ics -text whitespace=cr-at-eol

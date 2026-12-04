@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 
 import { SITE_NAME_FULL, SITE_DESCRIPTION } from "@/utils/seo";
+import MasaInvitation from "@/components/MasaInvitation";
+import { showMasaInvitation } from "@/features/masa/event";
 import HeroSection from "./sections/hero";
 import EventShowcaseSection from "./sections/eventShowcase";
 import MascaCareSection from "./sections/mascaCare";
@@ -52,6 +54,7 @@ export default async function Home() {
       <div className="flex min-h-svh flex-col bg-blue-600">
         <HeroSection />
       </div>
+      {showMasaInvitation() && <MasaInvitation />}
       <AboutSection />
       <YearbookSection />
       <EventShowcaseSection />

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import MasaInvitation from "@/components/MasaInvitation";
+import { showMasaInvitation } from "@/features/masa/event";
 import Button from "@/components/Button";
 import { CMS_EVENT_CHAPTERS, getApprovedUpcomingEvents, getApprovedPastEvents } from "@/features/events/publicEvents";
 import { pageMetadata } from "@/utils/seo";
@@ -20,9 +22,12 @@ export default async function EventPage() {
   // an "unavailable" band instead of taking the route down.
   const [events, pastEvents] = await Promise.all([getApprovedUpcomingEvents().catch(() => null), getApprovedPastEvents().catch(() => null)]);
 
+  const featureMasa = showMasaInvitation();
+
   return (
     <main id="main">
       <HeroBand />
+      {featureMasa && <MasaInvitation />}
 
       {events === null ? (
         <CalendarEmpty
@@ -31,7 +36,7 @@ export default async function EventPage() {
         />
       ) : events.length === 0 ? (
         <CalendarEmpty
-          accent="nothing on the calendar yet, lah"
+          accent={featureMasa ? "More chapter events to come" : "nothing on the calendar yet, lah"}
           body="Chapters post their events through the semester. Check back soon — or follow us on Instagram to hear about the next one first."
         />
       ) : (

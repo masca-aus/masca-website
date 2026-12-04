@@ -1,3 +1,5 @@
+import Link from "next/link"
+import { showMasaInvitation } from "@/features/masa/event"
 import Button from "@/components/Button"
 import { CMS_EVENT_CHAPTERS, getApprovedUpcomingEvents } from "@/features/events/publicEvents"
 
@@ -31,7 +33,11 @@ export default async function EventShowcaseSection() {
         </div>
 
         {events.length === 0 ? (
-          <p className="text-gray-500">No upcoming events right now — check back soon!</p>
+          <p className="text-gray-500">
+            {showMasaInvitation() ? (
+              <Link className="font-semibold text-blue-600 underline" href="/masa">Explore the Malaysian Australian Student Assembly</Link>
+            ) : "No upcoming events right now — check back soon!"}
+          </p>
         ) : (
           <>
             <EventShowcaseGrid events={events} chapters={CMS_EVENT_CHAPTERS} />
