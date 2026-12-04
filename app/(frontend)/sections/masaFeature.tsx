@@ -1,26 +1,22 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, CalendarPlus } from "lucide-react";
 import { masa } from "@/features/masa/event";
 import styles from "./masaFeature.module.css";
 
+// The approved mark is seven identical bars in 15-degree increments, with the blue bar on top.
+const fanColors = ["#f6a745", "#ee7f3e", "#e35233", "#d4232e", "#c9466c", "#a55b99", "#6968dc"];
+
 export default function MasaFeature() {
   return (
     <section id="masa-2027" data-masa-home className={styles.feature} aria-labelledby="masa-feature-heading">
       <div className={styles.hero}>
         <div className={styles.intro}>
-          <div className={styles.identity}>
-            <picture className={styles.mark}>
-              <source media="(prefers-reduced-motion: reduce)" srcSet="/masa/logo.svg" />
-              <Image src="/masa/blue-unfold.svg" width={790} height={790} alt="" unoptimized loading="eager" />
-            </picture>
-            <div>
-              <p className={styles.edition}>MASA 2027</p>
-              <p className={styles.eyebrow}>MASCA’s flagship assembly</p>
-            </div>
-          </div>
-          <h1 id="masa-feature-heading">Bring it <span>home.</span></h1>
-          <p className={styles.description}>At the {masa.name}, students, graduates and industry leaders explore how their experiences in Australia can shape what comes next in Malaysia.</p>
+          <p className={styles.edition}>MASCA’s flagship assembly</p>
+          <h1 id="masa-feature-heading">MASA <span>2027</span></h1>
+          <p className={styles.fullName}>{masa.name}</p>
+          <p className={styles.description}>Students, graduates and industry leaders explore how their experiences in Australia can shape what comes next in Malaysia.</p>
           <div className={styles.details}>
             <time dateTime="2027-01-31">{masa.date}</time>
             <span>{masa.venue}, Kuala Lumpur</span>
@@ -31,8 +27,16 @@ export default function MasaFeature() {
           </div>
         </div>
         <figure className={styles.venue}>
-          <Image src="/masa/venue/museum-facade.webp" alt="The glass and steel façade of Sasana Kijang in Kuala Lumpur."
+          <Image className={styles.facade} src="/masa/venue/museum-facade.webp" alt="The glass and steel façade of Sasana Kijang in Kuala Lumpur."
             fill sizes="(max-width: 760px) 100vw, 54vw" preload />
+          <svg className={styles.mark} viewBox="0 0 790 790" width={790} height={790} aria-hidden="true">
+            <g className={styles.fan}>
+              {fanColors.map((color, index) => (
+                <rect key={color} x={47} y={369} width={696} height={52} fill={color}
+                  style={{ "--rest-angle": `${-90 + 15 * index}deg` } as CSSProperties} />
+              ))}
+            </g>
+          </svg>
           <figcaption><Link href="/masa#museum-facade">Photo by Vano111ru</Link></figcaption>
         </figure>
       </div>
