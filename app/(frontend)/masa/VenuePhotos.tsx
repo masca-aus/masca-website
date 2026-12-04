@@ -35,7 +35,7 @@ export default function VenuePhotos() {
       <h3 id="venue-photos-heading">Around Sasana Kijang</h3>
       <div className={styles.photoGrid}>
         {photos.map(({ file, caption, alt, width, height, author, source, license }) => (
-          <figure key={file}>
+          <figure id={file} key={file}>
             <a href={`/masa/venue/${file}.webp`} aria-label={`View full photo: ${caption}`}>
               <Image src={`/masa/venue/${file}.webp`} width={width} height={height} alt={alt}
                 sizes="(max-width: 620px) 89vw, (max-width: 1384px) 44vw, 604px" />

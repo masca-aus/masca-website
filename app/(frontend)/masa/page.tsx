@@ -22,7 +22,6 @@ const programme = [
   ["2.00 pm", "Unpack Australia", "Welcome, keynote and a plenary on what we take home from studying abroad."],
   ["4.00 pm", "Unpack Malaysia", "Five breakout conversations, each looking at a different part of life and work in Malaysia."],
   ["5.30 pm", "Career fair", "Meet employers and explore pathways from university into work."],
-  ["8.00 pm", "MASCA25 networking dinner", "An evening with the MASCA community to mark its 25th anniversary."],
 ] as const;
 
 function OrganisationList({ group }: { group: "partners" | "affiliates" }) {
@@ -46,32 +45,52 @@ export default function MasaPage() {
   return (
     <main id="main" className={styles.page}>
       <section className={styles.hero} aria-labelledby="masa-heading">
-        <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>{masa.name}</p>
-          <h1 id="masa-heading">What are you bringing home <span className={styles.accent}>from Australia?</span></h1>
-          <p className={styles.dateline}><time dateTime="2027-01-31">{masa.date}</time><a href="#venue"><MapPin size={14} aria-hidden /> {masa.venue}, Kuala Lumpur</a></p>
-          <p className={styles.intro}>Studying abroad changes the way we see home. This year’s theme, <strong>Unpack</strong>, brings students, graduates and industry leaders together to explore what we carry back from Australia.</p>
-          <div className={styles.actions}>
-            <a className={styles.primary} href={masa.calendar} download><CalendarDays size={18} aria-hidden /> Save the date</a>
-            <a className={styles.secondary} href="#programme">Explore the programme <ArrowDown size={17} aria-hidden /></a>
+        <Image className={styles.backdrop} src="/masa/venue/museum-facade.webp" alt="" fill sizes="100vw" loading="eager" />
+        <div className={styles.heroInner}>
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}>MASCA’s flagship event</p>
+            <h1 id="masa-heading">MASA <span>2027</span></h1>
+            <p className={styles.assemblyName}>{masa.name}</p>
+            <div className={styles.dateline}>
+              <time dateTime="2027-01-31">{masa.date}</time>
+              <a href="#venue">{masa.venue}, Kuala Lumpur <ArrowDown size={14} aria-hidden /></a>
+            </div>
+            <div className={styles.actions}>
+              <a className={styles.primary} href={masa.calendar} download><CalendarDays size={18} aria-hidden /> Save the date</a>
+              <a className={styles.secondary} href="#programme">Explore the programme <ArrowDown size={17} aria-hidden /></a>
+            </div>
           </div>
+          <picture className={styles.art}>
+            <source media="(prefers-reduced-motion: reduce)" srcSet="/masa/logo.svg" />
+            <Image src="/masa/blue-unfold.svg" width={790} height={790} unoptimized loading="eager" alt="MASA. Seven coloured bars fan out from indigo to amber." />
+          </picture>
         </div>
-        <picture className={styles.art}>
-          <source media="(prefers-reduced-motion: reduce)" srcSet="/masa/logo.svg" />
-          <Image src="/masa/blue-unfold.svg" width={790} height={790} unoptimized loading="eager" alt="MASA. Seven coloured bars fan out from indigo to amber." />
-        </picture>
+        <a className={styles.photoCredit} href="#museum-facade">Sasana Kijang · Photo by Vano111ru</a>
       </section>
 
       <section id="programme" className={styles.band}>
         <header className={styles.sectionIntro}>
-          <h2>The programme</h2>
-          <p>From the afternoon assembly to the anniversary dinner. The proposed schedule runs from 1.00 to 10.00 pm, Malaysia time (UTC+8).</p>
+          <p className={styles.eyebrow}>The 2027 programme</p>
+          <h2 className={styles.themeTitle}>Unpack</h2>
+          <p className={styles.themeQuestion}>What are you bringing home from Australia?</p>
+          <p>Students, graduates and industry leaders meet in Kuala Lumpur to share what they’ve learned abroad and explore where it fits back home.</p>
         </header>
-        <ol className={styles.schedule}>
-          {programme.map(([time, name, detail]) => (
-            <li key={time}><span className={styles.time}>{time}</span><div><h3>{name}</h3><p>{detail}</p></div></li>
-          ))}
-        </ol>
+        <div>
+          <p className={styles.scheduleNote}>Proposed schedule · Malaysia time (UTC+8)</p>
+          <ol className={styles.schedule}>
+            {programme.map(([time, name, detail]) => (
+              <li key={time}><span className={styles.time}>{time}</span><div><h3>{name}</h3><p>{detail}</p></div></li>
+            ))}
+            <li className={styles.dinner}>
+              <span className={styles.time}>8.00 pm</span>
+              <div>
+                <h3>MASCA25 networking dinner</h3>
+                <p>Celebrate 25 years of MASCA over dinner with students and alumni. The evening closes at 10.00&nbsp;pm.</p>
+              </div>
+              <span aria-hidden="true" className={styles.dinnerYear}>25</span>
+            </li>
+          </ol>
+        </div>
       </section>
 
       <section id="conversations" className={styles.conversations}>
