@@ -46,20 +46,20 @@
 }
 /* Keep the compact navigation white; only desktop overlays the hero. */
 @media (min-width: 1024px) {
-  .header[data-transparent=true] { background-color: transparent; box-shadow: none; }
-  .header[data-transparent=true] .brandMark { filter: brightness(0) invert(1); }
-  .header[data-transparent=true] .brandTitle,
-  .header[data-transparent=true] .desktopNav a,
-  .header[data-transparent=true] .menuToggle { color: #fff; }
-  .header[data-transparent=true] .brandSubtitle { color: rgba(255, 255, 255, .8); }
-  .header[data-transparent=true] .anniversaryBadge { color: #fff2c6; }
-  .header[data-transparent=true] .brandDivider { color: #fff2c6; }
-  .header[data-transparent=true] .badgeEmblem { color: #ffdc61; }
-  .header[data-transparent=true] .anniversaryBadge:hover .badgeEmblem,
-  .header[data-transparent=true] .anniversaryBadge:focus-visible .badgeEmblem { color: #fff1ab; }
-  .header[data-transparent=true] .menuToggle:hover { background: rgba(255, 255, 255, .12); }
-  .header[data-transparent=true] a:focus-visible,
-  .header[data-transparent=true] button:focus-visible { outline-color: #ffcc00; }
+  body:not(:has([data-masa-home])) .header[data-transparent=true] {
+    background-color: transparent;
+    box-shadow: none;
+
+    & .brandMark { filter: brightness(0) invert(1); }
+    & .brandTitle, & .desktopNav a, & .menuToggle { color: #fff; }
+    & .brandSubtitle { color: rgba(255, 255, 255, .8); }
+    & .anniversaryBadge, & .brandDivider { color: #fff2c6; }
+    & .badgeEmblem { color: #ffdc61; }
+    & .anniversaryBadge:hover .badgeEmblem,
+    & .anniversaryBadge:focus-visible .badgeEmblem { color: #fff1ab; }
+    & .menuToggle:hover { background: rgba(255, 255, 255, .12); }
+    & a:focus-visible, & button:focus-visible { outline-color: #ffcc00; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .header, .brandTitle, .brandSubtitle, .brandMark, .desktopNav a, .menuToggle, .badgeEmblem, .badgeFill { transition: none; }
