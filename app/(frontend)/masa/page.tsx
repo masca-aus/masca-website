@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowDown, ArrowDownToLine, ArrowUpRight, CalendarDays, ChevronDown, Mail, MapPin } from "lucide-react";
-import { masa, questionEmail, tracks } from "@/features/masa/event";
+import { affiliates, masa, questionEmail, strategicPartners, tracks } from "@/features/masa/event";
 import { pageMetadata } from "@/utils/seo";
 import styles from "./masa.module.css";
 
@@ -24,13 +24,30 @@ const programme = [
   ["8.00 pm", "MASCA25 networking dinner", "An evening with the MASCA community to mark its 25th anniversary."],
 ] as const;
 
+function OrganisationList({ group }: { group: "partners" | "affiliates" }) {
+  const organisations = group === "partners" ? strategicPartners : affiliates;
+
+  return (
+    <ul className={styles.organisations} data-group={group}>
+      {organisations.map(({ name, logo }) => (
+        <li key={logo}>
+          <div className={styles.logoSlot}>
+            <Image src={`/masa/${group}/${logo}`} alt="" fill unoptimized />
+          </div>
+          <span>{name}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function MasaPage() {
   return (
     <main id="main" className={styles.page}>
       <section className={styles.hero} aria-labelledby="masa-heading">
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>{masa.name}</p>
-          <h1 id="masa-heading">What are you bringing home <em>from Australia?</em></h1>
+          <h1 id="masa-heading">What are you bringing home <span className={styles.accent}>from Australia?</span></h1>
           <p className={styles.dateline}><time dateTime="2027-01-31">{masa.date}</time><a href="#venue"><MapPin size={14} aria-hidden /> {masa.venue}, Kuala Lumpur</a></p>
           <p className={styles.intro}>Studying abroad changes the way we see home. This year’s theme, <strong>Unpack</strong>, brings students, graduates and industry leaders together to explore what we carry back from Australia.</p>
           <div className={styles.actions}>
@@ -59,7 +76,7 @@ export default function MasaPage() {
       <section id="conversations" className={styles.conversations}>
         <div className={styles.band}>
           <header className={styles.sectionIntro}>
-            <h2>Bring a question <em>to MASA.</em></h2>
+            <h2>Bring a question <span className={styles.accent}>to MASA.</span></h2>
             <p>Choose a proposed breakout track and email a question for its moderator. You can take part from Australia, too.</p>
             <a className={styles.textLink} href={questionEmail()}><Mail size={16} aria-hidden /> Email a general question</a>
           </header>
@@ -76,7 +93,7 @@ export default function MasaPage() {
 
       <section id="venue" className={styles.band}>
         <header className={styles.sectionIntro}>
-          <h2>See you in <em>Kuala Lumpur.</em></h2>
+          <h2>See you in <span className={styles.accent}>Kuala Lumpur.</span></h2>
           <p>Registration details and dinner booking information will be added here when confirmed.</p>
           <a className={styles.textLink} href="/masa/event-card.jpg" download><ArrowDownToLine size={16} aria-hidden /> Download the event card</a>
         </header>
@@ -87,6 +104,16 @@ export default function MasaPage() {
           <div className={styles.actions}><a className={styles.secondary} href={masa.directions}>Get directions <ArrowUpRight size={15} aria-hidden /></a><a className={styles.secondary} href={masa.venueGuide}>Venue information <ArrowUpRight size={15} aria-hidden /></a></div>
           <a className={styles.contact} href={`mailto:${masa.email}`}>{masa.email}</a>
         </div>
+      </section>
+      <section className={styles.directory} aria-labelledby="masa-partners">
+        <h2 id="masa-partners">Strategic partners</h2>
+        <OrganisationList group="partners" />
+      </section>
+
+      <section className={styles.directory} aria-labelledby="masca-affiliates">
+        <h2 id="masca-affiliates">MASCA affiliates</h2>
+        <p>A selection of Malaysian student organisations in MASCA’s network across Australia.</p>
+        <OrganisationList group="affiliates" />
       </section>
     </main>
   );

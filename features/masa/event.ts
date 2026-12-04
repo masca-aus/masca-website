@@ -25,3 +25,23 @@ export function questionEmail(track?: string) {
   const subject = track ? `MASA 2027 question — ${track}` : "A question for MASA 2027";
   return `mailto:${masa.email}?subject=${encodeURIComponent(subject)}`;
 }
+
+export const strategicPartners = [
+  { name: "Malaysian Australian Alumni Council (MAAC)", logo: "maac.webp" },
+  { name: "CPA Australia", logo: "cpa.webp" },
+  { name: "Education Malaysia Australia (EMA)", logo: "ema.webp" },
+  { name: "Bank Negara Malaysia (BNM)", logo: "bnm.svg" },
+] as const;
+
+export const affiliates = [
+  { name: "Malaysian Students Organization (MSO UNSW)", logo: "mso-unsw.webp" },
+  { name: "Sydney University Association for Malaysian Students (SUAMS)", logo: "suams.webp" },
+  { name: "Malaysian Students Organization, Australian National University (MSO-ANU)", logo: "mso-anu.webp" },
+  { name: "Malaysian Students Council, University of Adelaide (MASCA-UA)", logo: "masca-ua.webp" },
+  { name: "Malaysian Students Society, University of Tasmania (MSS)", logo: "mss.webp" },
+  { name: "Malaysians of Melbourne University (MoMU)", logo: "momu.webp" },
+  { name: "Monash University Malaysian Student Union (MUMSU)", logo: "mumsu.webp" },
+  { name: "Malaysian Students Association, University of Queensland (UQ-MSA)", logo: "uq-msa.webp" },
+  { name: "Malaysian Cultural Society UWA (MSC)", logo: "msc.webp" },
+  { name: "Malaysia Hall Residents Club (MHRC)", logo: "mhrc.webp" },
+] as const;
