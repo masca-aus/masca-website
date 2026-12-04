@@ -110,3 +110,37 @@
   .logoSlot { height: 57px; }
   .organisations[data-group="affiliates"] .logoSlot { height: 75px; }
 }
+
+.venuePhotos {
+  grid-column: 1 / -1;
+  scroll-margin-top: 6rem;
+}
+.venuePhotos h3 {
+  margin-bottom: 1.4rem;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(1rem, 2vw, 2rem);
+}
+.photoGrid figure { margin: 0; }
+.photoGrid figure > a { display: block; }
+.photoGrid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.photoGrid figcaption { margin-top: .65rem; }
+.photoGrid figcaption strong { display: block; font-size: 1rem; font-weight: 650; }
+.photoGrid figcaption span { color: var(--muted); font-size: .78rem; }
+.photoGrid figcaption a { text-decoration: underline; text-underline-offset: .16em; }
+@media (max-width: 620px) {
+  .photoGrid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}

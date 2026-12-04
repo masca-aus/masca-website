@@ -3,6 +3,7 @@ import { ArrowDown, ArrowDownToLine, ArrowUpRight, CalendarDays, ChevronDown, Ma
 import { affiliates, masa, questionEmail, strategicPartners, tracks } from "@/features/masa/event";
 import { pageMetadata } from "@/utils/seo";
 import styles from "./masa.module.css";
+import VenuePhotos from "./VenuePhotos";
 
 const meta = pageMetadata({
   title: "MASA 2027 | Malaysian Australian Student Assembly",
@@ -104,6 +105,7 @@ export default function MasaPage() {
           <div className={styles.actions}><a className={styles.secondary} href={masa.directions}>Get directions <ArrowUpRight size={15} aria-hidden /></a><a className={styles.secondary} href={masa.venueGuide}>Venue information <ArrowUpRight size={15} aria-hidden /></a></div>
           <a className={styles.contact} href={`mailto:${masa.email}`}>{masa.email}</a>
         </div>
+        <VenuePhotos />
       </section>
       <section className={styles.directory} aria-labelledby="masa-partners">
         <h2 id="masa-partners">Strategic partners</h2>
