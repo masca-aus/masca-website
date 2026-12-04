@@ -1,0 +1,46 @@
+.feature {
+  background: #f8f5ee;
+  color: #101330;
+  font-family: var(--font-primary);
+  scroll-margin-top: 76px;
+}
+.inner {
+  width: min(1260px, 89%);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding-block: clamp(3rem, 5.8vw, 6rem);
+}
+.edition { display: flex; align-items: center; gap: .75rem; color: #363183; font-size: 1.05rem; font-weight: 750; letter-spacing: .085em; text-transform: uppercase; }
+.edition span { border-left: 1px solid #aaa4ad; padding-left: .75rem; font-size: .69rem; font-weight: 650; }
+.invitation h2 {
+  margin-block: 1rem;
+  font-size: clamp(2.45rem, 4.1vw, 4rem);
+  font-weight: 640;
+  line-height: 1.04;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.invitation h2 em { color: #464199; font-style: normal; }
+.description { max-width: 49ch; color: #48495d; line-height: 1.6; }
+.when { display: flex; flex-wrap: wrap; gap: .2rem 1.15rem; margin-top: 1.5rem; color: #191b38; font-size: .89rem; font-weight: 650; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.25rem; margin-top: 1.15rem; }
+.actions a { display: inline-flex; align-items: center; gap: .55rem; padding-block: .7rem; font-size: .87rem; font-weight: 650; }
+.primary { padding-inline: 1.05rem; background: #302b76; color: white; border-radius: 3px; }
+.primary:hover { background: #211d59; }
+.calendar { color: #363183; }
+.calendar:hover { text-decoration: underline; text-underline-offset: .22em; }
+.actions a:focus-visible { outline: 3px solid #5047a5; outline-offset: 4px; }
+.photo { position: relative; isolation: isolate; aspect-ratio: 4 / 3; overflow: hidden; background: #181a33; }
+.scene { object-fit: cover; object-position: 55% 38%; z-index: -2; }
+.photo::after { content: ""; position: absolute; inset: 32% 0 0; z-index: -1; background: linear-gradient(0deg, #10132ee6, transparent 82%); }
+.mark { position: absolute; right: 3%; bottom: 4%; width: 29%; height: auto; }
+.photo figcaption { position: absolute; left: 4%; bottom: 6%; max-width: 59%; color: white; font-size: .72rem; font-weight: 550; }
+@media (max-width: 760px) {
+  .inner { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 2.8rem; }
+  .invitation h2 { max-width: 21ch; font-size: clamp(2.25rem, 7.8vw, 3.3rem); }
+  .photo { aspect-ratio: 3 / 2; }
+  .when { margin-top: 1.2rem; }
+}

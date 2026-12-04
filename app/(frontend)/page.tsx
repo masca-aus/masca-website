@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 
 import { SITE_NAME_FULL, SITE_DESCRIPTION } from "@/utils/seo";
-import MasaInvitation from "@/components/MasaInvitation";
 import { showMasaInvitation } from "@/features/masa/event";
 import HeroSection from "./sections/hero";
+import MasaFeature from "./sections/masaFeature";
 import EventShowcaseSection from "./sections/eventShowcase";
 import MascaCareSection from "./sections/mascaCare";
 import CareerSpotlightSection from "./sections/careerSpotlight";
@@ -47,14 +47,15 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   const sponsors = await getSponsors();
+  const featureMasa = showMasaInvitation();
 
   return (
    <main id="main" className="bg-white">
       <AnniversaryIntro />
       <div className="flex min-h-svh flex-col bg-blue-600">
-        <HeroSection />
+        <HeroSection featureMasa={featureMasa} />
       </div>
-      {showMasaInvitation() && <MasaInvitation />}
+      {featureMasa && <MasaFeature />}
       <AboutSection />
       <YearbookSection />
       <EventShowcaseSection />
