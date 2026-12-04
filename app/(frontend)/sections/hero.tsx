@@ -13,7 +13,7 @@ import LandmarkBackdrop from "../_components/LandmarkBackdrop";
 import StatisticSection from "./statistic";
 
 
-export default function HeroSection({ featureMasa = false }: { featureMasa?: boolean }) {
+export default function HeroSection({ secondary = false }: { secondary?: boolean }) {
   const [scene, setScene] = useState({ code: "NSW", variant: "landmark" as "landmark" | "university" });
   const selectState = useCallback((code: string, automatic = false) => {
     setScene((current) => ({
@@ -35,7 +35,7 @@ export default function HeroSection({ featureMasa = false }: { featureMasa?: boo
       <LandmarkBackdrop selectedCode={scene.code} variant={scene.variant} />
       <div className="relative z-10 mx-auto flex w-full max-w-[1760px] flex-1 flex-col items-center gap-12 px-8 pt-24 pb-16 md:px-16 md:pt-28 lg:flex-row lg:gap-20 lg:px-20 lg:pt-32 lg:pb-16 2xl:gap-24 2xl:px-24">
         <div className="w-full lg:flex-1">
-            <MainContent featureMasa={featureMasa} />
+            <MainContent secondary={secondary} />
         </div>
 
         <div id="states" className="flex w-full justify-center scroll-mt-24 lg:flex-1">
@@ -50,10 +50,11 @@ export default function HeroSection({ featureMasa = false }: { featureMasa?: boo
   );
 }
 
-function MainContent({ featureMasa }: { featureMasa: boolean }) {
+function MainContent({ secondary }: { secondary: boolean }) {
+  const Heading = secondary ? "h2" : "h1";
   return (
     <header className="flex flex-col gap-6 justify-center">
-      <h1 className="text-white text-5xl md:text-6xl lg:text-7xl">
+      <Heading className="text-white text-5xl md:text-6xl lg:text-7xl">
         <span className="sr-only">
           Malaysian Students&apos; Council of Australia (MASCA)
         </span>
@@ -61,7 +62,7 @@ function MainContent({ featureMasa }: { featureMasa: boolean }) {
           A home for <br /> Malaysians <br /> studying{" "}
           <span className="inAustralia invisible opacity-0"><InAustralia /></span>
         </span>
-      </h1>
+      </Heading>
       <p className="text-gray-300">
         The <strong className="font-semibold">Malaysian Students&apos; Council
         of Australia (MASCA)</strong> is the peak student representative body for
@@ -69,8 +70,8 @@ function MainContent({ featureMasa }: { featureMasa: boolean }) {
         datang, and welcome home.
       </p>
       <div className="flex flex-wrap gap-4">
-        <Button href={featureMasa ? "/masa" : "/events"} variant="accent">
-          {featureMasa ? "Explore MASA 2027" : "See What's On"} <span aria-hidden>&rarr;</span>
+        <Button href="/events" variant="accent">
+          See What&apos;s On <span aria-hidden>&rarr;</span>
         </Button>
         <Button href="/careers" variant="outlineLight">
           <Briefcase /> Careers Board

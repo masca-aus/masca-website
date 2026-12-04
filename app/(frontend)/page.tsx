@@ -52,10 +52,10 @@ export default async function Home() {
   return (
    <main id="main" className="bg-white">
       <AnniversaryIntro />
-      <div className="flex min-h-svh flex-col bg-blue-600">
-        <HeroSection featureMasa={featureMasa} />
-      </div>
       {featureMasa && <MasaFeature />}
+      <div className="flex min-h-svh flex-col bg-blue-600">
+        <HeroSection secondary={featureMasa} />
+      </div>
       <AboutSection />
       <YearbookSection />
       <EventShowcaseSection />
