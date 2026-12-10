@@ -109,6 +109,7 @@ export const roleInput = z
     "Publishing requires an application link, status and at least one discipline.",
   );
 export type Company = z.infer<typeof companyInput> & {
+  logoUrl?: string | null;
   id: string;
   revision: number;
 };

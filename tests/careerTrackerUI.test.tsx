@@ -150,3 +150,49 @@ it("saves a company directly with all chosen industries after a search", async (
   expect(form.get("name")).toBe("Demo supplier");
   expect(form.getAll("industries")).toEqual(["Technology", "Energy"]);
 });
+
+it("searches by opportunity and filters the company table by industry", () => {
+  render(<TrackerEditor groups={[employer]} canEdit={false} />);
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Finance Graduate" } });
+  expect(screen.getByRole("button", { name: /Example employer/ })).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Filters" }));
+  fireEvent.change(screen.getByRole("combobox", { name: "Industry" }), { target: { value: "Energy" } });
+  expect(screen.queryByRole("button", { name: /Example employer/ })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Add company" })).toBeNull();
+});
+
+it("previews a local logo, discards invalid uploads and removes an existing logo on save", async () => {
+  vi.mocked(saveTrackerRecord).mockResolvedValue("");
+  const url = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:preview");
+  const revoke = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+  try {
+    render(<TrackerEditor groups={[{ ...employer, logoUrl: "/stored" }]} canEdit />);
+    fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Edit company" }));
+    const picker = screen.getByLabelText("Company logo", { selector: "input" }) as HTMLInputElement;
+    fireEvent.change(picker, { target: { files: [new File(["image"], "mark.png", { type: "image/png" })] } });
+    expect(screen.getByAltText("Company logo preview").getAttribute("src")).toBe("blob:preview");
+    fireEvent.change(picker, { target: { files: [new File(["invalid"], "mark.txt", { type: "text/plain" })] } });
+    expect(picker.validity.valid).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Discard file" }));
+    expect(picker.validity.valid).toBe(true);
+    expect(screen.getByAltText("Company logo preview").getAttribute("src")).toBe("/stored");
+    fireEvent.click(screen.getByRole("button", { name: "Remove logo" }));
+    expect(screen.queryByAltText("Company logo preview")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Save company" }));
+    await waitFor(() => expect(vi.mocked(saveTrackerRecord)).toHaveBeenCalled());
+    expect(vi.mocked(saveTrackerRecord).mock.calls[0][0].get("removeLogo")).toBe("true");
+  } finally {
+    url.mockRestore();
+    revoke.mockRestore();
+  }
+});
+
+it("uses the saved company logo in both directories", () => {
+  const group = { ...employer, logoUrl: "/api/career-tracker/logos/demo?v=2" };
+  const board = render(<TrackerBoard groups={[group]} />);
+  expect(board.container.querySelector("img")?.getAttribute("src")).toBe(group.logoUrl);
+  board.unmount();
+  const cms = render(<TrackerEditor groups={[group]} canEdit={false} />);
+  expect(cms.container.querySelector("img")?.getAttribute("src")).toBe(group.logoUrl);
+});

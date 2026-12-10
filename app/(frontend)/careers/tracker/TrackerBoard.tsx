@@ -128,7 +128,7 @@ export function TrackerBoard({ groups }: { groups: Group[] }) {
             {matches.map((group) => (
               <details className={styles.company} key={group.id}>
                 <summary>
-                  <CompanyMark name={group.name} />
+                  <CompanyMark key={group.logoUrl} name={group.name} logoUrl={group.logoUrl ?? undefined} />
                   <span className={styles.companyName}>
                     <strong>{group.name}</strong>
                     <span>{group.industries.join(" · ")}</span>

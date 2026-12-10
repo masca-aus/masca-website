@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { CompanyLogoField } from "./CompanyLogoField";
 import { ChoiceSelect } from "@/components/forms/ChoiceSelect";
 import "../eventEditor.css";
 import { saveTrackerRecord } from "@/features/careerTracker/actions";
@@ -165,6 +166,7 @@ export function TrackerRecordForm({
               Company name
               <input name="name" required maxLength={120} defaultValue={selection.group?.name} />
             </label>
+            <CompanyLogoField initial={selection.group?.logoUrl} />
             <TagPicker name="industries" label="Industries" options={industries} initial={selection.group?.industries ?? []} required />
           </>
         ) : (

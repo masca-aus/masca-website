@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS career_tracker_preview.companies (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL, industries text[] NOT NULL,
   revision integer NOT NULL DEFAULT 1
 );
+ALTER TABLE career_tracker_preview.companies ADD COLUMN IF NOT EXISTS logo bytea;
 CREATE UNIQUE INDEX IF NOT EXISTS tracker_company_name ON career_tracker_preview.companies (lower(trim(name)));
 CREATE TABLE IF NOT EXISTS career_tracker_preview.opportunities (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(), company_id uuid NOT NULL REFERENCES career_tracker_preview.companies(id),

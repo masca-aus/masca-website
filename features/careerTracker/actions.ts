@@ -6,6 +6,7 @@ import config from "@payload-config";
 import { z } from "zod";
 import { mayManage, type ApprovedAccount } from "../access/workspacePolicy";
 import { companyInput, roleInput } from "./model";
+import { prepareCompanyLogo } from "./prepareCompanyLogo";
 import { trackerDB } from "./store";
 
 export async function saveTrackerRecord(form: FormData): Promise<string> {
@@ -28,14 +29,24 @@ export async function saveTrackerRecord(form: FormData): Promise<string> {
       if (!parsed.success)
         return "Enter a company name and choose at least one industry.";
       const { name, industries } = parsed.data;
+      const file = form.get("logo");
+      let logo: Buffer | null = null;
+      const hasUpload = file !== null && typeof file !== "string" && (file.size > 0 || file.name !== "");
+      if (hasUpload) {
+        const prepared = await prepareCompanyLogo(file);
+        if (typeof prepared === "string") return prepared;
+        logo = prepared;
+      }
+      const changeLogo = hasUpload || value("removeLogo") === "true";
       result = id
         ? await trackerDB().query(
-            "UPDATE career_tracker_preview.companies SET name=$1,industries=$2,revision=revision+1 WHERE id=$3 AND revision=$4",
-            [name, industries, id, revision],
+            `UPDATE career_tracker_preview.companies SET name=$1, industries=$2, revision=revision+1,
+             logo=CASE WHEN $5 THEN $6::bytea ELSE logo END WHERE id=$3 AND revision=$4`,
+            [name, industries, id, revision, changeLogo, logo],
           )
         : await trackerDB().query(
-            "INSERT INTO career_tracker_preview.companies(name,industries) VALUES ($1,$2)",
-            [name, industries],
+            "INSERT INTO career_tracker_preview.companies(name,industries,logo) VALUES ($1,$2,$3)",
+            [name, industries, logo],
           );
     } else {
       const companyId = value("companyId");
