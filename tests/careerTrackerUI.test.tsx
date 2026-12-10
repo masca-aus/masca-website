@@ -79,12 +79,9 @@ it("removes just one active filter and leaves closed roles without an Apply link
 
 function choose(label: string, value: string) {
   const field = screen.getByRole("combobox", { name: new RegExp(`^${label}\\b`) });
-  if (field instanceof HTMLSelectElement) {
-    fireEvent.change(field, { target: { value } });
-  } else {
-    fireEvent.click(field);
-    fireEvent.click(screen.getByRole("option", { name: value }));
-  }
+  expect(field.tagName).toBe("BUTTON");
+  fireEvent.click(field);
+  fireEvent.click(screen.getByRole("option", { name: value }));
 }
 
 it("saves an opportunity as a draft and retains the form if the server rejects it", async () => {
@@ -183,7 +180,7 @@ it("searches by opportunity and filters the company table by industry", () => {
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Finance Graduate" } });
   expect(screen.getByRole("button", { name: /Example employer/ })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Filters" }));
-  fireEvent.change(screen.getByRole("combobox", { name: "Industry" }), { target: { value: "Energy" } });
+  choose("Industry", "Energy");
   expect(screen.queryByRole("button", { name: /Example employer/ })).toBeNull();
   expect(screen.queryByRole("button", { name: "Add company" })).toBeNull();
 });
@@ -238,4 +235,27 @@ it("inherits the company's sole location without a program location picker", asy
   fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
   await waitFor(() => expect(vi.mocked(saveTrackerRecord)).toHaveBeenCalled());
   expect(vi.mocked(saveTrackerRecord).mock.calls[0][0].get("country")).toBe("Malaysia");
+});
+
+it("loads, changes and clears an existing deadline with the CMS calendar", async () => {
+  vi.mocked(saveTrackerRecord).mockResolvedValue("Keep the form open.");
+  const company = { ...employer, roles: [{ ...employer.roles[0], deadline: "2027-01-31" }] };
+  render(<TrackerEditor groups={[company]} canEdit />);
+  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Edit Computer Science Internship" }));
+  const trigger = screen.getByRole("button", { name: "Choose deadline" });
+  expect(trigger.textContent).toContain("31 Jan 2027");
+  fireEvent.click(trigger);
+  fireEvent.click(await screen.findByRole("button", { name: "Next month" }));
+  fireEvent.click(screen.getByRole("option", { name: /February 3rd, 2027/ }));
+  expect(trigger.textContent).toContain("3 Feb 2027");
+  expect(document.activeElement).toBe(trigger);
+  fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+  await screen.findByRole("alert");
+  expect(vi.mocked(saveTrackerRecord).mock.calls[0][0].get("deadline")).toBe("2027-02-03");
+  fireEvent.click(screen.getByRole("button", { name: "Clear deadline" }));
+  fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+  const saved = vi.mocked(saveTrackerRecord).mock.calls[1][0];
+  expect(saved.get("deadline")).toBe("");
+  expect(saved.get("status")).toBe("Open");
 });

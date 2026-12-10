@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ChevronDown, Search, X } from "lucide-react";
+import { Check, ChevronDown, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { CompanyLogoField } from "./CompanyLogoField";
+import { CareerCalendarControl } from "../CareerCalendarControl";
 import { ChoiceSelect } from "@/components/forms/ChoiceSelect";
 import "../eventEditor.css";
 import { saveTrackerRecord } from "@/features/careerTracker/actions";
@@ -82,7 +83,10 @@ function TagPicker({
         <div className="tracker-editor__options">
           {matches.map((value) => (
             <label key={value}>
-              <input type="checkbox" checked={selected.includes(value)} onChange={() => toggle(value)} />
+              <span className="tracker-editor__check">
+                <input type="checkbox" checked={selected.includes(value)} onChange={() => toggle(value)} />
+                <Check size={13} strokeWidth={3} aria-hidden />
+              </span>
               {value}
             </label>
           ))}
@@ -102,14 +106,11 @@ function SelectField({
   initial?: string;
   required?: boolean;
 }) {
+  const [value, setValue] = useState(initial ?? "");
   return (
-    <label className="tracker-editor__field">
-      <span>{label}{!required && <span className="tracker-editor__required"> (required to publish)</span>}</span>
-      <select name={name} defaultValue={initial ?? ""} required={required}>
-        <option value="">{required ? `Choose ${label.toLowerCase()}` : "Choose status"}</option>
-        {options.map((option) => <option key={option} value={option}>{option}</option>)}
-      </select>
-    </label>
+    <ChoiceSelect name={name} label={required ? label : `${label} (required to publish)`}
+      options={options.map((option) => ({ label: option, value: option }))} searchable={false}
+      value={value} onChange={setValue} required={required} />
   );
 }
 
@@ -117,7 +118,7 @@ function CompanyLocations({ initial = [] }: { initial?: Group["countries"] }) {
   const [selected, setSelected] = useState(initial.length > 1 ? "both" : initial[0] ?? "");
   return (
     <div>
-      <ChoiceSelect name="companyLocation" label="Location" required value={selected} onChange={setSelected}
+      <ChoiceSelect name="companyLocation" label="Location" required searchable={false} value={selected} onChange={setSelected}
         options={[...countries.map((country) => ({ value: country, label: country })), { value: "both", label: "Malaysia and Australia" }]} />
       {countries.filter((country) => selected === "both" || selected === country).map((country) =>
         <input key={country} type="hidden" name="countries" value={country} />)}
@@ -140,6 +141,7 @@ export function TrackerRecordForm({
   const router = useRouter();
   const isCompany = selection.kind === "company";
   const role = selection.kind === "role" ? selection.role : undefined;
+  const [deadline, setDeadline] = useState(role?.deadline ?? "");
   const record = isCompany ? selection.group : role;
   const published = role?.published === true;
   const defaultPublication = published ? publications.published : publications.draft;
@@ -226,10 +228,12 @@ export function TrackerRecordForm({
               <h2 id="tracker-application">Applications</h2>
               <div className="tracker-editor__fieldGrid">
                 <SelectField name="status" label="Application status" options={statuses} initial={role?.status} />
-                <label className="tracker-editor__field">
-                  <span>Deadline <span className="tracker-editor__required">(optional)</span></span>
-                  <input type="date" name="deadline" defaultValue={role?.deadline} />
-                </label>
+                <fieldset className="tracker-editor__deadline masca-event-dates">
+                  <legend>Deadline <span className="tracker-editor__required">(optional)</span></legend>
+                  <input type="hidden" name="deadline" value={deadline} />
+                  <CareerCalendarControl label="Deadline" value={deadline} onChange={setDeadline} disabled={saving}
+                    emptyLabel="Choose a date" clearLabel="Clear deadline" showIcon />
+                </fieldset>
               </div>
               <label className="tracker-editor__field">
                 <span>Application link or email <span className="tracker-editor__required">(required to publish)</span></span>

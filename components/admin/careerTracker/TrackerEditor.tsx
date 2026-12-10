@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Building2, ChevronDown, Eye, FileText, Search } from "lucide-react";
 import { applicationHref, industries, type Group, type Role } from "@/features/careerTracker/model";
+import { ChoiceSelect } from "@/components/forms/ChoiceSelect";
 import { SectionToolbar } from "../SectionToolbar";
 import { TrackerRecordForm, type TrackerSelection } from "./TrackerRecordForm";
 import "./editor.css";
@@ -122,10 +123,8 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
               onClick={() => setFiltersOpen(!filtersOpen)}>Filters{industry && " (1)"} <ChevronDown size={15} aria-hidden /></button>
           </div>
           <div className="tracker-editor__filterPanel" id="tracker-directory-filters" hidden={!filtersOpen}>
-            <label>Industry <select value={industry} onChange={(event) => setIndustry(event.target.value)}>
-              <option value="">All industries</option>
-              {industries.map((name) => <option key={name}>{name}</option>)}
-            </select></label>
+            <ChoiceSelect label="Industry" value={industry} onChange={setIndustry}
+              placeholder="All industries" options={industries.map((value) => ({ label: value, value }))} />
           </div>
           <table className="tracker-editor__companies" aria-label="Companies">
             <thead><tr>
