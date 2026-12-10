@@ -90,7 +90,7 @@
   color: #fff;
 }
 .selectedDetails { animation: detailsIn .45s ease; display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
-.selectedDetails strong { font-size: 15px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.selectedDetails strong { font-size: 15px; font-weight: 600; line-height: 1.2; }
 .selectedDetails small { color: rgba(255, 255, 255, .66); font-size: 11px; }
 .actions { display: flex; gap: 6px; align-items: center; flex: none; }
 .selectedCard a {

@@ -55,6 +55,31 @@ describe('homepage map tour', () => {
     const photo = container.querySelector('img[data-landmark]')!;
     expect(photo.closest('[data-homepage-hero]')?.tagName).toBe('SECTION');
   });
+
+  it('shows the selected chapter’s WhatsApp invite beside Instagram', () => {
+    renderLoadedHero();
+    const communities = [
+      ['New South Wales', 'Malaysian Students in NSW', 'HqM28hI9dRRHJzIYNxKPr4'],
+      ['Queensland', 'Malaysian Students in QLD', 'KKZRG1FKQr1GetSIbuKIu8'],
+      ['Victoria', 'Malaysian Students in VIC', 'LiCRPBwwjErC2p0Bln5I5R'],
+      ['Western Australia', 'Malaysian Students in WA', 'JAAPvfgovmN63xTaQR85Sh'],
+      ['A. Capital Territory', 'MSO@ANU | Malaysians in ACT', 'DpUFRnCq8SVFT40PzUH326'],
+    ];
+
+    for (const [state, name, invite] of communities) {
+      fireEvent.click(pin(state));
+      const whatsapp = screen.getByRole('link', { name: `Join ${name} on WhatsApp` });
+      const instagram = screen.getByRole('link', { name: /on Instagram/ });
+      expect(whatsapp.getAttribute('href')).toBe(`https://chat.whatsapp.com/${invite}`);
+      expect(whatsapp.previousElementSibling).toBe(instagram);
+    }
+
+    for (const state of ['South Australia', 'Tasmania']) {
+      fireEvent.click(pin(state));
+      expect(screen.queryByRole('link', { name: /on WhatsApp/ })).toBeNull();
+    }
+  });
+
   it('crossfades to the loaded state photo on automatic and manual selection', () => {
     renderLoadedHero();
     const photo = (code: string) => document.querySelector(`img[data-landmark="${code}"]`)!;
