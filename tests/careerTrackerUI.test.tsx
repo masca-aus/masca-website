@@ -1,0 +1,131 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import { TrackerBoard } from "@/app/(frontend)/careers/tracker/TrackerBoard";
+import { TrackerEditor } from "@/components/admin/careerTracker/TrackerEditor";
+import { saveTrackerRecord } from "@/features/careerTracker/actions";
+import type { Group } from "@/features/careerTracker/model";
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
+vi.mock("@/features/careerTracker/actions", () => ({ saveTrackerRecord: vi.fn() }));
+
+const employer: Group = {
+  id: "company",
+  name: "Example employer (demo)",
+  industries: ["Technology"],
+  revision: 1,
+  roles: [
+    {
+      id: "intern",
+      revision: 2,
+      companyId: "company",
+      title: "Computer Science Internship",
+      country: "Australia",
+      program: "Internship",
+      disciplines: ["Computer Science"],
+      status: "Open",
+      deadline: "",
+      link: "example.com",
+      published: true,
+    },
+    {
+      id: "grad",
+      revision: 1,
+      companyId: "company",
+      title: "Finance Graduate",
+      country: "Malaysia",
+      program: "Graduate",
+      disciplines: ["Finance"],
+      status: "Closed",
+      deadline: "",
+      link: "example.com",
+      published: true,
+    },
+  ],
+};
+
+afterEach(() => {
+  cleanup();
+  vi.resetAllMocks();
+});
+
+it("removes just one active filter and leaves closed roles without an Apply link", () => {
+  render(<TrackerBoard groups={[employer]} />);
+  const location = screen.getByLabelText("Location") as HTMLSelectElement;
+  const program = screen.getByLabelText("Program") as HTMLSelectElement;
+  const discipline = screen.getByRole("combobox", { name: "Discipline" }) as HTMLSelectElement;
+  fireEvent.change(location, { target: { value: "Australia" } });
+  fireEvent.change(program, { target: { value: "Internship" } });
+  fireEvent.change(discipline, { target: { value: "Computer Science" } });
+
+  expect(screen.getByText("1 employer · 1 opportunity")).toBeTruthy();
+  expect(screen.queryByText("Finance Graduate")).toBeNull();
+  fireEvent.change(location, { target: { value: "Malaysia" } });
+  expect(screen.getByText("0 employers · 0 opportunities")).toBeTruthy();
+
+  fireEvent.click(screen.getByRole("button", { name: "Remove Location filter" }));
+  expect(location.value).toBe("");
+  expect(program.value).toBe("Internship");
+  expect(discipline.value).toBe("Computer Science");
+  expect(screen.getByText("1 employer · 1 opportunity")).toBeTruthy();
+
+  fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+  const closed = screen.getByText("Finance Graduate").closest("article")!;
+  expect(within(closed).queryByRole("link", { hidden: true })).toBeNull();
+  const open = screen.getByText("Computer Science Internship").closest("article")!;
+  expect(within(open).getByRole("link", { hidden: true }).getAttribute("href")).toBe("https://example.com");
+});
+
+it("saves an opportunity as a draft and retains the form if the server rejects it", async () => {
+  vi.mocked(saveTrackerRecord).mockResolvedValue("Save failed. Your entries are still here.");
+  render(<TrackerEditor groups={[employer]} canEdit />);
+  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Add opportunity" }));
+  fireEvent.change(screen.getByLabelText("Opportunity title"), { target: { value: "Preview test" } });
+  fireEvent.change(screen.getByLabelText("Location"), { target: { value: "Malaysia" } });
+  fireEvent.change(screen.getByLabelText("Program"), { target: { value: "Internship" } });
+  fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+
+  await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("Save failed"));
+  const record = vi.mocked(saveTrackerRecord).mock.calls[0][0];
+  expect(record.get("companyId")).toBe("company");
+  expect(record.get("publication")).toBe("Draft");
+  expect((screen.getByLabelText("Opportunity title") as HTMLInputElement).value).toBe("Preview test");
+});
+
+it("moves a published opportunity back to draft without changing its application status", async () => {
+  vi.mocked(saveTrackerRecord).mockResolvedValue("");
+  render(<TrackerEditor groups={[employer]} canEdit />);
+  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Edit Finance Graduate" }));
+  fireEvent.click(screen.getByRole("button", { name: "Move to draft" }));
+
+  await waitFor(() => expect(screen.getByRole("status").textContent).toContain("draft"));
+  const record = vi.mocked(saveTrackerRecord).mock.calls[0][0];
+  expect(record.get("id")).toBe("grad");
+  expect(record.get("publication")).toBe("Draft");
+  expect(record.get("status")).toBe("Closed");
+});
+
+it("publishes a draft with the selected disciplines even after narrowing the picker", async () => {
+  vi.mocked(saveTrackerRecord).mockResolvedValue("");
+  render(<TrackerEditor groups={[employer]} canEdit />);
+  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Add opportunity" }));
+  fireEvent.change(screen.getByLabelText("Opportunity title"), { target: { value: "Preview test" } });
+  fireEvent.change(screen.getByLabelText("Location"), { target: { value: "Australia" } });
+  fireEvent.change(screen.getByLabelText("Program"), { target: { value: "Graduate" } });
+  fireEvent.change(screen.getByRole("searchbox", { name: "Search disciplines" }), { target: { value: "computer" } });
+  fireEvent.click(screen.getByRole("checkbox", { name: "Computer Science" }));
+  fireEvent.change(screen.getByRole("searchbox", { name: "Search disciplines" }), { target: { value: "finance" } });
+  fireEvent.click(screen.getByRole("checkbox", { name: "Finance" }));
+  fireEvent.change(screen.getByLabelText("Application status"), { target: { value: "Rolling" } });
+  fireEvent.change(screen.getByLabelText("Application link or email"), { target: { value: "example.com" } });
+  fireEvent.click(screen.getByRole("button", { name: "Publish" }));
+
+  await waitFor(() => expect(screen.getByRole("status").textContent).toContain("visible"));
+  const record = vi.mocked(saveTrackerRecord).mock.calls[0][0];
+  expect(record.getAll("disciplines")).toEqual(["Computer Science", "Finance"]);
+  expect(record.get("publication")).toBe("Published");
+  expect(record.get("status")).toBe("Rolling");
+});

@@ -1,128 +1,159 @@
 "use client";
+
 import { useState } from "react";
 import {
-  applicationHref,
-  countries,
-  disciplines,
-  filterGroups,
-  industries,
-  programs,
-  statuses,
-  type Filters,
-  type Group,
+  ArrowUpRight, BriefcaseBusiness, Building2, CalendarDays, ChevronDown,
+  GraduationCap, MapPin, SearchX, SlidersHorizontal, X,
+} from "lucide-react";
+import {
+  applicationHref, countries, disciplines, filterGroups, industries, programs,
+  statuses, type Filters, type Group, type Role,
 } from "@/features/careerTracker/model";
-const initial: Filters = {
-  country: "",
-  industry: "",
-  program: "",
-  discipline: "",
-  status: "",
-};
-const fields: [keyof Filters, string, readonly string[]][] = [
-  ["country", "Location", countries],
-  ["industry", "Industry", industries],
-  ["program", "Program", programs],
-  ["discipline", "Discipline", disciplines],
-  ["status", "Status", statuses],
-];
-export function TrackerBoard({ groups }: { groups: Group[] }) {
-  const [filters, set] = useState(initial);
-  const matches = filterGroups(groups, filters);
-  const count = matches.reduce((sum, g) => sum + g.roles.length, 0);
+import CompanyMark from "../CompanyMark";
+import styles from "./tracker.module.css";
+
+const initial: Filters = { country: "", industry: "", program: "", discipline: "", status: "" };
+
+const fields = [
+  { key: "country", label: "Location", options: countries, icon: MapPin },
+  { key: "industry", label: "Industry", options: industries, icon: Building2 },
+  { key: "program", label: "Program", options: programs, icon: BriefcaseBusiness },
+  { key: "discipline", label: "Discipline", options: disciplines, icon: GraduationCap },
+  { key: "status", label: "Status", options: statuses, icon: null },
+] as const;
+
+const deadlineFormat = new Intl.DateTimeFormat("en-AU", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+});
+
+function Opportunity({ role }: { role: Role }) {
+  const href = role.status === "Closed" ? undefined : applicationHref(role.link);
   return (
-    <main className="mx-auto max-w-6xl px-5 pb-24 pt-32 text-blue-600">
-      <h1 className="text-4xl font-bold">Career tracker</h1>
-      <p className="mt-3 mb-8">
-        Explore internships and graduate programs by employer.
-      </p>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {fields.map(([key, label, options]) => (
-          <label className="grid gap-1 font-semibold" key={key}>
-            {label}
-            {key === "discipline" ? (
-              <input
-                list="tracker-disciplines"
-                className="min-w-0 rounded-lg border p-2"
-                placeholder="Any discipline"
-                value={filters.discipline}
-                onChange={(e) =>
-                  set({ ...filters, discipline: e.target.value })
-                }
-              />
-            ) : (
-              <select
-                className="min-w-0 rounded-lg border p-2"
-                value={filters[key]}
-                onChange={(e) => set({ ...filters, [key]: e.target.value })}
-              >
-                <option value="">Any {label.toLowerCase()}</option>
-                {options.map((o) => (
-                  <option key={o}>{o}</option>
-                ))}
-              </select>
-            )}
-          </label>
-        ))}
-        <datalist id="tracker-disciplines">
-          {disciplines.map((d) => (
-            <option key={d} value={d} />
-          ))}
-        </datalist>
-      </div>
-      <div className="my-6 flex items-center justify-between border-b pb-3">
-        <p aria-live="polite">
-          {matches.length} {matches.length === 1 ? "employer" : "employers"} ·{" "}
-          {count} {count === 1 ? "opportunity" : "opportunities"}
+    <article className={styles.opportunity}>
+      <div>
+        <h3>{role.title}</h3>
+        <p className={styles.metadata}>
+          <span><MapPin size={15} aria-hidden />{role.country}</span>
+          <span><BriefcaseBusiness size={15} aria-hidden />{role.program}</span>
+          {role.deadline && (
+            <span>
+              <CalendarDays size={15} aria-hidden />
+              Closes <time dateTime={role.deadline}>{deadlineFormat.format(new Date(role.deadline))}</time>
+            </span>
+          )}
         </p>
-        {Object.values(filters).some(Boolean) && (
-          <button className="underline" onClick={() => set(initial)}>
-            Clear filters
-          </button>
+        <p className={styles.disciplines}>{role.disciplines.join(" · ")}</p>
+      </div>
+      <div className={styles.roleActions}>
+        <span className={styles.badge} data-status={role.status}>{role.status}</span>
+        {href && (
+          <a className={styles.apply} href={href} aria-label={`Apply for ${role.title}`}>
+            Apply <ArrowUpRight size={16} aria-hidden />
+          </a>
         )}
       </div>
-      {!count && <p>No opportunities match these filters.</p>}
-      {matches.map((g) => (
-        <details
-          className="mb-3 rounded-xl border border-blue-100 bg-white p-4"
-          key={g.id}
-        >
-          <summary className="cursor-pointer">
-            <strong>{g.name}</strong>{" "}
-            <span className="ml-2 text-sm">
-              {g.roles.length}{" "}
-              {g.roles.length === 1 ? "opportunity" : "opportunities"} ·{" "}
-              {statuses
-                .map((s) => {
-                  const n = g.roles.filter((r) => r.status === s).length;
-                  return n ? n + " " + s.toLowerCase() : null;
-                })
-                .filter(Boolean)
-                .join(" · ")}
-            </span>
-          </summary>
-          <p className="mt-2 text-sm">{g.industries.join(" · ")}</p>
-          {g.roles.map((r) => (
-            <article key={r.id} className="mt-4 border-t border-blue-100 pt-4">
-              <h2 className="font-semibold">{r.title}</h2>
-              <p>
-                {r.country} · {r.program} · {r.status}
-              </p>
-              <p className="text-sm">
-                {r.disciplines.join(", ")}
-                {r.deadline && " · Deadline " + r.deadline}
-              </p>
-              {r.status !== "Closed" && (
-                <a
-                  className="mt-2 inline-block font-semibold underline"
-                  href={applicationHref(r.link)}
-                >
-                  Apply ↗
-                </a>
-              )}
-            </article>
-          ))}
-        </details>
-      ))}
+    </article>
+  );
+}
+
+export function TrackerBoard({ groups }: { groups: Group[] }) {
+  const [filters, setFilters] = useState(initial);
+  const matches = filterGroups(groups, filters);
+  const count = matches.reduce((sum, group) => sum + group.roles.length, 0);
+  const active = fields.filter(({ key }) => filters[key]);
+
+  function updateFilter(key: keyof Filters, value: string) {
+    setFilters((current) => ({ ...current, [key]: value }));
+  }
+
+  return (
+    <main id="main" className={styles.page}>
+      <header className={styles.hero}>
+        <div className={styles.width}>
+          <p className={styles.eyebrow}>MASCA Careers</p>
+          <h1>Career tracker</h1>
+          <p className={styles.intro}>Find internships and graduate programs in Australia and Malaysia.</p>
+        </div>
+      </header>
+
+      <div className={`${styles.width} ${styles.board}`}>
+        <section className={styles.filters} aria-labelledby="tracker-filters-title">
+          <div className={styles.filterHeader}>
+            <h2 id="tracker-filters-title"><SlidersHorizontal size={19} aria-hidden /> Filter opportunities</h2>
+            {active.length > 0 && (
+              <button type="button" className={styles.clear} onClick={() => setFilters(initial)}>Clear filters</button>
+            )}
+          </div>
+          <div className={styles.filterGrid}>
+            {fields.map(({ key, label, options, icon: Icon }) => (
+              <label key={key} data-filter={key}>
+                {label}
+                <span className={styles.selectWrap}>
+                  {Icon && <Icon className={styles.selectIcon} size={16} aria-hidden />}
+                  <select data-icon={Boolean(Icon)} value={filters[key]} onChange={(event) => updateFilter(key, event.target.value)}>
+                    <option value="">Any {label.toLowerCase()}</option>
+                    {options.map((option) => <option key={option}>{option}</option>)}
+                  </select>
+                  <ChevronDown className={styles.selectArrow} size={15} aria-hidden />
+                </span>
+              </label>
+            ))}
+          </div>
+          {active.length > 0 && (
+            <div className={styles.selected} aria-label="Active filters">
+              {active.map(({ key, label }) => (
+                <button type="button" key={key} aria-label={`Remove ${label} filter`} onClick={() => updateFilter(key, "")}>
+                  {filters[key]} <X size={14} aria-hidden />
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section aria-labelledby="tracker-results-title">
+          <div className={styles.resultsHeader}>
+            <h2 id="tracker-results-title">Employers</h2>
+            <p aria-live="polite">
+              {matches.length} {matches.length === 1 ? "employer" : "employers"} · {count} {count === 1 ? "opportunity" : "opportunities"}
+            </p>
+          </div>
+          {!count && (
+            <div className={styles.empty}>
+              <span className={styles.emptyIcon}><SearchX size={25} aria-hidden /></span>
+              <h3>{active.length ? "No opportunities match these filters." : "No opportunities are listed yet."}</h3>
+              {active.length > 0 && <p>Try a different location, program or discipline.</p>}
+            </div>
+          )}
+          <div className={styles.companies}>
+            {matches.map((group) => (
+              <details className={styles.company} key={group.id}>
+                <summary>
+                  <CompanyMark name={group.name} />
+                  <span className={styles.companyName}>
+                    <strong>{group.name}</strong>
+                    <span>{group.industries.join(" · ")}</span>
+                  </span>
+                  <span className={styles.companyCounts}>
+                    <span className={styles.companyTotal}>
+                      {group.roles.length} {group.roles.length === 1 ? "opportunity" : "opportunities"}
+                    </span>
+                    <span className={styles.companyStatuses}>
+                      {statuses.map((status) => {
+                        const total = group.roles.filter((role) => role.status === status).length;
+                        return total > 0 && <span key={status} className={styles.badge} data-status={status}>{total} {status.toLowerCase()}</span>;
+                      })}
+                    </span>
+                  </span>
+                  <span className={styles.expand}><ChevronDown size={19} aria-hidden /></span>
+                </summary>
+                <div className={styles.opportunities}>
+                  {group.roles.map((role) => <Opportunity key={role.id} role={role} />)}
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      </div>
     </main>
   );
 }

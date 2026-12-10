@@ -1,195 +1,13 @@
 "use client";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { saveTrackerRecord } from "@/features/careerTracker/actions";
+
+import { useEffect, useRef, useState } from "react";
 import {
-  industries,
-  disciplines,
-  countries,
-  programs,
-  statuses,
-  type Group,
-  type Role,
-} from "@/features/careerTracker/model";
+  ArrowUpRight, BriefcaseBusiness, Building2, Check, ChevronDown, Eye, FileText, Plus, Search,
+} from "lucide-react";
+import type { Group } from "@/features/careerTracker/model";
+import { TrackerRecordForm, type TrackerSelection } from "./TrackerRecordForm";
 import "./editor.css";
 
-type Selection =
-  | { kind: "company"; group?: Group }
-  | { kind: "role"; group: Group; role?: Role };
-function Options({ values }: { values: readonly string[] }) {
-  return values.map((v) => <option key={v}>{v}</option>);
-}
-function Tags({
-  name,
-  options,
-  selected,
-}: {
-  name: string;
-  options: string[];
-  selected: string[];
-}) {
-  const [query, setQuery] = useState("");
-  return (
-    <fieldset>
-      <legend>
-        {name === "industries" ? "Industries" : "Eligible disciplines"}
-      </legend>
-      <input
-        aria-label={"Search " + name}
-        placeholder={"Search " + name}
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
-      <div className="tracker-checks">
-        {options.map((v) => (
-          <label
-            key={v}
-            hidden={!v.toLowerCase().includes(query.toLowerCase())}
-          >
-            <input
-              type="checkbox"
-              name={name}
-              value={v}
-              defaultChecked={selected.includes(v)}
-            />
-            {v}
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-function RecordForm({
-  selection,
-  close,
-}: {
-  selection: Selection;
-  close: () => void;
-}) {
-  const [error, setError] = useState(""),
-    [saving, setSaving] = useState(false);
-  const router = useRouter();
-  const company = selection.kind === "company",
-    role = selection.kind === "role" ? selection.role : undefined;
-  const record = company ? selection.group : role;
-  return (
-    <form
-      onSubmit={async (e) => {
-        e.preventDefault();
-        if (saving) return;
-        const form = new FormData(e.currentTarget);
-        setSaving(true);
-        setError("");
-        try {
-          const message = await saveTrackerRecord(form);
-          if (message) setError(message);
-          else {
-            router.refresh();
-            close();
-          }
-        } catch {
-          setError("Save failed. Please try again.");
-        } finally {
-          setSaving(false);
-        }
-      }}
-    >
-      <h2>
-        {record ? "Edit" : "Add"} {company ? "company" : "opportunity"}
-      </h2>
-      <input type="hidden" name="kind" value={selection.kind} />
-      <input type="hidden" name="id" value={record?.id ?? ""} />
-      <input type="hidden" name="revision" value={record?.revision ?? ""} />
-      {company ? (
-        <>
-          <label>
-            Company name
-            <input
-              name="name"
-              required
-              maxLength={120}
-              defaultValue={selection.group?.name}
-            />
-          </label>
-          <Tags
-            name="industries"
-            options={industries}
-            selected={selection.group?.industries ?? []}
-          />
-        </>
-      ) : (
-        <>
-          <p>{selection.group.name}</p>
-          <input type="hidden" name="companyId" value={selection.group.id} />
-          <label>
-            Opportunity title
-            <input
-              name="title"
-              required
-              maxLength={150}
-              defaultValue={role?.title}
-            />
-          </label>
-          <label>
-            Location
-            <select name="country" defaultValue={role?.country}>
-              <Options values={countries} />
-            </select>
-          </label>
-          <label>
-            Program
-            <select name="program" defaultValue={role?.program}>
-              <Options values={programs} />
-            </select>
-          </label>
-          <Tags
-            name="disciplines"
-            options={disciplines}
-            selected={role?.disciplines ?? []}
-          />
-          <label>
-            Application status
-            <select name="status" defaultValue={role?.status ?? ""}>
-              <option value="">Choose status</option>
-              <Options values={statuses} />
-            </select>
-          </label>
-          <label>
-            Deadline (optional)
-            <input type="date" name="deadline" defaultValue={role?.deadline} />
-          </label>
-          <label>
-            Application link or email
-            <input
-              name="link"
-              maxLength={2000}
-              placeholder="company.com/careers"
-              defaultValue={role?.link}
-            />
-          </label>
-          <label>
-            Publication
-            <select
-              name="publication"
-              defaultValue={role?.published ? "Published" : "Draft"}
-            >
-              <Options values={["Draft", "Published"]} />
-            </select>
-          </label>
-        </>
-      )}
-      {error && <p role="alert">{error}</p>}
-      <div>
-        <button type="submit" disabled={saving}>
-          {saving ? "Saving…" : "Save"}
-        </button>{" "}
-        <button type="button" disabled={saving} onClick={close}>
-          Cancel
-        </button>
-      </div>
-    </form>
-  );
-}
 export function TrackerEditor({
   groups,
   canEdit,
@@ -197,54 +15,138 @@ export function TrackerEditor({
   groups: Group[];
   canEdit: boolean;
 }) {
-  const [selection, select] = useState<Selection | null>(null);
+  const [selection, select] = useState<TrackerSelection | null>(null);
+  const [query, setQuery] = useState("");
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const [message, setMessage] = useState("");
+  const listHeading = useRef<HTMLHeadingElement>(null);
+  const returningToList = useRef(false);
+
+  useEffect(() => {
+    if (!selection && returningToList.current) {
+      listHeading.current?.focus();
+      returningToList.current = false;
+    }
+  }, [selection]);
+  const companies = groups.filter((group) => group.name.toLowerCase().includes(query.trim().toLowerCase()));
+  const roles = groups.flatMap((group) => group.roles);
+  const drafts = roles.filter((role) => !role.published).length;
+
+  function open(record: TrackerSelection) {
+    setMessage("");
+    select(record);
+  }
+
+  function close() {
+    returningToList.current = true;
+    select(null);
+  }
+
   return (
     <main className="tracker-editor">
-      <a href="/careers/tracker">View public tracker ↗</a>
-      <h1>New career tracker</h1>
-      {selection ? (
-        <RecordForm selection={selection} close={() => select(null)} />
+      {selection && canEdit ? (
+        <TrackerRecordForm
+          selection={selection}
+          onClose={close}
+          onSave={(confirmation) => {
+            setMessage(confirmation);
+            close();
+          }}
+        />
       ) : (
         <>
-          {canEdit && (
-            <button onClick={() => select({ kind: "company" })}>
-              Add company
-            </button>
-          )}
-          {groups.length === 0 && <p>No companies yet.</p>}
-          {groups.map((group) => (
-            <details key={group.id}>
-              <summary>
-                {group.name} · {group.roles.length} opportunities
-              </summary>
-              <p>{group.industries.join(" · ")}</p>
+          <header className="tracker-editor__header">
+            <div>
+              <h1 ref={listHeading} tabIndex={-1}>New career tracker</h1>
+              <p>Manage employers and their internship and graduate opportunities.</p>
+            </div>
+            <div className="tracker-editor__actions">
+              <a className="tracker-editor__button" href="/careers/tracker" target="_blank" rel="noreferrer">
+                View public tracker <ArrowUpRight size={16} aria-hidden />
+              </a>
               {canEdit && (
-                <div>
-                  <button onClick={() => select({ kind: "company", group })}>
-                    Edit company
-                  </button>{" "}
-                  <button onClick={() => select({ kind: "role", group })}>
-                    Add opportunity
-                  </button>
-                </div>
+                <button className="tracker-editor__button tracker-editor__button--primary" type="button" onClick={() => open({ kind: "company" })}>
+                  <Plus size={17} aria-hidden /> Add company
+                </button>
               )}
-              {group.roles.map((role) => (
-                <div className="tracker-editor-row" key={role.id}>
-                  <span>
-                    {role.title} · {role.status || "Status pending"} ·{" "}
-                    {role.published ? "Published" : "Draft"}
-                  </span>
-                  {canEdit && (
-                    <button
-                      onClick={() => select({ kind: "role", group, role })}
-                    >
-                      Edit opportunity
-                    </button>
-                  )}
-                </div>
-              ))}
-            </details>
-          ))}
+            </div>
+          </header>
+
+          <div className="tracker-editor__stats">
+            <div><Building2 size={19} aria-hidden /><strong>{groups.length}</strong> Companies</div>
+            <div><Eye size={19} aria-hidden /><strong>{roles.length - drafts}</strong> Published</div>
+            <div><FileText size={19} aria-hidden /><strong>{drafts}</strong> Drafts</div>
+          </div>
+
+          {!canEdit && <p className="tracker-editor__notice"><Eye size={17} aria-hidden /> Read-only. National Careers editing access is required to make changes.</p>}
+          <div role="status" className="tracker-editor__success">
+            {message && <><Check size={17} aria-hidden />{message}</>}
+          </div>
+
+          <section className="tracker-editor__directory" aria-labelledby="tracker-companies">
+            <div className="tracker-editor__directoryHeader">
+              <h2 id="tracker-companies">Companies</h2>
+              <div className="tracker-editor__search">
+                <Search size={17} aria-hidden />
+                <input type="search" aria-label="Search companies" placeholder="Search companies" value={query}
+                  onChange={(event) => setQuery(event.target.value)} />
+              </div>
+            </div>
+            {!companies.length && (
+              <p className="tracker-editor__empty">{query.trim() ? "No companies match your search." : "No companies have been added."}</p>
+            )}
+            {companies.map((company) => {
+              const isOpen = expanded === company.id;
+              return (
+                <section className="tracker-editor__company" key={company.id}>
+                  <button className="tracker-editor__companyToggle" type="button"
+                    aria-expanded={isOpen} aria-controls={`tracker-company-${company.id}`}
+                    onClick={() => setExpanded(isOpen ? null : company.id)}>
+                    <span className="tracker-editor__companyIcon"><Building2 size={20} aria-hidden /></span>
+                    <span className="tracker-editor__companyName">
+                      <strong>{company.name}</strong>
+                      <small>{company.industries.join(" · ")}</small>
+                    </span>
+                    <span className="tracker-editor__companyCount">{company.roles.length} {company.roles.length === 1 ? "opportunity" : "opportunities"}</span>
+                    <ChevronDown size={18} aria-hidden />
+                  </button>
+                  <div className="tracker-editor__companyBody" id={`tracker-company-${company.id}`} hidden={!isOpen}>
+                    <div className="tracker-editor__companyToolbar">
+                      <h3>Opportunities</h3>
+                      {canEdit && (
+                        <div className="tracker-editor__actions">
+                          <button className="tracker-editor__button" type="button" onClick={() => open({ kind: "company", group: company })}>Edit company</button>
+                          <button className="tracker-editor__button tracker-editor__button--primary" type="button" onClick={() => open({ kind: "role", group: company })}>
+                            <Plus size={16} aria-hidden /> Add opportunity
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                    {!company.roles.length && <p className="tracker-editor__empty">No opportunities yet.</p>}
+                    {company.roles.map((role) => (
+                      <article className="tracker-editor__role" key={role.id}>
+                        <BriefcaseBusiness className="tracker-editor__roleIcon" size={17} aria-hidden />
+                        <div className="tracker-editor__roleTitle">
+                          <h4>{role.title}</h4>
+                          <p>{role.country} · {role.program}</p>
+                        </div>
+                        <div className="tracker-editor__roleBadges">
+                          <span className="tracker-editor__badge" data-state={role.status}>{role.status || "Status pending"}</span>
+                          <span className="tracker-editor__badge" data-state={role.published ? "Published" : "Draft"}>
+                            {role.published ? "Published" : "Draft"}
+                          </span>
+                        </div>
+                        {canEdit && (
+                          <button className="tracker-editor__button" type="button" aria-label={`Edit ${role.title}`}
+                            onClick={() => open({ kind: "role", group: company, role })}>Edit</button>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </section>
         </>
       )}
     </main>
