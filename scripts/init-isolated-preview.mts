@@ -15,6 +15,7 @@ if (
 
 const connection = new pg.Client({ connectionString: process.env.DATABASE_URI });
 await connection.connect();
+let initializeSchema = false;
 try {
   await connection.query(`CREATE SCHEMA IF NOT EXISTS "${schema}"`);
   const legacyCarePathways = await connection.query(
@@ -148,7 +149,8 @@ try {
     "SELECT count(*)::int AS count FROM information_schema.tables WHERE table_schema = $1",
     [schema],
   );
-  process.env.WORKSPACE_INIT_SCHEMA = tables.rows[0].count === 0 ? "true" : "false";
+  initializeSchema = tables.rows[0].count === 0;
+  process.env.WORKSPACE_INIT_SCHEMA = initializeSchema ? "true" : "false";
 } finally {
   await connection.end();
 }
@@ -161,6 +163,12 @@ let bootstrapError: unknown;
 try {
   if (payload.db.schemaName !== schema) {
     throw new Error("Payload connected to a different schema; refusing to seed preview content.");
+  }
+
+  if (initializeSchema) {
+    const { pushSchema } = payload.db.requireDrizzleKit();
+    const { apply } = await pushSchema(payload.db.schema, payload.db.drizzle, [schema]);
+    await apply();
   }
 
   const existing = await payload.find({
