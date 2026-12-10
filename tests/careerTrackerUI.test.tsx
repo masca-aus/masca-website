@@ -246,6 +246,9 @@ it("loads, changes and clears an existing deadline with the CMS calendar", async
   const trigger = screen.getByRole("button", { name: "Choose deadline" });
   expect(trigger.textContent).toContain("31 Jan 2027");
   fireEvent.click(trigger);
+  fireEvent.pointerDown(screen.getByLabelText("Program name"));
+  expect(trigger.getAttribute("aria-expanded")).toBe("false");
+  fireEvent.click(trigger);
   fireEvent.click(await screen.findByRole("button", { name: "Next month" }));
   fireEvent.click(screen.getByRole("option", { name: /February 3rd, 2027/ }));
   expect(trigger.textContent).toContain("3 Feb 2027");
@@ -253,6 +256,7 @@ it("loads, changes and clears an existing deadline with the CMS calendar", async
   fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
   await screen.findByRole("alert");
   expect(vi.mocked(saveTrackerRecord).mock.calls[0][0].get("deadline")).toBe("2027-02-03");
+  fireEvent.click(trigger);
   fireEvent.click(screen.getByRole("button", { name: "Clear deadline" }));
   fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
   const saved = vi.mocked(saveTrackerRecord).mock.calls[1][0];

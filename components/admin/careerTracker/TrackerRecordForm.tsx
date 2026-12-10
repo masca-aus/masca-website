@@ -232,7 +232,7 @@ export function TrackerRecordForm({
                   <legend>Deadline <span className="tracker-editor__required">(optional)</span></legend>
                   <input type="hidden" name="deadline" value={deadline} />
                   <CareerCalendarControl label="Deadline" value={deadline} onChange={setDeadline} disabled={saving}
-                    emptyLabel="Choose a date" clearLabel="Clear deadline" showIcon />
+                    emptyLabel="Choose a date" clearLabel="Clear deadline" popover />
                 </fieldset>
               </div>
               <label className="tracker-editor__field">
