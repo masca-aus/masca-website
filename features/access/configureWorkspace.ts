@@ -205,7 +205,8 @@ export function configureWorkspace(
                   400,
                 );
               if (
-                originalDoc?.email === process.env.WORKSPACE_BOOTSTRAP_EMAIL &&
+                originalDoc?.email &&
+                originalDoc.email === process.env.WORKSPACE_BOOTSTRAP_EMAIL &&
                 ((data.role && data.role !== "administrator") ||
                   (data.status && data.status !== "active"))
               )

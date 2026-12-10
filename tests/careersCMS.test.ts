@@ -18,6 +18,7 @@ describe('CMS careers public adapter', () => {
  });
  it('rejects missing application details and unsafe URLs before publishing', () => {
   expect(careerPublicationErrors(role)).toEqual({});
+  expect(careerToJob({ ...role, applyUrl: 'example.com/jobs' }, '2026-09-17')?.applyHref).toBe('https://example.com/jobs');
   expect(careerPublicationErrors({ ...role, title: ' ', applyUrl: 'Internal Recruiting' })).toHaveProperty('title');
   expect(careerPublicationErrors({ ...role, applyUrl: 'javascript:alert(1)' })).toHaveProperty('applyUrl');
   expect(careerPublicationErrors({ ...role, applyUrl: 'careers@example.com' })).toEqual({});

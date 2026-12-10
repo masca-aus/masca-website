@@ -48,8 +48,8 @@ it('returns to a server-invalid field after publication', () => {
   expect(screen.getByRole('heading', { name: 'Role and company' })).toBeTruthy();
 });
 it('accepts full web links and email applications but rejects incomplete URLs', () => {
-  for (const applyUrl of ['https://example.com/jobs', 'http://example.com', 'jobs@example.com', 'mailto:jobs@example.com']) expect(careerStepErrors({ applyUrl }, 2)).toEqual({});
-  for (const applyUrl of ['', 'example.com', 'ftp://example.com', 'javascript:alert(1)', 'mailto:invalid']) expect(careerStepErrors({ applyUrl }, 2)).toHaveProperty('applyUrl');
+  for (const applyUrl of ['example.com', 'example.com/apply', 'https://example.com/jobs', 'http://example.com', 'jobs@example.com', 'mailto:jobs@example.com']) expect(careerStepErrors({ applyUrl }, 2)).toEqual({});
+  for (const applyUrl of ['', 'example', 'ftp://example.com', 'javascript:alert(1)', 'mailto:invalid']) expect(careerStepErrors({ applyUrl }, 2)).toHaveProperty('applyUrl');
 });
 it('closes step navigation with Escape and restores focus', () => {
   render(editor());

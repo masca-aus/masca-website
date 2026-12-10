@@ -9,6 +9,7 @@ import React, { createContext, useContext, useEffect, useId, useRef, useState } 
 import Link from 'next/link';
 import { DefaultEditView, SaveDraftButton, PublishButton, useDocumentInfo, useForm, useFormFields, useFormProcessing, useFormSubmitted, useFormModified } from '@payloadcms/ui';
 import type { DocumentViewClientProps } from 'payload';
+import { isMalaysiaOnly } from '@/features/careers/careerModel';
 import { CAREER_STEPS, careerFieldStep, careerStepErrors } from '@/features/careers/careerEditor';
 import { JOB_TYPE_LABEL, WORK_MODE_LABEL, STUDY_LEVEL_LABEL, INTERNATIONAL_LABEL } from '@/utils/careers';
 import './eventEditor.css';
@@ -104,7 +105,7 @@ function CareerReview() {
   const studyLevels = Array.isArray(data.studyLevels) ? data.studyLevels.map(level => STUDY_LEVEL_LABEL[level as keyof typeof STUDY_LEVEL_LABEL] || level).join(', ') : '';
   const groups: [string, string][][] = [
     [['Job type', label('type', JOB_TYPE_LABEL)], ['Industry', value('industry')], ['Company website', value('companyWebsite')]],
-    [['Location', [data.city, data.state, data.country].filter(Boolean).join(', ')], ['Work arrangement', label('workMode', WORK_MODE_LABEL)], ['Eligibility', value('eligibility')], ['Study levels', studyLevels], ['International students', label('international', INTERNATIONAL_LABEL)]],
+    [['Location', [data.city, data.state, data.country].filter(Boolean).join(', ')], ['Work arrangement', label('workMode', WORK_MODE_LABEL)], ['Eligibility', value('eligibility')], ['Study levels', studyLevels], ['International students', isMalaysiaOnly(data.country) ? '' : label('international', INTERNATIONAL_LABEL)]],
     [['Apply at', value('applyUrl')], ['Closing date', date('closes') || 'Rolling applications'], ['Description', value('description')], ['Pay', value('pay')], ['Listed', date('added')], ['Tags', value('tags')], ['Featured', data.featured ? 'Yes' : '']],
   ];
   return <div className="masca-listing-review">

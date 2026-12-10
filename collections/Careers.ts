@@ -10,7 +10,7 @@ import { revalidatePath } from 'next/cache.js';
 import { ValidationError, type Access, type CollectionConfig, type Field, type FieldHook, type Where } from 'payload';
 import { JOB_TYPES, JOB_TYPE_LABEL, WORK_MODES, WORK_MODE_LABEL, INTERNATIONAL_OPTIONS, INTERNATIONAL_LABEL, STUDY_LEVELS, STUDY_LEVEL_LABEL, melbourneToday, deriveJobId } from '../utils/careers.ts';
 import { CAREER_STEPS } from '../features/careers/careerEditor.ts';
-import { careerPublicationErrors } from '../features/careers/careerModel.ts';
+import { careerPublicationErrors, isMalaysiaOnly } from '../features/careers/careerModel.ts';
 import { careerDateWhere, careerLifecycleAction, careerLifecycleIDs, careerListFilter } from '../features/careers/careerLifecycle.ts';
 
 import { careerDeleteAccess, deleteCareerLifecycle } from '../features/careers/careerDeletion.ts';
@@ -62,7 +62,7 @@ export const Careers: CollectionConfig = {
     { name: 'state', type: 'text', label: 'State or region', admin: { description: 'Options follow the selected country. Existing values are preserved.', components: { Field: '/components/admin/CareerChoiceField#CareerChoiceField' } } },
     { name: 'city', type: 'text' },
     { name: 'workMode', type: 'select', label: 'Work mode', options: optionList(WORK_MODES, WORK_MODE_LABEL) },
-    { name: 'international', type: 'select', label: 'International students', defaultValue: 'unsure', options: optionList(INTERNATIONAL_OPTIONS, INTERNATIONAL_LABEL) },
+    { name: 'international', type: 'select', label: 'International students', admin: { condition: (_, data) => !isMalaysiaOnly(data.country) }, defaultValue: 'unsure', options: optionList(INTERNATIONAL_OPTIONS, INTERNATIONAL_LABEL) },
     { name: 'studyLevels', type: 'select', label: 'Study levels', hasMany: true, defaultValue: ['any'], options: optionList(STUDY_LEVELS, STUDY_LEVEL_LABEL) },
     { name: 'eligibility', type: 'textarea', maxLength: 200 },
     { name: 'applyUrl', type: 'text', label: 'Application link or email', required: true },
@@ -92,6 +92,7 @@ export const Careers: CollectionConfig = {
     afterDelete: [({ doc }) => { try { revalidatePath('/careers'); } catch { /* Local API has no Next cache. */ } return doc; }],
     beforeValidate: [({ data, originalDoc }) => {
       if (!data) return data;
+      if (isMalaysiaOnly(data.country ?? originalDoc?.country)) data.international = null;
       // Public links stay stable across title edits and version restores.
       data.slug = originalDoc?.slug || data.slug || `${deriveJobId(data.company || '', data.title || '')}-${randomUUID().slice(0, 8)}`;
       return data;

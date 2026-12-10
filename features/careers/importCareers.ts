@@ -86,6 +86,7 @@ export function planCareerImport(csv: string, source: Pick<SheetConfig, 'sheetId
       _status: 'draft',
     }
     const errors = careerPublicationErrors(data)
+    if (!applyUrl) errors.applyUrl = "Check the imported application link before publishing."
     if (data.title.length > MAX_TITLE_LENGTH) errors.title = `Shorten the title to ${MAX_TITLE_LENGTH} characters before publishing.`
     if (data.company.length > MAX_COMPANY_LENGTH) errors.company = `Shorten the company to ${MAX_COMPANY_LENGTH} characters before publishing.`
     for (const [field, message] of Object.entries(errors)) warn(`Kept as draft: ${field}: ${message}`)

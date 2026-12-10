@@ -1,5 +1,9 @@
 import { JOB_TYPE_LABEL, STUDY_LEVEL_LABEL, toJob, type Job, type JobType, type StudyLevel } from '../../utils/careers.ts';
 
+export function isMalaysiaOnly(country: unknown): boolean {
+  return typeof country === 'string' && country.trim().toLowerCase() === 'malaysia';
+}
+
 export function validCareerDate(value: unknown): boolean {
   if (value == null || value === '') return true;
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -10,13 +14,13 @@ export function validCareerURL(value: unknown, email = false): boolean {
   if (typeof value !== 'string' || !value.trim()) return false;
   const text = value.trim();
   if (email && /^(mailto:)?[^\s@?:/]+@[^\s@?:/]+\.[^\s@?:/]+$/i.test(text)) return true;
-  try { const url = new URL(text); return ['http:', 'https:'].includes(url.protocol) && url.hostname.includes('.') && !url.username && !url.password && !/\s/.test(text); }
+  try { const url = new URL(email && /^[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:[/?#]|$)/i.test(text) ? `https://${text}` : text); return ['http:', 'https:'].includes(url.protocol) && url.hostname.includes('.') && !url.username && !url.password && !/\s/.test(text); }
   catch { return false; }
 }
 export function careerPublicationErrors(data: Record<string, unknown>): Record<string, string> {
   const errors: Record<string, string> = {};
   for (const name of ['title', 'company']) if (typeof data[name] !== 'string' || !String(data[name]).trim()) errors[name] = 'Please complete this field.';
-  if (!validCareerURL(data.applyUrl, true)) errors.applyUrl = 'Enter a full https:// application link or an email address.';
+  if (!validCareerURL(data.applyUrl, true)) errors.applyUrl = 'Enter a website (e.g. company.com), application link or email address.';
   for (const name of ['companyWebsite', 'logoUrl']) if (data[name] && !validCareerURL(data[name])) errors[name] = 'Enter a full http:// or https:// URL.';
   if (data.logoUrl && !String(data.logoUrl).startsWith('https://')) errors.logoUrl = 'Use an https:// logo URL.';
   for (const name of ['closes', 'added']) if (!validCareerDate(data[name])) errors[name] = 'Use a real date in YYYY-MM-DD format.';

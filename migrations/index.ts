@@ -1,3 +1,4 @@
+import * as accountDepartmentIDs from './20261210_010000_account_department_ids';
 import * as accountPhotos from "./20261012_200000_account_photos";
 import * as calendar from './20261010_140000_media_calendar';
 import * as listingChanges from './20261008_140000_listing_changes';
@@ -104,4 +105,5 @@ export const migrations = [
   },
   {up:accountPhotos.up,down:accountPhotos.down,name:"20261012_200000_account_photos"},
   { up: optionalSponsorDate.up, down: optionalSponsorDate.down, name: '20261130_120000_optional_sponsor_date' },
+  { up: accountDepartmentIDs.up, down: accountDepartmentIDs.down, name: '20261210_010000_account_department_ids' },
 ];

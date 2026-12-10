@@ -11,3 +11,12 @@ it('rejects missing required fields, invalid links, impossible dates and missing
  expect(result.ok).toBe(false);
  if(!result.ok) for(const field of ['title','company','applyUrl','closes','accuracyConfirmed']) expect(result.fieldErrors[field]).toBeDefined();
 });
+
+it('accepts bare application domains and drops working rights for Malaysia-only listings', () => {
+  const data = form({ country: 'Malaysia', applyUrl: 'employer.com/careers', international: 'yes' });
+  expect(parseCareerSubmission(data)).toMatchObject({ ok: true, data: { international: null } });
+  data.delete('international');
+  expect(parseCareerSubmission(data).ok).toBe(true);
+  data.set('country', 'Australia & Malaysia');
+  expect(parseCareerSubmission(data).ok).toBe(false);
+});

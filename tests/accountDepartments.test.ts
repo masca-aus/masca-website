@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Field } from 'payload';
 import { configureWorkspace } from '@/features/access/configureWorkspace';
 const users = configureWorkspace([{ slug: 'users', fields: [] }])[0];
@@ -13,4 +13,17 @@ describe('account department assignments', () => {
     expect(await field.access?.update?.({ req: { user: { ...member, role: 'administrator', status: 'suspended' } } } as never)).toBe(false);
     expect(field).not.toHaveProperty('required', true);
   });
+});
+
+it('allows new invitations without a configured recovery email and protects the configured account', async () => {
+  const save = users.hooks!.beforeChange![0];
+  const invite = { data: { email: 'invite@masca.org.au', role: 'editor', status: 'invited', departments: ['chairs'], allContentAccess: true }, req: {}, context: {} };
+  vi.stubEnv('WORKSPACE_BOOTSTRAP_EMAIL', undefined);
+  try {
+    expect(await save(invite as never)).toHaveProperty('sessionRevision');
+    vi.stubEnv('WORKSPACE_BOOTSTRAP_EMAIL', invite.data.email);
+    expect(() => save({ ...invite, originalDoc: { id: 1, email: invite.data.email } } as never)).toThrow('recovery administrator');
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });
