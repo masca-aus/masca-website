@@ -1,8 +1,10 @@
 "use client";
+import { showMediaCalendarInAdmin } from "@/features/mediaCalendar/visibility";
 import { useField } from "@payloadcms/ui";
 import type { CalendarAccess } from "@/features/mediaCalendar/types";
 export function CalendarPermissions({ path }: { path: string }) {
   const { value, setValue } = useField<CalendarAccess | null>({ path });
+  if (!showMediaCalendarInAdmin()) return null;
   const v = value ?? {
     view: false,
     edit: false,

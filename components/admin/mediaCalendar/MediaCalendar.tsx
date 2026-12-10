@@ -1,3 +1,4 @@
+import { showMediaCalendarInAdmin } from "@/features/mediaCalendar/visibility";
 import { DefaultTemplate } from "@payloadcms/next/templates";
 import type { AdminViewServerProps } from "payload";
 import { redirect } from "next/navigation";
@@ -8,6 +9,7 @@ export function MediaCalendar(props: AdminViewServerProps) {
   const { initPageResult } = props;
   const user = initPageResult.req.user as unknown as CalendarUser;
   if (!user) redirect("/admin/login");
+  if (!showMediaCalendarInAdmin()) redirect("/admin");
   if (
     process.env.MEDIA_CALENDAR_ENABLED !== "true" ||
     process.env.WORKSPACE_AUTH_ENABLED !== "true"

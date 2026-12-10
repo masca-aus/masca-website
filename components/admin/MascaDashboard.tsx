@@ -1,3 +1,4 @@
+import { showMediaCalendarInAdmin } from "@/features/mediaCalendar/visibility";
 import {mayUseCalendar} from "@/features/mediaCalendar/policy";
 import type {CalendarUser} from "@/features/mediaCalendar/types";
 import { AdminLink as Link } from './AdminNavigationContext';
@@ -79,7 +80,7 @@ export function DashboardContent({ account, context = dashboardContext(account),
   const areas = orderedAreas(account);
   const isAdmin = !account || mayManagePeople(account);
   const published = publishedRows(account, content);
-  const calendarVisible = mayUseCalendar(account as CalendarUser, "view");
+  const calendarVisible = showMediaCalendarInAdmin() && mayUseCalendar(account as CalendarUser, "view");
   const sections = [{ title: 'Content', areas: areas.filter(area => contentAreas.includes(area as ContentArea)) }, { title: 'Resources', areas: areas.filter(area => !contentAreas.includes(area as ContentArea)) }];
   return <DashboardTabs key={`${context.branch}:${view}`} initialView={view} branch={context.branch}
     metrics={<>{websiteInsights}{contentMetrics ?? <DashboardContentMetrics rows={published} branch={context.branch} />}</>}

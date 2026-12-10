@@ -1,4 +1,5 @@
 "use client";
+import { showMediaCalendarInAdmin } from "@/features/mediaCalendar/visibility";
 import {mayUseCalendar} from "@/features/mediaCalendar/policy";
 import {clearCalendarRecovery} from "@/features/mediaCalendar/localRecovery";
 import type {CalendarUser} from "@/features/mediaCalendar/types";
@@ -60,7 +61,7 @@ export function MascaNav({ visibleEntities }: { visibleEntities: { collections: 
         <nav aria-label="CMS navigation" className="masca-nav__links">
           {<Link restoreContext href="/admin" aria-current={dashboard ? "page" : undefined} className="masca-nav__link"><span className="masca-nav__icon"><House size={18} /></span>Dashboard</Link>}
           {groups.map(group => {
-            const items = group.items.filter(item => item.slug === "media-calendar" ? mayUseCalendar(user as unknown as CalendarUser, "view") : visibleEntities.collections.includes(item.slug));
+            const items = group.items.filter(item => item.slug === "media-calendar" ? showMediaCalendarInAdmin() && mayUseCalendar(user as unknown as CalendarUser, "view") : visibleEntities.collections.includes(item.slug));
             return items.length ? <section key={group.label} aria-label={group.label}>
               <h2>{group.label}</h2>
               {items.map(({ slug, label, icon: Icon, color, href: destination }) => {

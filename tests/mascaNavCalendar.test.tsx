@@ -37,6 +37,7 @@ vi.mock("@payloadcms/ui", () => ({
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
   auth.user.status = "active";
 });
 it("groups the accessible calendar with Content even without collection permissions", () => {
@@ -45,6 +46,7 @@ it("groups the accessible calendar with Content even without collection permissi
     addEventListener() {},
     removeEventListener() {},
   }));
+  vi.stubEnv("NEXT_PUBLIC_SHOW_MEDIA_CALENDAR", "true");
   const { rerender } = render(
     <MascaNav
       visibleEntities={{ collections: ["careers", "events", "media"] }}
@@ -70,7 +72,16 @@ it("keeps the calendar out of navigation for suspended accounts", () => {
     addEventListener() {},
     removeEventListener() {},
   }));
+  vi.stubEnv("NEXT_PUBLIC_SHOW_MEDIA_CALENDAR", "true");
   auth.user.status = "suspended";
   render(<MascaNav visibleEntities={{ collections: ["careers", "events"] }} />);
   expect(screen.queryByRole("link", { name: "Media calendar" })).toBeNull();
+});
+
+it("hides the calendar for a permitted editor by default", () => {
+  vi.stubEnv("NEXT_PUBLIC_SHOW_MEDIA_CALENDAR", undefined);
+  vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+  render(<MascaNav visibleEntities={{ collections: ["careers", "events"] }} />);
+  expect(screen.queryByRole("link", { name: "Media calendar" })).toBeNull();
+  expect(screen.getByRole("link", { name: "Events" })).toBeTruthy();
 });
