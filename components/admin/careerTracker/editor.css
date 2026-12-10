@@ -1,0 +1,59 @@
+.tracker-editor {
+  max-width: 64rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  color: var(--theme-text);
+}
+.tracker-editor details,
+.tracker-editor fieldset,
+.tracker-editor-row {
+  border: 1px solid var(--theme-elevation-200);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+}
+.tracker-editor summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.tracker-editor form {
+  max-width: 42rem;
+  display: grid;
+  gap: 1rem;
+}
+.tracker-editor form > label {
+  display: grid;
+  gap: 0.4rem;
+}
+.tracker-editor input:not([type="checkbox"]),
+.tracker-editor select,
+.tracker-editor button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--theme-elevation-300);
+  background: var(--theme-input-bg);
+  border-radius: 0.35rem;
+  padding: 0.55rem 0.8rem;
+}
+.tracker-editor button {
+  cursor: pointer;
+}
+.tracker-editor-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.tracker-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  max-height: 14rem;
+  overflow: auto;
+  margin-top: 0.75rem;
+}
+.tracker-checks label {
+  padding: 0.3rem;
+}
+.tracker-checks input {
+  margin-right: 0.5rem;
+}

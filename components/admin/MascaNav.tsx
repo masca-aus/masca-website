@@ -18,6 +18,7 @@ import { ThemeToggle } from "./ThemeToggle";
 const groups: { label: string; items: { slug: string; label: string; icon: LucideIcon; color: string; href?: string }[] }[] = [
   { label: "Content", items: [
     { slug: "careers", label: "Careers", icon: BriefcaseBusiness, color: "#ffcc00" },
+    { slug: "tracker", label: "New career tracker", icon: BriefcaseBusiness, color: "#ffcc00", href: "/admin/new-career-tracker" },
     { slug: "events", label: "Events", icon: CalendarDays, color: "#ef476f" },
     { slug: "media-calendar", label: "Media calendar", icon: CalendarDays, color: "#b7b1eb", href: "/admin/media-calendar" },
     { slug: "committee", label: "Committee", icon: Users, color: "#9bdd9b" },
@@ -61,7 +62,7 @@ export function MascaNav({ visibleEntities }: { visibleEntities: { collections: 
         <nav aria-label="CMS navigation" className="masca-nav__links">
           {<Link restoreContext href="/admin" aria-current={dashboard ? "page" : undefined} className="masca-nav__link"><span className="masca-nav__icon"><House size={18} /></span>Dashboard</Link>}
           {groups.map(group => {
-            const items = group.items.filter(item => item.slug === "media-calendar" ? showMediaCalendarInAdmin() && mayUseCalendar(user as unknown as CalendarUser, "view") : visibleEntities.collections.includes(item.slug));
+            const items = group.items.filter(item => item.slug === "media-calendar" ? showMediaCalendarInAdmin() && mayUseCalendar(user as unknown as CalendarUser, "view") : visibleEntities.collections.includes(item.slug === "tracker" ? "careers" : item.slug));
             return items.length ? <section key={group.label} aria-label={group.label}>
               <h2>{group.label}</h2>
               {items.map(({ slug, label, icon: Icon, color, href: destination }) => {
