@@ -2,7 +2,6 @@ import { revalidatePath } from "next/cache.js";
 import type { Access, Field, GlobalConfig } from "payload";
 import {
   mayEditArea,
-  mayView,
   type ApprovedAccount,
 } from "../features/access/workspacePolicy.ts";
 import { defaultCarePageCopy as copy } from "../features/care/carePageCopy.ts";
@@ -67,9 +66,10 @@ export const CarePage: GlobalConfig = {
   slug: "care-page",
   label: "Cares page",
   admin: {
+    // Keep the editor reachable from the Cares board without a second sidebar tab.
+    hidden: true,
     description:
       "Everything on the public Cares page apart from the categories and topics, which are managed under Cares. Any wording left blank shows the standard text.",
-    hidden: ({ user }) => workspaceMode() && !mayView(user as unknown as ApprovedAccount | null, "care-pathways"),
     components: {
       elements: {
         beforeDocumentControls: ["/components/admin/DocumentBackLink#DocumentBackLink"],

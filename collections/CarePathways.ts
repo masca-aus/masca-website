@@ -1,5 +1,5 @@
 import { revalidatePath } from "next/cache.js";
-import { APIError, type Access, type CollectionConfig } from "payload";
+import { APIError, type Access, type CollectionConfig, type Field } from "payload";
 import {
   mayManageSharedContent,
   type ApprovedAccount,
@@ -21,9 +21,15 @@ export const CarePathways: CollectionConfig = {
     hideAPIURL: true,
     components: {
       // Cares → category tiles → topic tiles, instead of one flat table.
-      views: { list: { Component: "/components/admin/cares/CaresBoard#CaresBoard" } },
       edit: {
         beforeDocumentControls: ["/components/admin/DocumentBackLink#DocumentBackLink"],
+        SaveButton: "/components/admin/cares/CaresEditor#CaresSaveControl",
+      },
+      views: {
+        list: { Component: "/components/admin/cares/CaresBoard#CaresBoard" },
+        edit: {
+          default: { Component: "/components/admin/cares/CaresEditor#CaresEditorView" },
+        },
       },
     },
   },
@@ -34,7 +40,12 @@ export const CarePathways: CollectionConfig = {
     delete: authenticated,
   },
   defaultSort: "id",
-  fields: [
+  fields: ([
+    {
+      name: "caresWizardHeader",
+      type: "ui",
+      admin: { components: { Field: "/components/admin/cares/CaresEditor#CaresEditorHeader" }, disableListColumn: true, disableBulkEdit: true },
+    },
     {
       name: "entryType",
       label: "Kind",
@@ -135,7 +146,18 @@ export const CarePathways: CollectionConfig = {
         },
       ],
     },
-  ],
+    {
+      name: "caresWizardFooter",
+      type: "ui",
+      admin: { components: { Field: "/components/admin/cares/CaresEditor#CaresEditorFooter" }, disableListColumn: true, disableBulkEdit: true },
+    },
+  ] as Field[]).map((field) => {
+    const name = "name" in field ? field.name : "";
+    if (["title", "header", "icon", "shortDescription", "parent", "subsections"].includes(name)) {
+      return { ...field, admin: { ...field.admin, className: "masca-cares-field" } } as Field;
+    }
+    return field;
+  }),
   hooks: {
     beforeDelete: [async ({ id, req }) => {
       // Topics would otherwise lose their category and surface as categories.

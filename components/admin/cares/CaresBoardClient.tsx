@@ -21,6 +21,12 @@ export type BoardCategory = {
 
 const COLLECTION = "care-pathways";
 const BOARD_URL = `/admin/collections/${COLLECTION}`;
+const CARES_EDITOR_OPEN_EVENT = "masca:cares-editor-open";
+
+function openCaresEditor(openDrawer: () => void, id?: number | string) {
+  window.dispatchEvent(new CustomEvent(CARES_EDITOR_OPEN_EVENT, { detail: { id: id == null ? null : String(id) } }));
+  openDrawer();
+}
 
 // Mirrors the public page so the tiles read the way the site does.
 const icons: Record<CarePathwayIcon, LucideIcon> = {
@@ -132,7 +138,7 @@ function CategoryView({ category, index, canCreate }: { category: BoardCategory;
           <p>{category.shortDescription}</p>
         </div>
         <div className="cares-board__actions">
-          <button type="button" className="masca-action masca-action--secondary" onClick={openDrawer}>
+          <button type="button" className="masca-action masca-action--secondary" onClick={() => openCaresEditor(openDrawer, category.id)}>
             <Pencil size={15} aria-hidden="true" /> Edit category
           </button>
         </div>
@@ -177,7 +183,7 @@ function TopicTile({ topic }: { topic: BoardTopic }) {
   const refresh = useRefreshAfter(closeDrawer);
   return (
     <>
-      <button type="button" className="cares-tile cares-tile--topic" onClick={openDrawer}>
+      <button type="button" className="cares-tile cares-tile--topic" onClick={() => openCaresEditor(openDrawer, topic.id)}>
         <strong className="cares-tile__title">{topic.title}</strong>
         <span className="cares-tile__text">{topic.shortDescription}</span>
         <span className="cares-tile__footer">
@@ -195,7 +201,7 @@ function AddTile({ label, hint, initialData }: { label: string; hint: string; in
   const router = useRouter();
   return (
     <>
-      <button type="button" className="cares-tile cares-tile--add" onClick={openDrawer}>
+      <button type="button" className="cares-tile cares-tile--add" onClick={() => openCaresEditor(openDrawer)}>
         <span className="cares-tile__plus"><Plus size={22} aria-hidden="true" /></span>
         <strong className="cares-tile__title">{label}</strong>
         <span className="cares-tile__text">{hint}</span>

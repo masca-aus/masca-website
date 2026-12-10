@@ -32,41 +32,39 @@ export default function CareHelplines({
           {helplines.map((helpline) => (
             <li
               key={helpline.id}
-              className={`flex flex-col rounded-xl border bg-white p-6 shadow-sm md:p-7 ${helpline.urgent ? "border-red-100" : "border-blue-100"}`}
+              className={`flex flex-col items-center rounded-xl border bg-white p-6 text-center shadow-sm md:p-7 ${helpline.urgent ? "border-red-100" : "border-blue-100"}`}
             >
-              <div className="pb-6">
-                {helpline.category ? (
-                  <span className={`eyebrow ${helpline.urgent ? "text-red-600" : "text-blue-600"}`}>{helpline.category}</span>
-                ) : null}
+              {helpline.category ? (
+                <span className={`eyebrow ${helpline.urgent ? "text-red-600" : "text-blue-600"}`}>{helpline.category}</span>
+              ) : null}
+              <div>
                 <h3 className="mt-3 font-secondary text-2xl font-bold text-blue-600">{helpline.name}</h3>
-                {helpline.description ? <p className="mt-3 leading-relaxed text-gray-700">{helpline.description}</p> : null}
+                {helpline.description ? <p className="mx-auto mt-3 max-w-sm leading-relaxed text-gray-700">{helpline.description}</p> : null}
               </div>
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-blue-100 pt-5">
-                <a
-                  href={`tel:${dialable(helpline.phone)}`}
-                  className={`inline-flex items-center gap-2 text-2xl font-bold underline decoration-yellow-500 decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${helpline.urgent ? "text-red-600" : "text-blue-600"}`}
-                >
-                  <Phone size={20} strokeWidth={2.25} aria-hidden="true" />
-                  {helpline.phone}
-                  <span className="sr-only">: call {helpline.name}</span>
-                </a>
-                <a
-                  href={`/care/contacts/${encodeURIComponent(helpline.id)}`}
-                  download
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-blue-600 px-3.5 py-2 text-sm font-bold text-blue-600 transition hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-                >
-                  <UserPlus size={16} aria-hidden="true" />
-                  Save contact<span className="sr-only">: {helpline.name}</span>
-                </a>
-              </div>
+              <a
+                href={`tel:${dialable(helpline.phone)}`}
+                className={`mt-1 inline-flex items-center justify-center gap-2 text-2xl font-bold underline decoration-yellow-500 decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${helpline.urgent ? "text-red-600" : "text-blue-600"}`}
+              >
+                <Phone size={20} strokeWidth={2.25} aria-hidden="true" />
+                {helpline.phone}
+                <span className="sr-only">: call {helpline.name}</span>
+              </a>
+              <a
+                href={`/care/contacts/${encodeURIComponent(helpline.id)}`}
+                download
+                className="mt-4 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-blue-600 px-3.5 py-2 text-sm font-bold text-blue-600 transition hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              >
+                <UserPlus size={16} aria-hidden="true" />
+                Save contact<span className="sr-only">: {helpline.name}</span>
+              </a>
             </li>
           ))}
         </ul>
 
-        <div className="mt-8 flex flex-col items-center gap-5 rounded-xl bg-blue-600 px-6 py-8 text-center text-white md:flex-row md:justify-between md:px-9 md:text-left">
-          <div>
+        <div className="mt-8 flex flex-col items-center gap-5 rounded-xl bg-blue-600 px-6 py-8 text-center text-white md:px-9">
+          <div className="w-full">
             <h3 className="font-secondary text-2xl font-bold text-white">{offlineCard.heading}</h3>
-            <p className="mt-2 max-w-2xl text-blue-100">{offlineCard.text}</p>
+            <p className="mx-auto mt-2 text-blue-100 lg:whitespace-nowrap">{offlineCard.text}</p>
           </div>
           <Button href={offlineCard.url} variant="accent" className="shrink-0" target="_blank" rel="noopener">
             <Download size={16} aria-hidden="true" /> {offlineCard.buttonLabel}

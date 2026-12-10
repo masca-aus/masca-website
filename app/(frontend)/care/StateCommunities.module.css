@@ -1,0 +1,466 @@
+.board {
+  position: relative;
+  isolation: isolate;
+  margin-top: 2.75rem;
+  overflow: hidden;
+  border: 1px solid #d6dce1;
+  border-radius: 1.5rem;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  background-color: #fffefa;
+  background-image:
+    linear-gradient(rgba(64, 105, 137, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(64, 105, 137, 0.055) 1px, transparent 1px),
+    linear-gradient(145deg, #fffefa, #fbfcfa 55%, #f5f8f7);
+  background-size: 28px 28px, 28px 28px, cover;
+  box-shadow: 0 18px 42px rgba(24, 45, 67, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.board::before,
+.board::after {
+  position: absolute;
+  z-index: -1;
+  width: 15rem;
+  height: 15rem;
+  border: 1px solid rgba(42, 77, 102, 0.08);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.board::before {
+  top: -10rem;
+  right: -5rem;
+}
+
+.board::after {
+  bottom: -11rem;
+  left: -6rem;
+}
+
+.boardHeader {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(42, 77, 102, 0.15);
+}
+
+.detailEyebrow {
+  color: #b14e42;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.boardTitle {
+  margin: 0;
+  color: #142f62;
+  font-family: var(--font-secondary), Georgia, serif;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 700;
+}
+
+.stampGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 2.8rem 1.1rem;
+  margin: 2.4rem auto 0;
+  padding: 0.5rem 0.1rem 1rem;
+}
+
+.stampItem {
+  display: flex;
+  min-width: 0;
+  justify-content: center;
+}
+
+.stampButton {
+  position: relative;
+  display: flex;
+  width: min(100%, 17rem);
+  flex-direction: column;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transform: rotate(var(--stamp-rotation, 0deg));
+  transition: transform 220ms ease;
+}
+
+.stampButton::before {
+  position: absolute;
+  z-index: 2;
+  top: -0.65rem;
+  width: 3.9rem;
+  height: 1.2rem;
+  background: rgba(236, 207, 139, 0.78);
+  box-shadow: 0 1px 1px rgba(71, 56, 31, 0.08);
+  content: "";
+  transform: rotate(-4deg);
+  transition: opacity 180ms ease;
+}
+
+.stampButton:hover,
+.stampButton:focus-visible {
+  z-index: 3;
+  transform: rotate(0deg) translateY(-0.25rem) scale(1.035);
+}
+
+.stampButton:focus-visible {
+  border-radius: 0.5rem;
+  outline: 3px solid #1f4c86;
+  outline-offset: 0.7rem;
+}
+
+.stampButton:hover::before,
+.stampButton:focus-visible::before {
+  opacity: 0;
+}
+
+.stampPaper {
+  display: block;
+  width: 100%;
+  padding: 0.42rem;
+  border: 7px dotted var(--stamp-colour, #507a98);
+  background: #faf8ef;
+  box-shadow: 0 9px 18px rgba(35, 51, 66, 0.14), 0 2px 4px rgba(35, 51, 66, 0.1);
+}
+
+.stampInner {
+  display: flex;
+  min-height: 13rem;
+  flex-direction: column;
+  border: 1px solid color-mix(in srgb, var(--stamp-colour, #507a98) 48%, white);
+  padding: 0.65rem 0.7rem 0.55rem;
+  color: var(--stamp-colour, #507a98);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
+}
+
+.stampTopline {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  color: var(--stamp-colour, #507a98);
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+}
+
+.landmarkArt {
+  display: block;
+  width: 100%;
+  height: 8.4rem;
+  margin: 0.35rem auto 0;
+}
+
+.stampCaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  border-top: 1px solid color-mix(in srgb, var(--stamp-colour, #507a98) 32%, white);
+  text-align: left;
+}
+
+.stampCaption strong {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.stampCaption span {
+  overflow: hidden;
+  color: #36495a;
+  font-family: Georgia, serif;
+  font-size: 0.7rem;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stampMeta {
+  margin-top: 0.8rem;
+  color: #263c50;
+  font-family: Georgia, serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.stampMeta span {
+  color: #b14e42;
+  padding: 0 0.2rem;
+}
+
+.openHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-top: 0.3rem;
+  color: #687b8d;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 160ms ease;
+}
+
+.stampButton:hover .openHint,
+.stampButton:focus-visible .openHint {
+  color: #b14e42;
+}
+
+.detailDialog {
+  position: fixed;
+  inset: 0;
+  width: min(34rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: min(92vh, 55rem);
+  margin: auto;
+  overflow: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #182f4d;
+}
+
+.detailDialog::backdrop {
+  background: rgba(8, 20, 45, 0.68);
+  backdrop-filter: blur(5px);
+  animation: backdrop-in 180ms ease-out both;
+}
+
+.detailDialog[open] {
+  animation: stamp-zoom 280ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+
+.detailCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid #e3e7e8;
+  border-top: 5px solid var(--stamp-colour, #507a98);
+  border-radius: 1.25rem;
+  padding: clamp(1.5rem, 5vw, 2.6rem);
+  background-color: #fffefa;
+  background-image: linear-gradient(rgba(64, 105, 137, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(64, 105, 137, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  box-shadow: 0 24px 70px rgba(2, 11, 31, 0.28);
+  text-align: center;
+}
+
+.closeButton {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  border: 1px solid #dce3e8;
+  border-radius: 999px;
+  background: white;
+  color: #213b5a;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.closeButton:hover {
+  background: #142f62;
+  color: white;
+}
+
+.closeButton:focus-visible,
+.communityLinks a:focus-visible {
+  outline: 3px solid #22629a;
+  outline-offset: 3px;
+}
+
+.detailEyebrow {
+  margin: 0.25rem 2rem 1.2rem;
+  color: var(--stamp-colour, #507a98);
+}
+
+.stampPaperLarge {
+  width: min(100%, 22rem);
+  padding: 0.62rem;
+  border-width: 9px;
+}
+
+.stampPaperLarge .stampInner {
+  min-height: 16rem;
+  padding: 0.8rem 1rem 0.75rem;
+}
+
+.stampPaperLarge .landmarkArt {
+  height: 10.6rem;
+  margin-top: 0.65rem;
+}
+
+.stampPaperLarge .stampTopline {
+  font-size: 0.65rem;
+}
+
+.stampPaperLarge .stampCaption strong {
+  font-size: 1.2rem;
+}
+
+.stampPaperLarge .stampCaption span {
+  font-size: 0.85rem;
+}
+
+.detailTitle {
+  margin-top: 1.25rem;
+  color: #142f62;
+  font-family: var(--font-secondary), Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+}
+
+.detailLandmark {
+  margin-top: 0.25rem;
+  color: #526678;
+  font-size: 0.95rem;
+}
+
+.detailLandmark span {
+  padding: 0 0.25rem;
+  color: #b14e42;
+}
+
+.communityLinks {
+  display: grid;
+  width: min(100%, 25rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.communityLinks a,
+.linkPlaceholder {
+  display: flex;
+  min-height: 3.75rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  border: 1px solid #d6e0e8;
+  border-radius: 0.8rem;
+  background: white;
+  color: #1c416e;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.communityLinks a:hover {
+  transform: translateY(-2px);
+  border-color: var(--stamp-colour, #507a98);
+  background: #f7fafb;
+}
+
+.linkPlaceholder {
+  cursor: default;
+}
+
+.linkPlaceholder span {
+  color: #738292;
+  font-size: 0.67rem;
+  font-weight: 600;
+}
+
+@keyframes stamp-zoom {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.76) rotate(-2deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (min-width: 48rem) {
+  .stampGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.4rem 2rem;
+    max-width: 63rem;
+    margin-top: 3rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .stampGrid {
+    column-gap: 0.55rem;
+    row-gap: 2rem;
+  }
+
+  .stampButton {
+    width: min(100%, 13.5rem);
+  }
+
+  .stampPaper {
+    padding: 0.3rem;
+    border-width: 5px;
+  }
+
+  .stampInner {
+    min-height: 10rem;
+    padding: 0.5rem;
+  }
+
+  .stampTopline {
+    font-size: 0.43rem;
+  }
+
+  .landmarkArt {
+    height: 6.35rem;
+    margin-top: 0.2rem;
+  }
+
+  .stampCaption strong {
+    font-size: 0.85rem;
+  }
+
+  .stampCaption span {
+    font-size: 0.58rem;
+  }
+
+  .stampMeta {
+    font-size: 0.75rem;
+  }
+
+  .openHint {
+    font-size: 0.62rem;
+  }
+
+  .communityLinks {
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stampButton,
+  .stampButton::before,
+  .openHint,
+  .communityLinks a,
+  .linkPlaceholder,
+  .closeButton {
+    transition: none;
+  }
+
+  .detailDialog[open],
+  .detailDialog::backdrop {
+    animation: none;
+  }
+}

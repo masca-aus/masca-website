@@ -6,7 +6,7 @@ import type {CalendarUser} from "@/features/mediaCalendar/types";
 import { NavToggler, useNav, useAuth } from "@payloadcms/ui";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
-import { BriefcaseBusiness, CalendarDays, Handshake, HeartHandshake, House, LifeBuoy, Images, Building2, Users, UserRound, PanelLeftClose, PanelLeftOpen, ShieldCheck, LogOut, type LucideIcon } from "lucide-react";
+import { BriefcaseBusiness, CalendarDays, Handshake, HeartHandshake, House, Images, Building2, Users, UserRound, PanelLeftClose, PanelLeftOpen, ShieldCheck, LogOut, type LucideIcon } from "lucide-react";
 
 import { version } from "@/package.json";
 
@@ -20,7 +20,6 @@ const groups: { label: string; items: { slug: string; global?: boolean; label: s
     { slug: "events", label: "Events", icon: CalendarDays, color: "#ef476f" },
     { slug: "media-calendar", label: "Media calendar", icon: CalendarDays, color: "#b7b1eb", href: "/admin/media-calendar" },
     { slug: "care-pathways", label: "Cares", icon: HeartHandshake, color: "#83c9b5" },
-    { slug: "care-page", global: true, label: "Cares page", icon: LifeBuoy, color: "#83c9b5" },
     { slug: "committee", label: "Committee", icon: Users, color: "#9bdd9b" },
     { slug: "sponsors", label: "Sponsors", icon: Handshake, color: "#86b8ef" },
   ] },

@@ -46,7 +46,7 @@ export default async function MascaCaresPage() {
 
       <CarePathways intro={page.pathwaysIntro} pathways={pathways} />
 
-      <StateCommunities intro={page.statesIntro} states={page.states} descriptions={page.communities} />
+      <StateCommunities intro={page.statesIntro} />
 
       {/* Shares the state section's background, so it only needs bottom spacing. */}
       <section id="quick-support" aria-labelledby="quick-support-heading" className="bg-blue-50">

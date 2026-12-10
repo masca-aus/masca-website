@@ -1,4 +1,8 @@
+import { CaresEditorHeader as CaresEditorHeader_88ed3e68f158c38840d7bc9bc78261b1 } from '../../../components/admin/cares/CaresEditor'
+import { CaresEditorFooter as CaresEditorFooter_88ed3e68f158c38840d7bc9bc78261b1 } from '../../../components/admin/cares/CaresEditor'
 import { DocumentBackLink as DocumentBackLink_b7eb021eac5b101e7ce71970147e89df } from '../../../components/admin/DocumentBackLink'
+import { CaresSaveControl as CaresSaveControl_88ed3e68f158c38840d7bc9bc78261b1 } from '../../../components/admin/cares/CaresEditor'
+import { CaresEditorView as CaresEditorView_88ed3e68f158c38840d7bc9bc78261b1 } from '../../../components/admin/cares/CaresEditor'
 import { CaresBoard as CaresBoard_42d56175e108a4f8e8001a9e40dac04d } from '../../../components/admin/cares/CaresBoard'
 import { CMSStatusHeading as CMSStatusHeading_f45eec8b84c53ac532890f2ee67945df } from '../../../components/admin/CMSStatusHeading'
 import { CareerCMSStatusCell as CareerCMSStatusCell_7b142bce0343383e5a0dfdc8f07ad33f } from '../../../components/admin/CMSStatusCell'
@@ -14,9 +18,6 @@ import { CareerPublishControl as CareerPublishControl_57c74453f1f49818c0cb8c1e92
 import { CareerSaveControl as CareerSaveControl_57c74453f1f49818c0cb8c1e92524236 } from '../../../components/admin/CareerEditor'
 import { CareerEditorView as CareerEditorView_57c74453f1f49818c0cb8c1e92524236 } from '../../../components/admin/CareerEditor'
 import { CollectionBackLink as CollectionBackLink_b7eb021eac5b101e7ce71970147e89df } from '../../../components/admin/DocumentBackLink'
-import { AccountPhoto as AccountPhoto_19077e57c0b53719868a754215553c8a } from '../../../components/admin/AccountPhoto'
-import { CalendarPermissions as CalendarPermissions_0e5e8be3be6243394165b6acda0870b9 } from '../../../components/admin/mediaCalendar/CalendarPermissions'
-import { ContentPermissionsField as ContentPermissionsField_d1257e98ee6e87bc3a795e8f49bc774e } from '../../../components/admin/ContentPermissionsField'
 import { CommitteeStatusCell as CommitteeStatusCell_d4990eeb700ec5019d3bae61e18f2a3a } from '../../../components/admin/CommitteeStatusCell'
 import { CommitteeEditorHeader as CommitteeEditorHeader_134396005f96c581663d9f2ff7dee8de } from '../../../components/admin/CommitteeEditor'
 import { EditorSection as EditorSection_671b0a745dc229cca2346e4a81fc980a } from '../../../components/admin/EditorSection'
@@ -62,7 +63,11 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/components/admin/cares/CaresEditor#CaresEditorHeader": CaresEditorHeader_88ed3e68f158c38840d7bc9bc78261b1,
+  "/components/admin/cares/CaresEditor#CaresEditorFooter": CaresEditorFooter_88ed3e68f158c38840d7bc9bc78261b1,
   "/components/admin/DocumentBackLink#DocumentBackLink": DocumentBackLink_b7eb021eac5b101e7ce71970147e89df,
+  "/components/admin/cares/CaresEditor#CaresSaveControl": CaresSaveControl_88ed3e68f158c38840d7bc9bc78261b1,
+  "/components/admin/cares/CaresEditor#CaresEditorView": CaresEditorView_88ed3e68f158c38840d7bc9bc78261b1,
   "/components/admin/cares/CaresBoard#CaresBoard": CaresBoard_42d56175e108a4f8e8001a9e40dac04d,
   "/components/admin/CMSStatusHeading#CMSStatusHeading": CMSStatusHeading_f45eec8b84c53ac532890f2ee67945df,
   "/components/admin/CMSStatusCell#CareerCMSStatusCell": CareerCMSStatusCell_7b142bce0343383e5a0dfdc8f07ad33f,
@@ -78,9 +83,6 @@ export const importMap = {
   "/components/admin/CareerEditor#CareerSaveControl": CareerSaveControl_57c74453f1f49818c0cb8c1e92524236,
   "/components/admin/CareerEditor#CareerEditorView": CareerEditorView_57c74453f1f49818c0cb8c1e92524236,
   "/components/admin/DocumentBackLink#CollectionBackLink": CollectionBackLink_b7eb021eac5b101e7ce71970147e89df,
-  "/components/admin/AccountPhoto#AccountPhoto": AccountPhoto_19077e57c0b53719868a754215553c8a,
-  "/components/admin/mediaCalendar/CalendarPermissions#CalendarPermissions": CalendarPermissions_0e5e8be3be6243394165b6acda0870b9,
-  "/components/admin/ContentPermissionsField#ContentPermissionsField": ContentPermissionsField_d1257e98ee6e87bc3a795e8f49bc774e,
   "/components/admin/CommitteeStatusCell#CommitteeStatusCell": CommitteeStatusCell_d4990eeb700ec5019d3bae61e18f2a3a,
   "/components/admin/CommitteeEditor#CommitteeEditorHeader": CommitteeEditorHeader_134396005f96c581663d9f2ff7dee8de,
   "/components/admin/EditorSection#EditorSection": EditorSection_671b0a745dc229cca2346e4a81fc980a,

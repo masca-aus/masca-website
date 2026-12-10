@@ -2,7 +2,7 @@ import { contentAreas, ownershipScopes, permissionsFor, mayManage, mayManageShar
 import { COMMITTEE_DEPARTMENTS } from '../../utils/committeeDepartments.js';
 import type { Where } from 'payload';
 
-export const standardAreas: PermissionArea[] = ['careers', 'events', 'committee', 'sponsors', 'organisations', 'media'];
+export const standardAreas: PermissionArea[] = ['careers', 'events', 'care-pathways', 'committee', 'sponsors', 'organisations', 'media'];
 const priorities: Record<string, PermissionArea[]> = {
   careers: ['careers'], amplifies: ['media', 'events'], cares: ['events'], unites: ['events'],
   treasury: ['sponsors'], secretariat: ['committee', 'organisations'],
