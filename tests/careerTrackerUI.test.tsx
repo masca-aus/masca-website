@@ -78,9 +78,13 @@ it("removes just one active filter and leaves closed roles without an Apply link
 });
 
 function choose(label: string, value: string) {
-  const field = screen.getByRole("combobox", { name: new RegExp(`^${label}(?: \\*)?$`) });
-  fireEvent.click(field);
-  fireEvent.click(screen.getByRole("option", { name: value }));
+  const field = screen.getByRole("combobox", { name: new RegExp(`^${label}\\b`) });
+  if (field instanceof HTMLSelectElement) {
+    fireEvent.change(field, { target: { value } });
+  } else {
+    fireEvent.click(field);
+    fireEvent.click(screen.getByRole("option", { name: value }));
+  }
 }
 
 it("saves an opportunity as a draft and retains the form if the server rejects it", async () => {
@@ -122,12 +126,16 @@ it("publishes a draft with the selected disciplines even after narrowing the pic
   fireEvent.change(screen.getByLabelText("Program name"), { target: { value: "Preview test" } });
   choose("Location", "Australia");
   choose("Type", "Graduate");
+  fireEvent.click(screen.getByRole("button", { name: "Choose disciplines" }));
   fireEvent.change(screen.getByRole("searchbox", { name: "Search disciplines" }), { target: { value: "computer" } });
   fireEvent.click(screen.getByRole("checkbox", { name: "Computer Science" }));
   fireEvent.change(screen.getByRole("searchbox", { name: "Search disciplines" }), { target: { value: "finance" } });
   fireEvent.click(screen.getByRole("checkbox", { name: "Finance" }));
+  fireEvent.keyDown(screen.getByRole("searchbox", { name: "Search disciplines" }), { key: "Escape" });
+  expect(screen.queryByRole("checkbox", { name: "Finance" })).toBeNull();
+  expect(document.activeElement).toBe(screen.getByRole("button", { name: "Change disciplines" }));
   choose("Application status", "Rolling");
-  fireEvent.change(screen.getByLabelText("Application link or email"), { target: { value: "example.com" } });
+  fireEvent.change(screen.getByLabelText(/Application link or email/), { target: { value: "example.com" } });
   fireEvent.click(screen.getByRole("button", { name: "Publish" }));
 
   await waitFor(() => expect(screen.getByRole("status").textContent).toContain("visible"));
@@ -143,6 +151,7 @@ it("saves a company directly with all chosen industries after a search", async (
   fireEvent.click(screen.getByRole("button", { name: "Add company" }));
   fireEvent.change(screen.getByLabelText("Company name"), { target: { value: "Demo supplier" } });
   choose("Location", "Malaysia and Australia");
+  fireEvent.click(screen.getByRole("button", { name: "Choose industries" }));
   fireEvent.click(screen.getByRole("checkbox", { name: "Technology" }));
   fireEvent.change(screen.getByRole("searchbox", { name: "Search industries" }), { target: { value: "energy" } });
   fireEvent.click(screen.getByRole("checkbox", { name: "Energy" }));
@@ -152,6 +161,21 @@ it("saves a company directly with all chosen industries after a search", async (
   expect(form.get("name")).toBe("Demo supplier");
   expect(form.getAll("countries")).toEqual(["Malaysia", "Australia"]);
   expect(form.getAll("industries")).toEqual(["Technology", "Energy"]);
+});
+
+it("shows directory-wide overview totals even when the directory is filtered", () => {
+  const mixed = { ...employer, roles: employer.roles.map((role, index) => ({ ...role, published: index === 1 })) };
+  const empty = { ...employer, id: "empty", name: "Another company", roles: [] };
+  const view = render(<TrackerEditor groups={[mixed, empty]} canEdit={false} />);
+  function counts() {
+    return within(screen.getByLabelText("Tracker overview")).getAllByRole("definition").map((cell) => cell.textContent);
+  }
+  expect(counts()).toEqual(["2", "1", "1"]);
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "No matching company" } });
+  expect(screen.getByText("No companies match your search or filters.")).toBeTruthy();
+  expect(counts()).toEqual(["2", "1", "1"]);
+  view.rerender(<TrackerEditor groups={[]} canEdit />);
+  expect(counts()).toEqual(["0", "0", "0"]);
 });
 
 it("searches by opportunity and filters the company table by industry", () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Building2, ChevronDown, Search } from "lucide-react";
+import { ArrowUpRight, Building2, ChevronDown, Eye, FileText, Search } from "lucide-react";
 import { applicationHref, industries, type Group, type Role } from "@/features/careerTracker/model";
 import { SectionToolbar } from "../SectionToolbar";
 import { TrackerRecordForm, type TrackerSelection } from "./TrackerRecordForm";
@@ -66,6 +66,8 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
       returningToList.current = false;
     }
   }, [selection]);
+  const opportunities = groups.flatMap((group) => group.roles);
+  const publishedCount = opportunities.filter((role) => role.published).length;
   const term = query.trim().toLowerCase();
   const companies = groups.filter((group) => (!industry || group.industries.includes(industry)) &&
     [group.name, ...group.industries, ...group.countries, ...group.roles.map((role) => role.title)].some((text) => text.toLowerCase().includes(term)));
@@ -103,6 +105,11 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
             </div>
             <p>Select a company to manage its opportunities.</p>
           </header>
+          <dl className="tracker-editor__overview" aria-label="Tracker overview">
+            <div><dt><Building2 size={16} aria-hidden />Companies</dt><dd>{groups.length}</dd></div>
+            <div><dt><Eye size={16} aria-hidden />Published opportunities</dt><dd>{publishedCount}</dd></div>
+            <div><dt><FileText size={16} aria-hidden />Draft opportunities</dt><dd>{opportunities.length - publishedCount}</dd></div>
+          </dl>
           {!canEdit && <p className="tracker-editor__notice">Read-only. National Careers editing access is required to make changes.</p>}
           <div role="status" className="tracker-editor__success">{message}</div>
           <div className="tracker-editor__controls">

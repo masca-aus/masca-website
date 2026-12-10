@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Search, X } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { CompanyLogoField } from "./CompanyLogoField";
 import { ChoiceSelect } from "@/components/forms/ChoiceSelect";
@@ -29,6 +29,17 @@ function TagPicker({
 }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(initial);
+  const [expanded, setExpanded] = useState(false);
+  const search = useRef<HTMLInputElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panelId = `tracker-${name}-options`;
+  useEffect(() => { if (expanded) search.current?.focus(); }, [expanded]);
+
+  function closeOptions() {
+    setExpanded(false);
+    setQuery("");
+    trigger.current?.focus();
+  }
   const matches = options.filter((value) => value.toLowerCase().includes(query.trim().toLowerCase()));
 
   function toggle(value: string) {
@@ -39,30 +50,44 @@ function TagPicker({
 
   return (
     <fieldset className="tracker-editor__picker">
-      <legend>{label}{required && <span className="tracker-editor__required"> (required)</span>}</legend>
-      <div className="tracker-editor__search">
-        <Search size={17} aria-hidden />
-        <input type="search" aria-label={`Search ${name}`} placeholder={`Search ${name}`}
-          value={query} onChange={(event) => setQuery(event.target.value)}
-          onKeyDown={(event) => { if (event.key === "Enter") event.preventDefault(); }}
-        />
-      </div>
-      <div className="tracker-editor__tags">
-        {selected.map((value) => (
-          <button type="button" key={value} onClick={() => toggle(value)} aria-label={`Remove ${value}`}>
-            {value} <X size={14} aria-hidden />
-          </button>
-        ))}
+      <legend>{label} <span className="tracker-editor__required">{required ? "(required)" : "(required to publish)"}</span></legend>
+      <div className="tracker-editor__pickerSummary">
+        {selected.length > 0 && (
+          <div className="tracker-editor__tags">
+            {selected.map((value) => (
+              <button type="button" key={value} onClick={() => { toggle(value); trigger.current?.focus(); }}
+                aria-label={`Remove ${value}`}>
+                {value} <X size={14} aria-hidden />
+              </button>
+            ))}
+          </div>
+        )}
+        <button ref={trigger} type="button" aria-expanded={expanded} aria-controls={panelId} className="tracker-editor__button"
+          onClick={() => expanded ? closeOptions() : setExpanded(true)}>
+          {expanded ? "Done" : `${selected.length ? "Change" : "Choose"} ${name}`}
+          {!expanded && <ChevronDown size={15} aria-hidden />}
+        </button>
       </div>
       {selected.map((value) => <input type="hidden" key={value} name={name} value={value} />)}
-      <div className="tracker-editor__options">
-        {matches.map((value) => (
-          <label key={value}>
-            <input type="checkbox" checked={selected.includes(value)} onChange={() => toggle(value)} />
-            {value}
-          </label>
-        ))}
-        {!matches.length && <p>No matches.</p>}
+      <div id={panelId} hidden={!expanded} className="tracker-editor__pickerPanel"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") { event.preventDefault(); closeOptions(); }
+        }}>
+        <div className="tracker-editor__search">
+          <Search size={17} aria-hidden />
+          <input ref={search} type="search" aria-label={`Search ${name}`} placeholder={`Search ${name}`}
+            value={query} onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => { if (event.key === "Enter") event.preventDefault(); }} />
+        </div>
+        <div className="tracker-editor__options">
+          {matches.map((value) => (
+            <label key={value}>
+              <input type="checkbox" checked={selected.includes(value)} onChange={() => toggle(value)} />
+              {value}
+            </label>
+          ))}
+          {!matches.length && <p>No matches.</p>}
+        </div>
       </div>
     </fieldset>
   );
@@ -77,16 +102,14 @@ function SelectField({
   initial?: string;
   required?: boolean;
 }) {
-  const [value, setValue] = useState(initial ?? "");
   return (
-    <ChoiceSelect
-      name={name}
-      label={label}
-      options={options.map((option) => ({ label: option, value: option }))}
-      value={value}
-      required={required}
-      onChange={setValue}
-    />
+    <label className="tracker-editor__field">
+      <span>{label}{!required && <span className="tracker-editor__required"> (required to publish)</span>}</span>
+      <select name={name} defaultValue={initial ?? ""} required={required}>
+        <option value="">{required ? `Choose ${label.toLowerCase()}` : "Choose status"}</option>
+        {options.map((option) => <option key={option} value={option}>{option}</option>)}
+      </select>
+    </label>
   );
 }
 
@@ -184,18 +207,21 @@ export function TrackerRecordForm({
           </>
         ) : (
           <>
-            <input type="hidden" name="companyId" value={selection.group.id} />
-            <label className="tracker-editor__field">
-              Program name
-              <input name="title" required maxLength={150} defaultValue={role?.title} />
-            </label>
-            <div className="tracker-editor__fieldGrid">
-              {selection.group.countries.length === 1
-                ? <input type="hidden" name="country" value={selection.group.countries[0]} />
-                : <SelectField name="country" label="Location" options={selection.group.countries} initial={role?.country} required />}
-              <SelectField name="program" label="Type" options={programs} initial={role?.program} required />
-            </div>
-            <TagPicker name="disciplines" label="Eligible disciplines" options={disciplines} initial={role?.disciplines ?? []} />
+            <section className="tracker-editor__programDetails" aria-labelledby="tracker-program-details">
+              <h2 id="tracker-program-details">Program details</h2>
+              <input type="hidden" name="companyId" value={selection.group.id} />
+              <label className="tracker-editor__field">
+                Program name
+                <input name="title" required maxLength={150} defaultValue={role?.title} />
+              </label>
+              <div className="tracker-editor__fieldGrid">
+                {selection.group.countries.length === 1
+                  ? <input type="hidden" name="country" value={selection.group.countries[0]} />
+                  : <SelectField name="country" label="Location" options={selection.group.countries} initial={role?.country} required />}
+                <SelectField name="program" label="Type" options={programs} initial={role?.program} required />
+              </div>
+              <TagPicker name="disciplines" label="Eligible disciplines" options={disciplines} initial={role?.disciplines ?? []} />
+            </section>
             <section className="tracker-editor__applications" aria-labelledby="tracker-application">
               <h2 id="tracker-application">Applications</h2>
               <div className="tracker-editor__fieldGrid">
@@ -206,10 +232,10 @@ export function TrackerRecordForm({
                 </label>
               </div>
               <label className="tracker-editor__field">
-                Application link or email
+                <span>Application link or email <span className="tracker-editor__required">(required to publish)</span></span>
                 <input name="link" maxLength={2000} placeholder="https://company.com/careers" defaultValue={role?.link} />
               </label>
-              <p className="tracker-editor__hint">Closing applications removes the Apply link. Moving the opportunity to draft hides the listing.</p>
+              <p className="tracker-editor__hint">Students can use the Apply link when applications are Open or Rolling.</p>
             </section>
           </>
         )}
