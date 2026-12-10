@@ -56,14 +56,18 @@ try {
     "SELECT 1 FROM information_schema.columns WHERE table_schema = $1 AND table_name = 'care_pathways' AND column_name = 'sort_order'",
     [schema],
   );
-  if (legacySortOrder.rowCount) {
+  const carePathwayTable = await connection.query(
+    "SELECT 1 FROM information_schema.tables WHERE table_schema = $1 AND table_name = 'care_pathways'",
+    [schema],
+  );
+  if (carePathwayTable.rowCount && legacySortOrder.rowCount) {
     await connection.query(`ALTER TABLE "${schema}"."care_pathways" DROP COLUMN "sort_order"`);
   }
   const entryTypeColumn = await connection.query(
     "SELECT 1 FROM information_schema.columns WHERE table_schema = $1 AND table_name = 'care_pathways' AND column_name = 'entry_type'",
     [schema],
   );
-  if (!entryTypeColumn.rowCount) {
+  if (carePathwayTable.rowCount && !entryTypeColumn.rowCount) {
     await connection.query("BEGIN");
     try {
       await connection.query(`
@@ -87,10 +91,6 @@ try {
       throw error;
     }
   }
-  const carePathwayTable = await connection.query(
-    "SELECT 1 FROM information_schema.tables WHERE table_schema = $1 AND table_name = 'care_pathways'",
-    [schema],
-  );
   if (carePathwayTable.rowCount) {
     await connection.query(`
       ALTER TABLE "${schema}"."care_pathways" ADD COLUMN IF NOT EXISTS "header" varchar;
