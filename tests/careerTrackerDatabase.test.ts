@@ -28,6 +28,12 @@ describe.runIf(!!url)("tracker company and logo lifecycle in disposable Postgres
         id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL, industries text[] NOT NULL, revision integer NOT NULL DEFAULT 1
       );
       INSERT INTO career_tracker_preview.companies (name,industries) VALUES ('Legacy',ARRAY['Technology']);
+      CREATE TABLE career_tracker_preview.opportunities (
+        id uuid PRIMARY KEY DEFAULT gen_random_uuid(), company_id uuid NOT NULL REFERENCES career_tracker_preview.companies(id),
+        data jsonb NOT NULL, published boolean NOT NULL DEFAULT false, revision integer NOT NULL DEFAULT 1
+      );
+      INSERT INTO career_tracker_preview.opportunities(company_id,data)
+      SELECT id,jsonb_build_object('country',country) FROM career_tracker_preview.companies, unnest(ARRAY['Australia','Malaysia']) country;
       DO $$ BEGIN CREATE ROLE anon; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
       DO $$ BEGIN CREATE ROLE authenticated; EXCEPTION WHEN duplicate_object THEN NULL; END $$;`);
     await db.query(trackerDDL);
@@ -40,11 +46,12 @@ describe.runIf(!!url)("tracker company and logo lifecycle in disposable Postgres
   });
 
   it("keeps logo saves atomic and serves draft-only logos only to CMS viewers", async () => {
-    expect((await loadTracker(true))[0]).toMatchObject({ name: "Legacy", logoUrl: null });
+    expect((await loadTracker(true))[0]).toMatchObject({ name: "Legacy", countries: ["Australia", "Malaysia"], logoUrl: null });
     const company = new FormData();
     company.set("kind", "company");
     company.set("name", "Logo test");
     company.append("industries", "Technology");
+    company.append("countries", "Australia");
     async function upload(color: string) {
       const png = await sharp({ create: { width: 64, height: 32, channels: 4, background: color } }).png().toBuffer();
       return new File([new Uint8Array(png)], "logo.png", { type: "image/png" });
@@ -74,11 +81,12 @@ describe.runIf(!!url)("tracker company and logo lifecycle in disposable Postgres
     expect((await bytes()).equals(original)).toBe(false);
 
     const role = new FormData();
-    for (const [key, value] of Object.entries({ kind: "role", companyId: saved.id, title: "Draft role", country: "Australia",
+    for (const [key, value] of Object.entries({ kind: "role", companyId: saved.id, title: "Draft role",
       program: "Internship", disciplines: "Computer Science", status: "Open", deadline: "", link: "example.com", publication: "Draft" })) role.set(key, value);
     expect(await saveTrackerRecord(role)).toBe("");
     expect(await loadTracker()).toEqual([]);
     const draft = (await loadTracker(true)).find((group) => group.id === saved.id)!.roles[0];
+    expect(draft.country).toBe("Australia");
     role.set("id", draft.id);
     role.set("revision", "1");
     role.set("publication", "Published");
@@ -99,6 +107,21 @@ describe.runIf(!!url)("tracker company and logo lifecycle in disposable Postgres
 
     company.set("revision", "3");
     company.delete("logo");
+    company.set("countries", "Malaysia");
+    expect(await saveTrackerRecord(company)).toContain("still uses Australia");
+    company.append("countries", "Australia");
+    expect(await saveTrackerRecord(company)).toBe("");
+    role.set("revision", "4");
+    expect(await saveTrackerRecord(role)).toContain("Choose a location");
+    role.set("country", "Malaysia");
+    expect(await saveTrackerRecord(role)).toBe("");
+    company.set("revision", "4");
+    company.set("countries", "Malaysia");
+    expect(await saveTrackerRecord(company)).toBe("");
+    role.set("country", "Australia");
+    role.set("revision", "5");
+    expect(await saveTrackerRecord(role)).toContain("Choose a location");
+    company.set("revision", "5");
     company.set("removeLogo", "true");
     expect(await saveTrackerRecord(company)).toBe("");
     expect((await logo()).status).toBe(404);

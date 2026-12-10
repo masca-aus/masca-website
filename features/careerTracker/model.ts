@@ -85,6 +85,7 @@ export const statuses = ["Open", "Closed", "Rolling"] as const;
 export const companyInput = z.object({
   name: z.string().trim().min(1).max(120),
   industries: z.array(z.enum(industries)).min(1),
+  countries: z.array(z.enum(countries)).min(1, "Choose at least one company location.").transform((values) => countries.filter((country) => values.includes(country))),
 });
 export const roleInput = z
   .object({

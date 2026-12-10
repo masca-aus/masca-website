@@ -13,7 +13,7 @@ export function trackerDB() {
 export async function loadTracker(includeDrafts = false): Promise<Group[]> {
   const result = await trackerDB().query<Company & { roles: Role[] }>(
     `
-    SELECT c.id, c.name, c.industries, c.revision,
+    SELECT c.id, c.name, c.industries, c.countries, c.revision,
       CASE WHEN c.logo IS NOT NULL THEN '/api/career-tracker/logos/' || c.id || '?v=' || c.revision END AS "logoUrl",
       COALESCE(jsonb_agg(r.data || jsonb_build_object('id',r.id,'companyId',c.id,'revision',r.revision,'published',r.published)
       ORDER BY r.data->>'title', r.id) FILTER (WHERE r.id IS NOT NULL),'[]') AS roles

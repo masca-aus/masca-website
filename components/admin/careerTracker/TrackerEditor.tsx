@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Building2, ChevronDown, Search } from "lucide-react";
-import { industries, type Group, type Role } from "@/features/careerTracker/model";
+import { applicationHref, industries, type Group, type Role } from "@/features/careerTracker/model";
 import { SectionToolbar } from "../SectionToolbar";
 import { TrackerRecordForm, type TrackerSelection } from "./TrackerRecordForm";
 import "./editor.css";
@@ -27,20 +27,22 @@ function OpportunityList({ company, canEdit, open }: {
         <h2>Opportunities</h2>
         {canEdit && <div className="tracker-editor__actions">
           <button className="tracker-editor__button" type="button" onClick={() => open({ kind: "company", group: company })}>Edit company</button>
-          <button className="tracker-editor__button tracker-editor__button--filled" type="button" onClick={() => open({ kind: "role", group: company })}>Add opportunity</button>
+          {company.countries.length > 0 && <button className="tracker-editor__button tracker-editor__button--filled" type="button" onClick={() => open({ kind: "role", group: company })}>Add opportunity</button>}
         </div>}
       </div>
-      {!company.roles.length ? <p className="tracker-editor__empty">No opportunities yet.</p> : (
+      {!company.roles.length ? <p className="tracker-editor__empty">{!company.countries.length && canEdit ? "Edit the company and set its location to add a program." : "No opportunities yet."}</p> : (
         <table className="tracker-editor__roles" aria-label={`Opportunities at ${company.name}`}>
-          <thead><tr>{["Title", "Location", "Program", "Applications", "Visibility", "Closing date"].map((label) =>
+          <thead><tr>{["Program", "Type", "Discipline", "Status", "Deadline", "Link", "Visibility"].map((label) =>
             <th scope="col" key={label}>{label}</th>)}</tr></thead>
           <tbody>{company.roles.map((role) => <tr key={role.id}>
-            <th scope="row">{title(role)}</th>
-            <td data-label="Location">{role.country}</td>
-            <td data-label="Program">{role.program}</td>
-            <td data-label="Applications"><span className="tracker-editor__badge" data-state={role.status}>{role.status || "Unspecified"}</span></td>
+            <th scope="row">{title(role)}{company.countries.length > 1 && <small className="tracker-editor__programCountry">{role.country}</small>}</th>
+            <td data-label="Type">{role.program}</td>
+            <td data-label="Discipline">{role.disciplines.join(", ") || "Unspecified"}</td>
+            <td data-label="Status"><span className="tracker-editor__badge" data-state={role.status}>{role.status || "Unspecified"}</span></td>
+            <td data-label="Deadline">{role.deadline ? <time dateTime={role.deadline}>{deadlineFormat.format(new Date(role.deadline))}</time> : "No closing date"}</td>
+            <td data-label="Link">{applicationHref(role.link) ? <a href={applicationHref(role.link)} target="_blank" rel="noreferrer"
+              aria-label={`Application link for ${role.title}`}>View link</a> : "—"}</td>
             <td data-label="Visibility"><span className="tracker-editor__badge" data-state={role.published ? "Published" : "Draft"}>{role.published ? "Published" : "Draft"}</span></td>
-            <td data-label="Closing date">{role.deadline ? <time dateTime={role.deadline}>{deadlineFormat.format(new Date(role.deadline))}</time> : "No closing date"}</td>
           </tr>)}</tbody>
         </table>
       )}
@@ -66,7 +68,7 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
   }, [selection]);
   const term = query.trim().toLowerCase();
   const companies = groups.filter((group) => (!industry || group.industries.includes(industry)) &&
-    [group.name, ...group.industries, ...group.roles.map((role) => role.title)].some((text) => text.toLowerCase().includes(term)));
+    [group.name, ...group.industries, ...group.countries, ...group.roles.map((role) => role.title)].some((text) => text.toLowerCase().includes(term)));
 
   function open(record: TrackerSelection) {
     setMessage("");
@@ -120,7 +122,7 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
           </div>
           <table className="tracker-editor__companies" aria-label="Companies">
             <thead><tr>
-              <th scope="col">Company</th><th scope="col" className="tracker-editor__wide">Industry</th><th scope="col">Opportunities</th>
+              <th scope="col">Company</th><th scope="col" className="tracker-editor__wide">Industry</th><th scope="col">Location</th><th scope="col" className="tracker-editor__wide">Opportunities</th>
               <th scope="col" className="tracker-editor__wide">Published</th><th scope="col" className="tracker-editor__wide">Drafts</th>
             </tr></thead>
             <tbody>
@@ -143,11 +145,12 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
                       </button>
                     </th>
                     <td className="tracker-editor__wide">{company.industries.join(", ")}</td>
-                    <td>{company.roles.length}</td>
+                    <td>{company.countries.join(", ") || "Unspecified"}</td>
+                    <td className="tracker-editor__wide">{company.roles.length}</td>
                     <td className="tracker-editor__wide">{published}</td>
                     <td className="tracker-editor__wide">{company.roles.length - published}</td>
                   </tr>
-                  {isOpen && <tr id={`company-${company.id}`}><td colSpan={5} className="tracker-editor__detailCell">
+                  {isOpen && <tr id={`company-${company.id}`}><td colSpan={6} className="tracker-editor__detailCell">
                     <OpportunityList company={company} canEdit={canEdit} open={open} />
                   </td></tr>}
                 </Fragment>;

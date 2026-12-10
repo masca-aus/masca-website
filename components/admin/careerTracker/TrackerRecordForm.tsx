@@ -90,6 +90,18 @@ function SelectField({
   );
 }
 
+function CompanyLocations({ initial = [] }: { initial?: Group["countries"] }) {
+  const [selected, setSelected] = useState(initial.length > 1 ? "both" : initial[0] ?? "");
+  return (
+    <div>
+      <ChoiceSelect name="companyLocation" label="Location" required value={selected} onChange={setSelected}
+        options={[...countries.map((country) => ({ value: country, label: country })), { value: "both", label: "Malaysia and Australia" }]} />
+      {countries.filter((country) => selected === "both" || selected === country).map((country) =>
+        <input key={country} type="hidden" name="countries" value={country} />)}
+    </div>
+  );
+}
+
 export function TrackerRecordForm({
   selection, onClose, onSave,
 }: {
@@ -151,7 +163,7 @@ export function TrackerRecordForm({
           <h1 ref={heading} id="tracker-record-title" tabIndex={-1}>
             {record ? "Edit" : "Add"} {isCompany ? "company" : "opportunity"}
           </h1>
-          {selection.kind === "role" && <p>{selection.group.name}</p>}
+          {selection.kind === "role" && <p>{selection.group.name}{selection.group.countries.length === 1 && ` · ${selection.group.countries[0]}`}</p>}
         </div>
         {!isCompany && <span className="masca-wizard-badge" data-live={published}>{defaultPublication}</span>}
       </header>
@@ -166,19 +178,22 @@ export function TrackerRecordForm({
               Company name
               <input name="name" required maxLength={120} defaultValue={selection.group?.name} />
             </label>
-            <CompanyLogoField initial={selection.group?.logoUrl} />
             <TagPicker name="industries" label="Industries" options={industries} initial={selection.group?.industries ?? []} required />
+            <CompanyLocations initial={selection.group?.countries} />
+            <CompanyLogoField initial={selection.group?.logoUrl} />
           </>
         ) : (
           <>
             <input type="hidden" name="companyId" value={selection.group.id} />
             <label className="tracker-editor__field">
-              Opportunity title
+              Program name
               <input name="title" required maxLength={150} defaultValue={role?.title} />
             </label>
             <div className="tracker-editor__fieldGrid">
-              <SelectField name="country" label="Location" options={countries} initial={role?.country} required />
-              <SelectField name="program" label="Program" options={programs} initial={role?.program} required />
+              {selection.group.countries.length === 1
+                ? <input type="hidden" name="country" value={selection.group.countries[0]} />
+                : <SelectField name="country" label="Location" options={selection.group.countries} initial={role?.country} required />}
+              <SelectField name="program" label="Type" options={programs} initial={role?.program} required />
             </div>
             <TagPicker name="disciplines" label="Eligible disciplines" options={disciplines} initial={role?.disciplines ?? []} />
             <section className="tracker-editor__applications" aria-labelledby="tracker-application">

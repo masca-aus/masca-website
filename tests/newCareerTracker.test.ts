@@ -24,6 +24,7 @@ const group: Group = {
   id: "c",
   revision: 1,
   name: "Example employer",
+  countries: ["Malaysia", "Australia"],
   industries: ["Technology", "Banking and Finance"],
   roles: [
     internship,

@@ -12,6 +12,7 @@ vi.mock("@/features/careerTracker/actions", () => ({ saveTrackerRecord: vi.fn() 
 const employer: Group = {
   id: "company",
   name: "Example employer (demo)",
+  countries: ["Malaysia", "Australia"],
   industries: ["Technology"],
   revision: 1,
   roles: [
@@ -52,7 +53,7 @@ afterEach(() => {
 it("removes just one active filter and leaves closed roles without an Apply link", () => {
   render(<TrackerBoard groups={[employer]} />);
   const location = screen.getByLabelText("Location") as HTMLSelectElement;
-  const program = screen.getByLabelText("Program") as HTMLSelectElement;
+  const program = screen.getByLabelText("Type") as HTMLSelectElement;
   const discipline = screen.getByRole("combobox", { name: "Discipline" }) as HTMLSelectElement;
   fireEvent.change(location, { target: { value: "Australia" } });
   fireEvent.change(program, { target: { value: "Internship" } });
@@ -87,16 +88,16 @@ it("saves an opportunity as a draft and retains the form if the server rejects i
   render(<TrackerEditor groups={[employer]} canEdit />);
   fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
   fireEvent.click(screen.getByRole("button", { name: "Add opportunity" }));
-  fireEvent.change(screen.getByLabelText("Opportunity title"), { target: { value: "Preview test" } });
+  fireEvent.change(screen.getByLabelText("Program name"), { target: { value: "Preview test" } });
   choose("Location", "Malaysia");
-  choose("Program", "Internship");
+  choose("Type", "Internship");
   fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
 
   await waitFor(() => expect(screen.getByRole("alert").textContent).toContain("Save failed"));
   const record = vi.mocked(saveTrackerRecord).mock.calls[0][0];
   expect(record.get("companyId")).toBe("company");
   expect(record.get("publication")).toBe("Draft");
-  expect((screen.getByLabelText("Opportunity title") as HTMLInputElement).value).toBe("Preview test");
+  expect((screen.getByLabelText("Program name") as HTMLInputElement).value).toBe("Preview test");
 });
 
 it("moves a published opportunity back to draft without changing its application status", async () => {
@@ -118,9 +119,9 @@ it("publishes a draft with the selected disciplines even after narrowing the pic
   render(<TrackerEditor groups={[employer]} canEdit />);
   fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
   fireEvent.click(screen.getByRole("button", { name: "Add opportunity" }));
-  fireEvent.change(screen.getByLabelText("Opportunity title"), { target: { value: "Preview test" } });
+  fireEvent.change(screen.getByLabelText("Program name"), { target: { value: "Preview test" } });
   choose("Location", "Australia");
-  choose("Program", "Graduate");
+  choose("Type", "Graduate");
   fireEvent.change(screen.getByRole("searchbox", { name: "Search disciplines" }), { target: { value: "computer" } });
   fireEvent.click(screen.getByRole("checkbox", { name: "Computer Science" }));
   fireEvent.change(screen.getByRole("searchbox", { name: "Search disciplines" }), { target: { value: "finance" } });
@@ -141,6 +142,7 @@ it("saves a company directly with all chosen industries after a search", async (
   render(<TrackerEditor groups={[employer]} canEdit />);
   fireEvent.click(screen.getByRole("button", { name: "Add company" }));
   fireEvent.change(screen.getByLabelText("Company name"), { target: { value: "Demo supplier" } });
+  choose("Location", "Malaysia and Australia");
   fireEvent.click(screen.getByRole("checkbox", { name: "Technology" }));
   fireEvent.change(screen.getByRole("searchbox", { name: "Search industries" }), { target: { value: "energy" } });
   fireEvent.click(screen.getByRole("checkbox", { name: "Energy" }));
@@ -148,6 +150,7 @@ it("saves a company directly with all chosen industries after a search", async (
   await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Company saved"));
   const form = vi.mocked(saveTrackerRecord).mock.calls[0][0];
   expect(form.get("name")).toBe("Demo supplier");
+  expect(form.getAll("countries")).toEqual(["Malaysia", "Australia"]);
   expect(form.getAll("industries")).toEqual(["Technology", "Energy"]);
 });
 
@@ -195,4 +198,20 @@ it("uses the saved company logo in both directories", () => {
   board.unmount();
   const cms = render(<TrackerEditor groups={[group]} canEdit={false} />);
   expect(cms.container.querySelector("img")?.getAttribute("src")).toBe(group.logoUrl);
+});
+
+it("inherits the company's sole location without a program location picker", async () => {
+  vi.mocked(saveTrackerRecord).mockResolvedValue("");
+  const company: Group = { ...employer, countries: ["Malaysia"], roles: [] };
+  render(<TrackerEditor groups={[company]} canEdit />);
+  const columns = screen.getAllByRole("columnheader").map((cell) => cell.textContent);
+  expect(columns.slice(0, 3)).toEqual(["Company", "Industry", "Location"]);
+  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Add opportunity" }));
+  expect(screen.queryByRole("combobox", { name: /Location/ })).toBeNull();
+  fireEvent.change(screen.getByLabelText("Program name"), { target: { value: "Finance graduate intake" } });
+  choose("Type", "Graduate");
+  fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+  await waitFor(() => expect(vi.mocked(saveTrackerRecord)).toHaveBeenCalled());
+  expect(vi.mocked(saveTrackerRecord).mock.calls[0][0].get("country")).toBe("Malaysia");
 });

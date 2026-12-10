@@ -5,6 +5,7 @@
   --tracker-muted: var(--theme-elevation-650);
   --tracker-accent: #222980;
   --tracker-focus: #6570da;
+  font-family: var(--font-body, system-ui), sans-serif;
   color: var(--theme-text);
   max-width: 96rem;
   margin: 0 auto;
@@ -94,6 +95,7 @@
 .tracker-editor__companyToolbar { justify-content: space-between; }
 .tracker-editor__companyToolbar h2 { font-size: 1.1rem; }
 .tracker-editor__mobileIndustries { display: none; }
+.tracker-editor__programCountry { display: block; margin-top: .2rem; color: var(--tracker-muted); font-weight: 400; }
 .tracker-editor__roles { margin-top: .6rem; font-size: .92rem; }
 .tracker-editor__badge {
   display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; padding: .2rem .6rem;

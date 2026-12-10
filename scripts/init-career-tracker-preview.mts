@@ -12,8 +12,8 @@ try {
   await db.query(trackerDDL);
   // Seed once. Rebuilding must never overwrite editorial changes.
   const seed =
-    await db.query(`INSERT INTO career_tracker_preview.companies(id,name,industries)
-    VALUES ('11988545-9952-439c-b9cb-4b006aef1280','Example employer (demo)',ARRAY['Banking and Finance','Technology'])
+    await db.query(`INSERT INTO career_tracker_preview.companies(id,name,industries,countries)
+    VALUES ('11988545-9952-439c-b9cb-4b006aef1280','Example employer (demo)',ARRAY['Banking and Finance','Technology'],ARRAY['Malaysia','Australia'])
     ON CONFLICT DO NOTHING RETURNING id`);
   if (seed.rowCount) {
     for (const [program, country, discipline, status] of [

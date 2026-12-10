@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  ArrowUpRight, BriefcaseBusiness, Building2, CalendarDays, ChevronDown,
+  ArrowUpRight, BriefcaseBusiness, Building2, ChevronDown,
   GraduationCap, MapPin, SearchX, SlidersHorizontal, X,
 } from "lucide-react";
 import {
@@ -17,7 +17,7 @@ const initial: Filters = { country: "", industry: "", program: "", discipline: "
 const fields = [
   { key: "country", label: "Location", options: countries, icon: MapPin },
   { key: "industry", label: "Industry", options: industries, icon: Building2 },
-  { key: "program", label: "Program", options: programs, icon: BriefcaseBusiness },
+  { key: "program", label: "Type", options: programs, icon: BriefcaseBusiness },
   { key: "discipline", label: "Discipline", options: disciplines, icon: GraduationCap },
   { key: "status", label: "Status", options: statuses, icon: null },
 ] as const;
@@ -26,32 +26,20 @@ const deadlineFormat = new Intl.DateTimeFormat("en-AU", {
   day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
 });
 
-function Opportunity({ role }: { role: Role }) {
+function Opportunity({ role, showCountry }: { role: Role; showCountry: boolean }) {
   const href = role.status === "Closed" ? undefined : applicationHref(role.link);
   return (
     <article className={styles.opportunity}>
-      <div>
-        <h3>{role.title}</h3>
-        <p className={styles.metadata}>
-          <span><MapPin size={15} aria-hidden />{role.country}</span>
-          <span><BriefcaseBusiness size={15} aria-hidden />{role.program}</span>
-          {role.deadline && (
-            <span>
-              <CalendarDays size={15} aria-hidden />
-              Closes <time dateTime={role.deadline}>{deadlineFormat.format(new Date(role.deadline))}</time>
-            </span>
-          )}
-        </p>
-        <p className={styles.disciplines}>{role.disciplines.join(" · ")}</p>
-      </div>
-      <div className={styles.roleActions}>
-        <span className={styles.badge} data-status={role.status}>{role.status}</span>
-        {href && (
-          <a className={styles.apply} href={href} aria-label={`Apply for ${role.title}`}>
-            Apply <ArrowUpRight size={16} aria-hidden />
-          </a>
-        )}
-      </div>
+      <div><h3>{role.title}</h3>{showCountry && <small>{role.country}</small>}</div>
+      <p data-label="Type">{role.program}</p>
+      <p data-label="Discipline">{role.disciplines.join(", ")}</p>
+      <p data-label="Status"><span className={styles.badge} data-status={role.status}>{role.status}</span></p>
+      <p data-label="Deadline">{role.deadline
+        ? <time dateTime={role.deadline}>{deadlineFormat.format(new Date(role.deadline))}</time>
+        : "No closing date"}</p>
+      <p data-label="Link">{href ? <a className={styles.apply} href={href} aria-label={`Apply for ${role.title}`}>
+        Apply <ArrowUpRight size={15} aria-hidden />
+      </a> : "—"}</p>
     </article>
   );
 }
@@ -125,14 +113,18 @@ export function TrackerBoard({ groups }: { groups: Group[] }) {
             </div>
           )}
           <div className={styles.companies}>
+            {matches.length > 0 && <div className={styles.companyLabels} aria-hidden="true">
+              <span>Company</span><span>Industry</span><span>Location</span><span>Matching opportunities</span>
+            </div>}
             {matches.map((group) => (
               <details className={styles.company} key={group.id}>
                 <summary>
-                  <CompanyMark key={group.logoUrl} name={group.name} logoUrl={group.logoUrl ?? undefined} />
                   <span className={styles.companyName}>
+                    <CompanyMark key={group.logoUrl} name={group.name} logoUrl={group.logoUrl ?? undefined} />
                     <strong>{group.name}</strong>
-                    <span>{group.industries.join(" · ")}</span>
                   </span>
+                  <span className={styles.companyMeta} data-label="Industry">{group.industries.join(", ")}</span>
+                  <span className={styles.companyMeta} data-label="Location">{group.countries.join(", ")}</span>
                   <span className={styles.companyCounts}>
                     <span className={styles.companyTotal}>
                       {group.roles.length} {group.roles.length === 1 ? "opportunity" : "opportunities"}
@@ -147,7 +139,10 @@ export function TrackerBoard({ groups }: { groups: Group[] }) {
                   <span className={styles.expand}><ChevronDown size={19} aria-hidden /></span>
                 </summary>
                 <div className={styles.opportunities}>
-                  {group.roles.map((role) => <Opportunity key={role.id} role={role} />)}
+                  <div className={styles.programLabels} aria-hidden="true">
+                    {["Program", "Type", "Discipline", "Status", "Deadline", "Link"].map((label) => <span key={label}>{label}</span>)}
+                  </div>
+                  {group.roles.map((role) => <Opportunity key={role.id} role={role} showCountry={group.countries.length > 1} />)}
                 </div>
               </details>
             ))}
