@@ -1,5 +1,13 @@
 #!/bin/sh
 set -eu
+if [ "${VERCEL_GIT_COMMIT_REF:-}" = "codex/cares-auth-preview" ]; then
+  if [ "${VERCEL_ENV:-}" != preview ] || [ "${WORKSPACE_PREVIEW_SCHEMA:-}" != cms_cares_auth_preview ] ||
+     [ "${WORKSPACE_AUTH_ENABLED:-}" != true ] || [ -z "${GOOGLE_CLIENT_ID:-}" ] ||
+     [ -z "${GOOGLE_CLIENT_SECRET:-}" ] || [ "${GOOGLE_AUTH_ORIGIN:-}" != "https://masca-website-git-codex-cares-auth-preview-masca-au.vercel.app" ]; then
+    echo "Cares requires isolated preview settings and Google sign-in." >&2
+    exit 1
+  fi
+fi
 # A branch-scoped preview schema (any WORKSPACE_PREVIEW_SCHEMA other than the two
 # shared ones) is initialised by init-isolated-preview.mts and never runs the
 # production migration step.

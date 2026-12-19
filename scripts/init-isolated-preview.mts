@@ -171,6 +171,26 @@ try {
     await apply();
   }
 
+  if (process.env.WORKSPACE_AUTH_ENABLED === "true") {
+    // Never promote an existing user or reset access on a subsequent build.
+    const email = process.env.WORKSPACE_BOOTSTRAP_EMAIL;
+    if (email !== "admin@masca.org.au") throw new Error("Missing approved preview administrator.");
+    const users = await payload.count({ collection: "users", overrideAccess: true });
+    if (!users.totalDocs) {
+      await payload.create({
+        collection: "users",
+        overrideAccess: true,
+        data: { email, role: "administrator", status: "active", grants: [] } as never,
+      });
+    }
+    const admins = await payload.count({
+      collection: "users",
+      overrideAccess: true,
+      where: { and: [{ role: { equals: "administrator" } }, { status: { equals: "active" } }] },
+    });
+    if (!admins.totalDocs) throw new Error("No active preview administrator. Review access before deploying.");
+  }
+
   const existing = await payload.find({
     collection: "care-pathways",
     limit: 1,
