@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useId, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, ChevronDown, Copy, FileText, Pencil, Plus, Search, X } from "lucide-react";
+import { ArrowUpRight, Building2, Check, ChevronDown, CircleCheck, Copy, Eye, FileText, Pencil, Plus, Search, SlidersHorizontal, X } from "lucide-react";
 import { autoUpdate, flip, offset, shift, useFloating } from "@floating-ui/react-dom";
 import { applicationHref, countries, deadlineLabel, industries, programs, statuses, type Group, type Role } from "@/features/careerTracker/model";
 import { ChoiceSelect } from "@/components/forms/ChoiceSelect";
@@ -16,9 +16,9 @@ import "./editor.css";
 function DisciplineSummary({ values }: { values: string[] }) {
   const id = useId();
   const [open, setOpen] = useState(false);
-  const { refs: { setReference, setFloating }, floatingStyles } = useFloating({
+  const { refs: { setReference, setFloating }, floatingStyles, isPositioned } = useFloating({
     open, placement: "bottom-start", strategy: "fixed",
-    middleware: [offset(6), flip(), shift({ padding: 12 })],
+    middleware: [offset(6), flip({ padding: 10 }), shift({ padding: 12 })],
     whileElementsMounted: autoUpdate,
   });
   if (values.length <= 2) return values.join(", ") || "Unspecified";
@@ -27,7 +27,7 @@ function DisciplineSummary({ values }: { values: string[] }) {
       {values.slice(0, 2).join(", ")}{" "}
       <button className="tracker-editor__more" type="button" popoverTarget={id} ref={setReference}
         aria-expanded={open}>+{values.length - 2} more</button>
-      <div popover="auto" id={id} className="tracker-editor__disciplineList" style={floatingStyles}
+      <div popover="auto" id={id} className="tracker-editor__disciplineList" style={floatingStyles} data-positioned={isPositioned}
         ref={open ? setFloating : null} onToggle={(event) => setOpen(event.newState === "open")}>
         <strong>Eligible disciplines ({values.length})</strong>
         <ul>{values.map((item) => <li key={item}>{item}</li>)}</ul>
@@ -128,6 +128,7 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
   const dialog = useRef<HTMLDialogElement>(null);
   async function applyChange({ role, status }: QuickChange, undo = false) {
     if (busy) return;
+    setMessage("");
     setBusy(true);
     setFeedback(undefined);
     const form = new FormData();
@@ -168,7 +169,27 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
   const [industry, setIndustry] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [animateRows, setAnimateRows] = useState(false);
+  const [closing, setClosing] = useState<string | null>(null);
   const [message, setMessage] = useState("");
+  useEffect(() => {
+    if (!message) return;
+    const timeout = window.setTimeout(() => setMessage(""), 4800);
+    return () => window.clearTimeout(timeout);
+  }, [message]);
+
+  function toggleCompany(id: string) {
+    const animate = window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches;
+    setAnimateRows(true);
+    setClosing(animate ? expanded : null);
+    setExpanded(expanded === id ? null : id);
+  }
+  // Release the outgoing row even if filtering or paging interrupted its transition.
+  useEffect(() => {
+    if (!closing) return;
+    const timeout = window.setTimeout(() => setClosing(null), 300);
+    return () => window.clearTimeout(timeout);
+  }, [closing]);
   const listHeading = useRef<HTMLHeadingElement>(null);
   const [scope, setScope] = useState("Companies");
   const [country, setCountry] = useState("");
@@ -189,10 +210,10 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
   const opportunities = groups.flatMap((group) => group.roles);
   const published = opportunities.filter((role) => role.published);
   const metrics = [
-    { name: "Companies", count: groups.length },
-    { name: "Published", count: published.length },
-    { name: "Drafts", count: opportunities.length - published.length },
-    ...["Open", "Rolling", "Closed"].map((name) => ({ name, count: published.filter((role) => role.status === name).length })),
+    { name: "Companies", count: groups.length, icon: Building2 },
+    { name: "Published", count: published.length, icon: Eye },
+    { name: "Drafts", count: opportunities.length - published.length, icon: FileText },
+    ...["Open", "Rolling", "Closed"].map((name) => ({ name, icon: null, count: published.filter((role) => role.status === name).length })),
   ];
   const term = query.trim().toLowerCase();
   const matches = (text: string) => text.toLowerCase().includes(term);
@@ -234,6 +255,7 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
     returnPoint.current = { top: scroller.scrollTop, left: scroller.scrollLeft, container: scroller, trigger: record.group ? `toggle-${record.group.id}` : "" };
     setFeedback(undefined);
     setMessage("");
+    setAnimateRows(false);
     select(record);
   }
   function close() {
@@ -260,6 +282,11 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
               }}>Move to draft</button>
             </div>
           </dialog>
+          {message && <div className="tracker-editor__toast tracker-editor__saved" role="status">
+            <CircleCheck size={19} aria-hidden />
+            <span>{message}</span>
+            <button type="button" aria-label="Dismiss confirmation" onClick={() => setMessage("")}><X size={16} aria-hidden /></button>
+          </div>}
           {feedback && <div className="tracker-editor__toast" role="status">
             <span>{feedback.text}</span>
             {feedback.undo && <button type="button" onClick={() => feedback.undo && void applyChange(feedback.undo, true)}>Undo</button>}
@@ -284,13 +311,13 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
             <p>Manage companies and their internship and graduate opportunities.</p>
           </header>
           <div className="tracker-editor__overview" role="group" aria-label="Tracker overview">
-            {metrics.map(({ name, count }) => <button type="button" key={name} aria-label={`${name} ${count}`} aria-pressed={scope === name}
+            {metrics.map(({ name, count, icon: Icon }) => <button type="button" key={name} aria-label={`${name} ${count}`} aria-pressed={scope === name}
               onClick={() => { setScope(scope === name ? "Companies" : name); setPage(1); }}>
-              <span><span className="tracker-editor__dot" data-state={name} />{name}</span><strong>{count}</strong>
+              <span>{Icon ? <Icon size={15} aria-hidden /> : <span className="tracker-editor__dot" data-state={name} />}{name}</span>
+              <strong key={count}>{count}</strong>
             </button>)}
           </div>
           {!canEdit && <p className="tracker-editor__notice">Read-only. National Careers editing access is required to make changes.</p>}
-          <div role="status" className="tracker-editor__success">{message}</div>
           <div className="tracker-editor__controls">
             <div className="tracker-editor__search">
               <Search size={18} aria-hidden />
@@ -298,9 +325,11 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
                 value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} />
             </div>
             <button className="tracker-editor__button" type="button" aria-expanded={filtersOpen} aria-controls="tracker-directory-filters"
-              onClick={() => setFiltersOpen(!filtersOpen)}>Filters{activeFilters > 0 && ` (${activeFilters})`} <ChevronDown size={15} aria-hidden /></button>
+              onClick={() => setFiltersOpen(!filtersOpen)}><SlidersHorizontal size={15} aria-hidden />Filters{activeFilters > 0 && ` (${activeFilters})`} <ChevronDown size={15} aria-hidden /></button>
           </div>
-          <div className="tracker-editor__filterPanel" id="tracker-directory-filters" hidden={!filtersOpen}>
+          <div className="tracker-editor__reveal" id="tracker-directory-filters" data-open={filtersOpen}
+            inert={!filtersOpen} aria-hidden={!filtersOpen}>
+            <div><div className="tracker-editor__filterPanel">
             {([
               ["Industry", industry, setIndustry, industries],
               ["Country", country, setCountry, countries],
@@ -308,6 +337,7 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
             ] as const).map(([label, value, update, options]) =>
               <ChoiceSelect key={label} label={label} value={value} onChange={(next) => { update(next); setPage(1); }}
                 placeholder={`Any ${label.toLowerCase()}`} options={options.map((item) => ({ label: item, value: item }))} />)}
+            </div></div>
           </div>
           {(term || activeFilters > 0 || scope !== "Companies") && <div className="tracker-editor__results">
             <span>{companies.length} {companies.length === 1 ? "company" : "companies"} · {matchedCount} matching {matchedCount === 1 ? "opportunity" : "opportunities"}</span>
@@ -328,7 +358,7 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
                     <th scope="row">
                       <button type="button" id={`toggle-${company.id}`} className="tracker-editor__companyToggle"
                         aria-expanded={isOpen} aria-controls={isOpen ? `company-${company.id}` : undefined}
-                        onClick={() => setExpanded(isOpen ? null : company.id)}>
+                        onClick={() => toggleCompany(company.id)}>
                         <CompanyIcon key={company.logoUrl} company={company} />
                         <span>{company.name}</span><ChevronDown size={15} aria-hidden />
                       </button>
@@ -347,8 +377,10 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
                       </TrackerMenu>
                     </td>}
                   </tr>
-                  {isOpen && <tr id={`company-${company.id}`}><td colSpan={canEdit ? 5 : 4} className="tracker-editor__detailCell">
-                    <OpportunityList change={change} busy={busy} company={company} canEdit={canEdit} open={open} />
+                  {(isOpen || closing === company.id) && <tr id={`company-${company.id}`} inert={!isOpen} aria-hidden={!isOpen}><td colSpan={canEdit ? 5 : 4} className="tracker-editor__detailCell">
+                    <div className="tracker-editor__reveal" data-open={isOpen} data-animate={animateRows}>
+                      <div><OpportunityList change={change} busy={busy} company={company} canEdit={canEdit} open={open} /></div>
+                    </div>
                   </td></tr>}
                 </Fragment>;
               })}

@@ -12,9 +12,9 @@ export function TrackerMenu({ label, status, children, disabled }: {
 }) {
   const id = useId();
   const [open, setOpen] = useState(false);
-  const { refs: { setReference, setFloating }, floatingStyles } = useFloating({
+  const { refs: { setReference, setFloating }, floatingStyles, isPositioned } = useFloating({
     open, placement: status === undefined ? "bottom-end" : "bottom-start", strategy: "fixed",
-    middleware: [offset(5), flip(), shift({ padding: 10 })],
+    middleware: [offset(5), flip({ padding: 10 }), shift({ padding: 10 })],
     whileElementsMounted: autoUpdate,
   });
 
@@ -26,7 +26,7 @@ export function TrackerMenu({ label, status, children, disabled }: {
         {status === undefined ? <Ellipsis size={19} aria-hidden /> :
           <>{status || "Set status"}<ChevronDown size={13} aria-hidden /></>}
       </button>
-      <div id={id} popover="auto" className="tracker-editor__menu" style={floatingStyles}
+      <div id={id} popover="auto" className="tracker-editor__menu" style={floatingStyles} data-positioned={isPositioned}
         ref={open ? setFloating : null} onToggle={(event) => setOpen(event.newState === "open")}
         onClick={(event) => {
           if ((event.target as Element).closest("button,a")) event.currentTarget.hidePopover?.();
