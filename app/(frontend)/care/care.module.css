@@ -428,7 +428,7 @@
   scroll-margin-top: 5rem;
 }
 .communities {
-  background: #f8f7f2;
+  background: linear-gradient(#fff, #fdfdfc 10rem);
 }
 .stamps {
   margin-top: 2.5rem;
@@ -450,7 +450,7 @@
 }
 .stamp {
   padding: 10px;
-  background: #fffdf6;
+  background: #fffefa;
   color: color-mix(in srgb, var(--ink), #251f27 18%);
   /* Scallop the paper edge and keep the illustration intact. */
   mask:
@@ -467,7 +467,7 @@
 .frame {
   border: 1px solid color-mix(in srgb, var(--ink) 70%, transparent);
   padding: 3.4cqi;
-  background: linear-gradient(110deg, #fff8e55c, transparent 60%, #ede5c72e);
+  background: linear-gradient(110deg, #fff8e52b, transparent 60%, #ede5c719);
 }
 .origin,
 .caption {
