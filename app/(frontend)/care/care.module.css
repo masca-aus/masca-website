@@ -411,8 +411,7 @@
   color: #922e23;
 }
 .urgent a,
-.post a,
-.post button {
+.socials a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -432,127 +431,131 @@
   background: #fffbf3;
 }
 .stamps {
-  margin-top: 1.9rem;
+  margin-top: 2rem;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(0.75rem, 1.4vw, 1.4rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
 }
-.stamps button {
-  padding: 0.55rem;
-  cursor: pointer;
+.stamps article {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 1.45vw, 1.45rem);
   background: #fffefa;
   border: 1px solid #e4dccb;
+  border-radius: 7px;
   box-shadow:
-    0 4px 9px #43321b0a,
-    0 2px 2px #43321b0a;
-  border-radius: 5px;
-  color: var(--ink);
-  transform: rotate(-1deg);
+    0 3px 4px #43321b08,
+    0 9px 20px #43321b09;
+  color: color-mix(in srgb, var(--ink), #261426 26%);
 }
-.stamps button:nth-child(even) {
-  transform: rotate(1deg);
-}
-.stamps span {
+.greeting {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.3rem;
-  padding: 0.55rem 0.12rem 0.12rem;
-  color: #242448;
-  font-size: clamp(0.76rem, 1vw, 0.92rem);
-  font-weight: 550;
-  border-top: 1px dashed #ded6c8;
+  gap: 0.5rem;
+  font:
+    italic clamp(1.06rem, 7.4cqi, 1.6rem)/1.2 Georgia,
+    serif;
 }
-.stamps strong {
-  color: var(--ink);
-  letter-spacing: 0.05em;
+.greeting em {
+  font-weight: bold;
 }
-.communities :global(.drawing) {
+.greeting b {
+  position: relative;
+  background: color-mix(in srgb, var(--ink) 12%, white);
+  padding: 8px 6px;
+  border: 1.5px dashed currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: -4px;
+  font: 750 0.7rem/1.45 var(--font-sans, sans-serif);
+  letter-spacing: 0.09em;
+  min-width: 42px;
+  text-align: center;
+  transform: rotate(6deg);
+}
+.stamps :global(.drawing) {
+  aspect-ratio: 300 / 168;
   width: 100%;
-  display: block;
+  margin: 0.6rem 0 0.9rem;
 }
-.communities :global(.tram) {
+.stamps :global(.tram) {
   transform: translate(410px, 187px);
 }
-.post {
-  color: inherit;
-  margin: auto;
-  width: min(27rem, 92vw);
-  border-radius: 1rem;
-  background: #fffefa;
-  box-shadow: 0 12px 56px #110f4133;
-  max-height: 88dvh;
-}
-.post::backdrop {
-  background: #09093480;
-}
-.post > div {
-  padding: 1.5rem;
-}
-.post button {
-  position: absolute;
-  right: 0.6rem;
-  top: 0.6rem;
-  width: 44px;
-  background: white;
-  border-radius: 50%;
-  cursor: pointer;
-  border: 1px solid #ddd;
-}
-.post h3 {
-  margin: 1.2rem 0 0.5rem;
-  font-size: 1.4rem;
-  line-height: 1.25;
+.stamps h3 {
+  font-size: clamp(1.08rem, 1.36vw, 1.3rem);
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  color: #181846;
   font-weight: 750;
 }
-.post > div > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1.3rem;
+.stamps p {
+  font-size: 0.89rem;
+  line-height: 1.55;
+  margin: 0.4rem 0 1rem;
 }
-.post a {
-  flex: auto;
-  padding: 0.5rem 0.85rem;
-  border-radius: 0.5rem;
-  background: #010066;
+.socials {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: auto;
+  border-top: 1px dashed #d7cfbe;
+  padding-top: 1rem;
+}
+.socials a {
+  flex: 1;
+  border-radius: 0.55rem;
+  color: #962754;
+  background: #fcebf2;
+  font-size: 0.84rem;
+  gap: 0.4rem;
+}
+.socials a[href*="chat.whatsapp.com"] {
+  background: #e2f6ed;
+  color: #086346;
+}
+.socials a:is(:hover, :focus-visible) {
+  background: #962754;
   color: white;
 }
-.post a:hover {
-  background: #282890;
+.socials a[href*="chat.whatsapp.com"]:is(:hover, :focus-visible) {
+  background: #086346;
 }
-@media (max-width: 70rem) {
-  .stamps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 40rem) {
+@media (max-width: 66rem) {
   .stamps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+@media (max-width: 43rem) {
+  .stamps {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 27rem;
+    margin-inline: auto;
+  }
+}
 @media (max-width: 23rem) {
-  .stamps span {
-    flex-direction: column;
+  .socials a {
+    font-size: 0.76rem;
+    gap: 0.25rem;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .stamps button {
+  .stamps article {
     transition:
-      transform 0.18s,
-      box-shadow 0.18s;
+      transform 0.2s,
+      box-shadow 0.2s;
   }
-  .stamps button:is(:hover, :focus-visible) {
-    transform: translateY(-4px);
-    box-shadow: 0 7px 14px #43321b17;
+  .stamps article:focus-within {
+    box-shadow: 0 8px 22px #43321b1a;
   }
-  .post[open] {
-    animation: unfold 0.2s ease-out;
+  .socials a {
+    transition:
+      background-color 0.18s,
+      color 0.18s;
   }
-}
-@keyframes unfold {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+  @media (hover: hover) {
+    .stamps article:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px #43321b1a;
+    }
   }
 }

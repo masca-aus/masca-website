@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { ArrowUpRight, X, RotateCw, TramFront } from "lucide-react";
+import { RotateCw, TramFront } from "lucide-react";
 import { useState, useEffect, useRef, type CSSProperties } from "react";
 import { stateStamps, WhatsAppIcon, LandmarkArt } from "./StateCommunities";
 import { Wording } from "./Guides";
@@ -42,7 +42,6 @@ export default function PostcardPreview() {
   const [editing, edit] = useState(false);
   const [sandbox, enable] = useState(false);
   const [back, flip] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
   const card = useRef<HTMLButtonElement>(null);
   const s = drafts[index];
   function update(key: "note" | "instagramUrl" | "whatsappUrl", value: string) {
@@ -144,67 +143,64 @@ export default function PostcardPreview() {
           )}
           <div className={styles.stamps}>
             {drafts.map((d, i) => (
-              <button
-                type="button"
+              <article
                 key={d.code}
-                aria-haspopup="dialog"
-                aria-label={d.name + " · " + d.city}
+                aria-labelledby={`state-${d.code}`}
                 style={{ "--ink": d.colour } as CSSProperties}
-                onClick={() => {
-                  select(i);
-                  dialog.current?.showModal();
-                }}
               >
+                <div className={styles.greeting}>
+                  <span>
+                    Salam dari <em>{d.city}</em>
+                  </span>
+                  <b aria-hidden="true">{d.code}</b>
+                </div>
                 {scenes[i]}
-                <span>
-                  <strong>{d.code}</strong>
-                  {d.city}
-                </span>
-              </button>
+                <h3 id={`state-${d.code}`}>{d.name}</h3>
+                <p>{d.note}</p>
+                <div className={styles.socials}>
+                  {d.instagramUrl && (
+                    <a
+                      href={d.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Instagram · MASCA ${d.name}`}
+                    >
+                      <svg
+                        width="19"
+                        height="19"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+                        <circle cx="12" cy="12" r="4.4" />
+                        <circle
+                          cx="17.6"
+                          cy="6.5"
+                          r="1.25"
+                          fill="currentColor"
+                          stroke="none"
+                        />
+                      </svg>
+                      Instagram
+                    </a>
+                  )}
+                  {d.whatsappUrl && (
+                    <a
+                      href={d.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`WhatsApp · MASCA ${d.name}`}
+                    >
+                      <WhatsAppIcon /> WhatsApp
+                    </a>
+                  )}
+                </div>
+              </article>
             ))}
           </div>
-          <dialog
-            ref={dialog}
-            className={styles.post}
-            aria-labelledby="post-title"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) dialog.current?.close();
-            }}
-          >
-            <div>
-              <button
-                aria-label="Close postcard"
-                onClick={() => dialog.current?.close()}
-              >
-                <X size={20} />
-              </button>
-              {scenes[index]}
-              <h3 id="post-title">
-                {s.name} · {s.city}
-              </h3>
-              <p>{s.note}</p>
-              <div>
-                {s.instagramUrl && (
-                  <a
-                    href={s.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Instagram <ArrowUpRight size={16} />
-                  </a>
-                )}
-                {s.whatsappUrl && (
-                  <a
-                    href={s.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <WhatsAppIcon /> WhatsApp <ArrowUpRight size={16} />
-                  </a>
-                )}
-              </div>
-            </div>
-          </dialog>
         </div>
       </section>
     );
