@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 
+import Image from "next/image";
+import { Mail } from "lucide-react";
+import styles from "./care.module.css";
 import Button from "@/components/Button";
 import { getPublicCarePage } from "@/features/care/publicCarePage";
 import { getPublicCarePathways } from "@/features/care/publicCarePathways";
@@ -19,25 +22,40 @@ export default async function MascaCaresPage() {
   const { hero, closing } = page;
 
   return (
-    <main id="main" className="overflow-hidden bg-white">
-      <section className="relative isolate flex min-h-[42rem] items-center overflow-hidden bg-blue-600 pb-24 pt-40 text-white md:pb-32 md:pt-48">
-        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full border border-white/10" />
-        <div className="pointer-events-none absolute -right-12 top-20 h-64 w-64 rounded-full border border-yellow-500/25" />
-        <div className="pointer-events-none absolute -bottom-44 -left-24 h-96 w-96 rounded-full bg-blue-500/35 blur-3xl" />
-
-        <div className="container relative">
-          <div className="max-w-4xl">
+    <main id="main" className={styles.page}>
+      <section className={styles.hero}>
+        <div className={`container ${styles.lead}`}>
+          <div>
             <span className="eyebrow text-yellow-500">{hero.eyebrow}</span>
-            <h1 className="mt-6 text-5xl leading-[0.98] text-white sm:text-6xl lg:text-7xl">
-              {hero.heading} <span className="font-accent font-normal text-yellow-500">{hero.headingHighlight}</span>
+            <h1>
+              {hero.heading}{" "}
+              <span className="font-accent font-normal text-yellow-500">{hero.headingHighlight}</span>
             </h1>
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-blue-100 md:text-xl">{hero.intro}</p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <FindNextStepButton label={hero.primaryButtonLabel} />
+            <p>{hero.intro}</p>
+            <div className="flex flex-wrap gap-3">
+              {pathways.length > 0 && <FindNextStepButton label={hero.primaryButtonLabel} />}
               <Button href={hero.secondaryButtonUrl} variant="outlineLight">
                 {hero.secondaryButtonLabel}
               </Button>
             </div>
+          </div>
+          <div className={styles.art} aria-hidden="true">
+            <div>
+              {[1, 2, 6].map((id) => (
+                <Image key={id} src={`/casts/Group%20${id}.svg`} alt="" width={165} height={236} unoptimized />
+              ))}
+            </div>
+            <svg viewBox="0 0 430 330" fill="none" strokeLinecap="round" strokeLinejoin="round">
+              <path
+                stroke="white"
+                strokeWidth="4"
+                d="M214 51C172 28 201 1 214 25C234 -5 256 26 214 51Z M38 106l-18 -5m29 -8L37 76m28 9 -2 -16M381 101l18 -14m-13 26 25 -4"
+              />
+              <path
+                fill="#fc0"
+                d="M327 42q3 23 22 24q-20 3-22 24q-4-22-23-24q19-2 23-24M16 174q3 17 17 18q-16 3-17 18q-2-16-17-18q15-1 17-18"
+              />
+            </svg>
           </div>
         </div>
       </section>
@@ -50,14 +68,25 @@ export default async function MascaCaresPage() {
 
       {/* Shares the state section's background, so it only needs bottom spacing. */}
       <section id="quick-support" aria-labelledby="quick-support-heading" className="bg-blue-50">
-        <div className="container pb-20 md:pb-28 lg:pb-32">
-          <div className="rounded-xl bg-blue-600 px-7 py-10 text-center shadow-brand md:px-12 md:py-14">
+        <div className="container pb-14">
+          <div className="rounded-2xl bg-blue-600 px-6 py-10 text-center">
             <span className="eyebrow text-yellow-500">{closing.eyebrow}</span>
-            <h2 id="quick-support-heading" className="mx-auto mt-4 max-w-3xl text-white">{closing.heading}</h2>
+            <h2 id="quick-support-heading" className="mx-auto mt-4 max-w-3xl text-white">
+              {closing.heading}
+            </h2>
             <p className="mx-auto mt-5 max-w-2xl text-blue-100">{closing.text}</p>
-            <Button href={closing.buttonUrl} variant="accent" className="mt-8">
-              {closing.buttonLabel} <span aria-hidden>&rarr;</span>
-            </Button>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-5">
+              <a
+                className="inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4"
+                href="mailto:cares@masca.org.au"
+              >
+                <Mail size={18} aria-hidden />
+                cares@masca.org.au
+              </a>
+              <Button href={closing.buttonUrl} variant="accent">
+                {closing.buttonLabel} <span aria-hidden>&rarr;</span>
+              </Button>
+            </div>
           </div>
         </div>
       </section>

@@ -159,16 +159,16 @@ export default function StateCommunities({ intro }: { intro: PublicCarePage["sta
 
   return (
     <section aria-labelledby="state-communities-heading" className="bg-blue-50">
-      <div className="container section-pad">
+      <div className="container py-14">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="eyebrow text-red-600">{intro.eyebrow}</span>
+          <span className="eyebrow text-blue-400">{intro.eyebrow}</span>
           <h2 id="state-communities-heading" className="mt-4 text-blue-600">{intro.heading}</h2>
           <p className="mt-5 text-gray-700">{intro.intro}</p>
         </div>
 
         <div className={styles.board}>
           <div className={styles.boardHeader}>
-            <h3 className={styles.boardTitle}>Pick a stamp, Explore your resources</h3>
+            <h3 className={styles.boardTitle}>Choose a postcard to connect</h3>
           </div>
 
           <ul className={styles.stampGrid} role="list">

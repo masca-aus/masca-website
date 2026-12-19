@@ -77,7 +77,7 @@ export async function seedCarePathwayDetails({ payload, req }: Args): Promise<nu
     if (!category) continue;
 
     const categoryData: Record<string, unknown> = {};
-    if (seed.header && blank(category.header)) categoryData.header = seed.header;
+    // A blank header is an editorial choice. New categories receive the seed header at creation.
     if (seed.icon && !category.icon) categoryData.icon = seed.icon;
     if (Object.keys(categoryData).length) {
       await payload.update({ collection: "care-pathways", id: category.id, data: categoryData, overrideAccess: true, req });

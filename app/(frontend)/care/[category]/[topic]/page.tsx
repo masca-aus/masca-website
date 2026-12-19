@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import CareSubsectionTabs from "@/app/(frontend)/care/CareSubsectionTabs";
 import { getPublicCarePage } from "@/features/care/publicCarePage";
@@ -29,16 +29,25 @@ export default async function CareTopicPage({ params }: CareTopicPageProps) {
   const pathway = match.topic;
 
   return (
-    <main id="main" className="overflow-hidden bg-white">
-      <section className="bg-blue-600 pb-16 pt-36 text-white md:pb-20 md:pt-44">
+    <main id="main" className="bg-white [overflow-wrap:anywhere]">
+      <section className="bg-blue-600 pb-10 pt-28 text-white md:pb-14 md:pt-36">
         <div className="container">
-          <Link href="/care#choose-a-path" className="inline-flex items-center gap-2 text-sm font-bold text-yellow-500 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-            <ArrowLeft size={16} aria-hidden="true" /> Back to Cares
-          </Link>
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 text-sm font-semibold text-yellow-500"
+          >
+            <Link href="/care#choose-a-path" className="hover:underline">
+              Cares
+            </Link>
+            <ChevronRight size={15} aria-hidden />
+            <Link href={`/care#path-${match.category.slug}`} className="hover:underline">
+              {match.category.title}
+            </Link>
+          </nav>
           <div className="mt-8 max-w-3xl">
             <span className="eyebrow text-yellow-500">{topicPageEyebrow}</span>
-            <h1 className="mt-4 text-5xl text-white sm:text-6xl">{pathway.title}</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-blue-100">{pathway.shortDescription}</p>
+            <h1 className="mt-3 text-4xl text-white sm:text-5xl">{pathway.title}</h1>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-blue-100">{pathway.shortDescription}</p>
           </div>
         </div>
       </section>

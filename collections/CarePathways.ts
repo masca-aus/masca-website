@@ -77,7 +77,7 @@ export const CarePathways: CollectionConfig = {
       admin: {
         condition: (_, siblingData) => siblingData.entryType === "parent",
         placeholder: "START HERE",
-        description: "Customize the small label above this category’s title on the Cares page. Leave blank to use the default label.",
+        description: "Customize the small label above this category’s title on the Cares page. Leave blank to hide the label.",
       },
     },
     {

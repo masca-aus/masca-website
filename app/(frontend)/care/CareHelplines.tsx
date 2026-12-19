@@ -1,14 +1,6 @@
 import { Download, Phone, UserPlus } from "lucide-react";
-
-import Button from "@/components/Button";
 import { dialable, type PublicCarePage, type PublicHelpline } from "@/features/care/publicCarePage";
-
-// Tailwind only ships classes it can see spelled out, so the layouts are listed.
-function gridClass(count: number) {
-  if (count === 1) return "mx-auto max-w-md";
-  if (count === 2 || count === 4) return "md:grid-cols-2";
-  return "md:grid-cols-2 lg:grid-cols-3";
-}
+import styles from "./care.module.css";
 
 export default function CareHelplines({
   intro,
@@ -21,55 +13,49 @@ export default function CareHelplines({
 }) {
   return (
     <section aria-labelledby="helplines-heading" className="bg-blue-50">
-      <div className="container section-pad">
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="eyebrow text-red-600">{intro.eyebrow}</span>
-          <h2 id="helplines-heading" className="mt-4 text-blue-600">{intro.heading}</h2>
-          <p className="mt-5 text-gray-700">{intro.intro}</p>
+      <div className={`container ${styles.section} ${styles.help}`}>
+        <div>
+          <span className={styles.label}>{intro.eyebrow}</span>
+          <h2 id="helplines-heading">{intro.heading}</h2>
+          <p>{intro.intro}</p>
+          <details>
+            <summary>
+              <Download size={17} aria-hidden />
+              {offlineCard.heading}
+            </summary>
+            <p>{offlineCard.text}</p>
+            <a href={offlineCard.url} target="_blank" rel="noopener">
+              {offlineCard.buttonLabel} ↗
+            </a>
+          </details>
         </div>
-
-        <ul role="list" className={`mt-10 grid gap-5 ${gridClass(helplines.length)}`}>
-          {helplines.map((helpline) => (
-            <li
-              key={helpline.id}
-              className={`flex flex-col items-center rounded-xl border bg-white p-6 text-center shadow-sm md:p-7 ${helpline.urgent ? "border-red-100" : "border-blue-100"}`}
-            >
-              {helpline.category ? (
-                <span className={`eyebrow ${helpline.urgent ? "text-red-600" : "text-blue-600"}`}>{helpline.category}</span>
-              ) : null}
-              <div>
-                <h3 className="mt-3 font-secondary text-2xl font-bold text-blue-600">{helpline.name}</h3>
-                {helpline.description ? <p className="mx-auto mt-3 max-w-sm leading-relaxed text-gray-700">{helpline.description}</p> : null}
-              </div>
-              <a
-                href={`tel:${dialable(helpline.phone)}`}
-                className={`mt-1 inline-flex items-center justify-center gap-2 text-2xl font-bold underline decoration-yellow-500 decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${helpline.urgent ? "text-red-600" : "text-blue-600"}`}
-              >
-                <Phone size={20} strokeWidth={2.25} aria-hidden="true" />
-                {helpline.phone}
-                <span className="sr-only">: call {helpline.name}</span>
-              </a>
-              <a
-                href={`/care/contacts/${encodeURIComponent(helpline.id)}`}
-                download
-                className="mt-4 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-blue-600 px-3.5 py-2 text-sm font-bold text-blue-600 transition hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-              >
-                <UserPlus size={16} aria-hidden="true" />
-                Save contact<span className="sr-only">: {helpline.name}</span>
-              </a>
-            </li>
-          ))}
+        <ul>
+          {[...helplines]
+            .sort((a, b) => Number(b.urgent) - Number(a.urgent))
+            .map((line) => (
+              <li key={line.id} data-urgent={line.urgent}>
+                <div>
+                  {line.category && <span className={styles.label}>{line.category}</span>}
+                  <h3>{line.name}</h3>
+                  {line.description && <p>{line.description}</p>}
+                </div>
+                <a className={styles.call} href={`tel:${dialable(line.phone)}`}>
+                  <Phone size={16} aria-hidden />
+                  {line.phone}
+                  <span className="sr-only">, call {line.name}</span>
+                </a>
+                <a
+                  className={styles.save}
+                  href={`/care/contacts/${encodeURIComponent(line.id)}`}
+                  download
+                  title="Save contact"
+                >
+                  <UserPlus size={18} aria-hidden />
+                  <span className="sr-only">Save contact for {line.name}</span>
+                </a>
+              </li>
+            ))}
         </ul>
-
-        <div className="mt-8 flex flex-col items-center gap-5 rounded-xl bg-blue-600 px-6 py-8 text-center text-white md:px-9">
-          <div className="w-full">
-            <h3 className="font-secondary text-2xl font-bold text-white">{offlineCard.heading}</h3>
-            <p className="mx-auto mt-2 text-blue-100 lg:whitespace-nowrap">{offlineCard.text}</p>
-          </div>
-          <Button href={offlineCard.url} variant="accent" className="shrink-0" target="_blank" rel="noopener">
-            <Download size={16} aria-hidden="true" /> {offlineCard.buttonLabel}
-          </Button>
-        </div>
       </div>
     </section>
   );
