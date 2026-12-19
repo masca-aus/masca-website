@@ -32,15 +32,7 @@
   aspect-ratio: 560 / 232;
   background: url("/illustrations/tracker-skyline.svg") center / contain no-repeat;
 }
-.kicker {
-  color: var(--color-yellow-500);
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
 .heading h1 {
-  margin-top: 1.125rem;
   font-size: clamp(2.25rem, 4.6vw, 3.75rem);
   color: white;
   letter-spacing: -.02em;
@@ -147,7 +139,7 @@
 @media (max-width: 47rem) {
   .heading { display: block; padding: 2rem 0 .75rem; }
   .heading::after { display: block; width: min(72%, 290px); margin: .375rem 0 0 auto; }
-  .heading h1 { font-size: clamp(1.8rem, 9.2vw, 2.5rem); margin-top: .625rem; }
+  .heading h1 { font-size: clamp(1.8rem, 9.2vw, 2.5rem); }
   .heading p { margin-top: .625rem; font-size: .95rem; }
   .page { width: calc(100% - 2rem); padding-top: 3.75rem; }
   .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; }

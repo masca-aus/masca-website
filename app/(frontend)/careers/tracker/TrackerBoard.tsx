@@ -132,7 +132,6 @@ export function TrackerBoard({ groups }: { groups: Group[] }) {
     <main id="main" className={styles.page}>
       <header className={styles.heading}>
         <div>
-          <span className={styles.kicker}>MASCA Careers · Career tracker</span>
           <h1>Find your <span className="font-accent font-normal text-yellow-500">next role</span></h1>
           <p>Explore internships and graduate programs in Malaysia and Australia.</p>
         </div>
