@@ -144,7 +144,45 @@ export default function PostcardPreview() {
           <div className={styles.stamps}>
             {drafts.map((d, i) => (
               <article key={d.code} aria-labelledby={`state-${d.code}`}>
-                {scenes[i]}
+                <div
+                  className={styles.print}
+                  style={
+                    { "--ink": d.colour, "--tilt": d.rotation } as CSSProperties
+                  }
+                >
+                  <div className={styles.stamp}>
+                    <div className={styles.frame}>
+                      <div className={styles.origin}>
+                        <span>Postcard from</span> Australia
+                      </div>
+                      {scenes[i]}
+                      <div className={styles.caption}>
+                        <b>{d.code}</b>
+                        {d.landmark}
+                      </div>
+                    </div>
+                  </div>
+                  <svg
+                    className={styles.postmark}
+                    viewBox="0 0 104 62"
+                    fill="none"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                  >
+                    <circle cx="74" cy="31" r="28" strokeWidth="1.5" />
+                    <circle cx="74" cy="31" r="23" />
+                    <path d="M2 23q13-6 26 0t26 0M2 30q13-6 26 0t26 0M2 37q13-6 26 0t26 0M58 24h32m-32 14h32" />
+                    <text
+                      x="74"
+                      y="34"
+                      textAnchor="middle"
+                      stroke="none"
+                      fill="currentColor"
+                    >
+                      MASCA
+                    </text>
+                  </svg>
+                </div>
                 <h3 id={`state-${d.code}`}>
                   {d.code === "ACT" ? d.code : d.name}
                   <span>{d.city}</span>

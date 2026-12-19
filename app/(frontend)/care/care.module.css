@@ -428,22 +428,90 @@
   scroll-margin-top: 5rem;
 }
 .communities {
-  background: #f6f5f1;
+  background: #f8f7f2;
 }
 .stamps {
-  margin-top: 2rem;
+  margin-top: 2.5rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 2rem);
+  gap: 2.7rem clamp(1.5rem, 3.4vw, 3.8rem);
 }
 .stamps article {
   display: flex;
   flex-direction: column;
-  padding: clamp(1rem, 1.45vw, 1.45rem) clamp(1rem, 1.45vw, 1.45rem) 0.5rem;
-  background: #fffefa;
-  border: 1px solid #dfded7;
-  box-shadow: 0 2px 3px #231b0706;
+  padding-inline: 0.65rem;
   color: #243349;
+}
+.print {
+  position: relative;
+  container-type: inline-size;
+  transform: rotate(calc(var(--tilt) * 0.7));
+  filter: drop-shadow(0 2px 1px #41361d1c) drop-shadow(0 6px 7px #41361d12);
+}
+.stamp {
+  padding: 10px;
+  background: #fffdf6;
+  color: color-mix(in srgb, var(--ink), #251f27 18%);
+  /* Scallop the paper edge and keep the illustration intact. */
+  mask:
+    radial-gradient(circle at top, transparent 2.6px, #000 3.2px) top/12px 100%
+      round,
+    radial-gradient(circle at bottom, transparent 2.6px, #000 3.2px) bottom/12px
+      100% round,
+    radial-gradient(circle at left, transparent 2.6px, #000 3.2px) left/100%
+      12px round,
+    radial-gradient(circle at right, transparent 2.6px, #000 3.2px) right/100%
+      12px round;
+  mask-composite: intersect;
+}
+.frame {
+  border: 1px solid color-mix(in srgb, var(--ink) 70%, transparent);
+  padding: 3.4cqi;
+  background: linear-gradient(110deg, #fff8e55c, transparent 60%, #ede5c72e);
+}
+.origin,
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.origin {
+  font-size: clamp(0.55rem, 3cqi, 0.74rem);
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  justify-content: flex-start;
+  margin-bottom: 0.5rem;
+}
+.caption {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+  font:
+    italic clamp(0.75rem, 4.15cqi, 1rem)/1.2 Georgia,
+    serif;
+  text-align: right;
+}
+.caption b {
+  font: 800 clamp(1rem, 5.6cqi, 1.4rem)/1 var(--font-sans, sans-serif);
+  letter-spacing: 0.09em;
+}
+.postmark {
+  position: absolute;
+  width: 25%;
+  top: -3%;
+  right: 1%;
+  transform: rotate(-13deg);
+  color: #364359;
+  opacity: 0.35;
+  pointer-events: none;
+}
+.postmark text {
+  font:
+    700 8px Georgia,
+    serif;
+  letter-spacing: 0.5px;
 }
 .stamps :global(.drawing) {
   width: 100%;
@@ -455,7 +523,7 @@
   transform: translate(410px, 187px);
 }
 .stamps h3 {
-  margin-top: 1rem;
+  margin-top: 1.55rem;
   font:
     600 clamp(1.28rem, 1.6vw, 1.5rem)/1.22 Georgia,
     serif;
@@ -520,14 +588,16 @@
     gap: 0.25rem;
   }
 }
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .stamps article {
-    transition:
-      transform 0.2s,
-      box-shadow 0.2s;
+@media (prefers-reduced-motion: no-preference) {
+  .print {
+    transition: transform 0.25s ease-out;
   }
-  .stamps article:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px #281f0b0d;
+  .stamps article:focus-within .print {
+    transform: rotate(0);
+  }
+  @media (hover: hover) {
+    .stamps article:hover .print {
+      transform: translateY(-3px);
+    }
   }
 }
