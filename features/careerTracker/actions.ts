@@ -6,7 +6,7 @@ import config from "@payload-config";
 import { z } from "zod";
 import type { PoolClient } from "pg";
 import { mayManage, type ApprovedAccount } from "../access/workspacePolicy";
-import { companyInput, roleInput, type Company } from "./model";
+import { companyInput, roleInput } from "./model";
 import { prepareCompanyLogo } from "./prepareCompanyLogo";
 import { trackerDB } from "./store";
 
@@ -14,11 +14,10 @@ const stale = "Another editor changed this record. Refresh before saving.";
 
 async function saveCompany(db: PoolClient, form: FormData, id: string, revision: number) {
   const parsed = companyInput.safeParse({
-    name: form.get("name"), industries: form.getAll("industries"), countries: form.getAll("countries"),
+    name: form.get("name"), industries: form.getAll("industries"),
   });
-  if (!parsed.success) return parsed.error.issues[0].path[0] === "countries"
-    ? "Choose at least one company location." : "Enter a company name and choose at least one industry.";
-  const { name, industries, countries } = parsed.data;
+  if (!parsed.success) return "Enter a company name and choose at least one industry.";
+  const { name, industries } = parsed.data;
   const file = form.get("logo");
   let logo: Buffer | null = null;
   const hasUpload = file !== null && typeof file !== "string" && (file.size > 0 || file.name !== "");
@@ -29,41 +28,25 @@ async function saveCompany(db: PoolClient, form: FormData, id: string, revision:
   }
   if (!id) {
     await db.query(
-      "INSERT INTO career_tracker_preview.companies(name,industries,countries,logo) VALUES ($1,$2,$3,$4)",
-      [name, industries, countries, logo],
+      "INSERT INTO career_tracker_preview.companies(name,industries,logo) VALUES ($1,$2,$3)",
+      [name, industries, logo],
     );
     return "";
   }
 
-  // Company and opportunity writers take the same parent lock before checking locations.
-  const locked = await db.query("SELECT id FROM career_tracker_preview.companies WHERE id=$1 AND revision=$2 FOR UPDATE", [id, revision]);
-  if (!locked.rowCount) return stale;
-  const inUse = await db.query<{ country: string }>(
-    `SELECT data->>'country' AS country FROM career_tracker_preview.opportunities
-     WHERE company_id=$1 AND NOT (data->>'country'=ANY($2::text[])) LIMIT 1`, [id, countries],
+  const result = await db.query(
+    `UPDATE career_tracker_preview.companies SET name=$1, industries=$2, revision=revision+1,
+     logo=CASE WHEN $3 THEN $4::bytea ELSE logo END WHERE id=$5 AND revision=$6`,
+    [name, industries, hasUpload || form.get("removeLogo") === "true", logo, id, revision],
   );
-  if (inUse.rowCount) return `A program still uses ${inUse.rows[0].country}. Keep that country or change the program’s location first.`;
-  await db.query(
-    `UPDATE career_tracker_preview.companies SET name=$1, industries=$2, countries=$3, revision=revision+1,
-     logo=CASE WHEN $4 THEN $5::bytea ELSE logo END WHERE id=$6`,
-    [name, industries, countries, hasUpload || form.get("removeLogo") === "true", logo, id],
-  );
-  return "";
+  return result.rowCount ? "" : stale;
 }
 
 async function saveProgram(db: PoolClient, form: FormData, id: string, revision: number) {
   const companyId = form.get("companyId");
   if (!z.uuid().safeParse(companyId).success) return "Choose a company.";
-  const company = await db.query<Pick<Company, "countries">>(
-    "SELECT countries FROM career_tracker_preview.companies WHERE id=$1 FOR UPDATE", [companyId],
-  );
-  const locations = company.rows[0]?.countries;
-  if (!locations?.length) return "Set the company’s location before saving a program.";
-  const selected = form.get("country");
-  const country = locations.length === 1 ? locations[0] : locations.find((value) => value === selected);
-  if (!country || (selected && selected !== country)) return "Choose a location offered by this company.";
   const parsed = roleInput.safeParse({
-    ...Object.fromEntries(form), country, disciplines: form.getAll("disciplines"),
+    ...Object.fromEntries(form), disciplines: form.getAll("disciplines"),
     published: form.get("publication") === "Published",
   });
   if (!parsed.success) return parsed.error.issues[0].message;

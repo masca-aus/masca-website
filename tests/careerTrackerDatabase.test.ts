@@ -51,7 +51,6 @@ describe.runIf(!!url)("tracker company and logo lifecycle in disposable Postgres
     company.set("kind", "company");
     company.set("name", "Logo test");
     company.append("industries", "Technology");
-    company.append("countries", "Australia");
     async function upload(color: string) {
       const png = await sharp({ create: { width: 64, height: 32, channels: 4, background: color } }).png().toBuffer();
       return new File([new Uint8Array(png)], "logo.png", { type: "image/png" });
@@ -81,12 +80,12 @@ describe.runIf(!!url)("tracker company and logo lifecycle in disposable Postgres
     expect((await bytes()).equals(original)).toBe(false);
 
     const role = new FormData();
-    for (const [key, value] of Object.entries({ kind: "role", companyId: saved.id, title: "Draft role",
-      program: "Internship", disciplines: "Computer Science", status: "Open", deadline: "", link: "example.com", publication: "Draft" })) role.set(key, value);
+    for (const [key, value] of Object.entries({ kind: "role", companyId: saved.id, title: "Draft role", country: "Australia", state: "Victoria",
+      program: "Internship", disciplines: "Computer Science", status: "Open", deadline: "Varies by role", link: "example.com", publication: "Draft" })) role.set(key, value);
     expect(await saveTrackerRecord(role)).toBe("");
     expect(await loadTracker()).toEqual([]);
     const draft = (await loadTracker(true)).find((group) => group.id === saved.id)!.roles[0];
-    expect(draft.country).toBe("Australia");
+    expect(draft).toMatchObject({ country: "Australia", state: "Victoria", deadline: "Varies by role" });
     role.set("id", draft.id);
     role.set("revision", "1");
     role.set("publication", "Published");
@@ -107,21 +106,12 @@ describe.runIf(!!url)("tracker company and logo lifecycle in disposable Postgres
 
     company.set("revision", "3");
     company.delete("logo");
-    company.set("countries", "Malaysia");
-    expect(await saveTrackerRecord(company)).toContain("still uses Australia");
-    company.append("countries", "Australia");
-    expect(await saveTrackerRecord(company)).toBe("");
     role.set("revision", "4");
-    expect(await saveTrackerRecord(role)).toContain("Choose a location");
     role.set("country", "Malaysia");
+    expect(await saveTrackerRecord(role)).toContain("state or territory");
+    role.set("state", "Selangor");
     expect(await saveTrackerRecord(role)).toBe("");
-    company.set("revision", "4");
-    company.set("countries", "Malaysia");
-    expect(await saveTrackerRecord(company)).toBe("");
-    role.set("country", "Australia");
-    role.set("revision", "5");
-    expect(await saveTrackerRecord(role)).toContain("Choose a location");
-    company.set("revision", "5");
+    expect((await loadTracker(true)).find((group) => group.id === saved.id)?.countries).toEqual(["Malaysia"]);
     company.set("removeLogo", "true");
     expect(await saveTrackerRecord(company)).toBe("");
     expect((await logo()).status).toBe(404);

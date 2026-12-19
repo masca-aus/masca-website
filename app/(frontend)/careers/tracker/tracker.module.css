@@ -146,7 +146,7 @@
 .badge[data-status="Rolling"] { background: #fff0cb; color: #744800; }
 .opportunities { display: grid; padding: 0 1.2rem .15rem; }
 .opportunity, .programLabels {
-  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .85fr) minmax(0, 1.4fr) minmax(0, .75fr) minmax(0, 1fr) 5.5rem;
+  display: grid; grid-template-columns: 1.5fr 5.5rem 2fr 5rem 5.5rem 5rem 1fr 5.5rem;
   align-items: baseline; gap: .75rem; overflow-wrap: anywhere;
 }
 .programLabels { padding: .8rem .05rem .5rem; font-size: .78rem; font-weight: 650; color: var(--tracker-muted); }
@@ -193,8 +193,13 @@
   .companyMeta, .companyCounts { grid-column: 1 / -1; }
   .companyMeta::before { content: attr(data-label); display: inline-block; min-width: 4.5rem; font-weight: 650; }
   .companyCounts { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .2rem; }
+
+}
+
+@media (max-width: 62rem) {
+  .programLabels { display: none; }
   .opportunity { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
-  .opportunity p { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: baseline; }
+  .opportunity p { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: baseline; }
   .opportunity p::before { content: attr(data-label); color: var(--tracker-muted); font-size: .8rem; }
   .opportunity p > * { justify-self: start; }
 }

@@ -52,7 +52,7 @@ afterEach(() => {
 
 it("removes just one active filter and leaves closed roles without an Apply link", () => {
   render(<TrackerBoard groups={[employer]} />);
-  const location = screen.getByLabelText("Location") as HTMLSelectElement;
+  const location = screen.getByLabelText("Country") as HTMLSelectElement;
   const program = screen.getByLabelText("Type") as HTMLSelectElement;
   const discipline = screen.getByRole("combobox", { name: "Discipline" }) as HTMLSelectElement;
   fireEvent.change(location, { target: { value: "Australia" } });
@@ -64,7 +64,7 @@ it("removes just one active filter and leaves closed roles without an Apply link
   fireEvent.change(location, { target: { value: "Malaysia" } });
   expect(screen.getByText("0 employers · 0 opportunities")).toBeTruthy();
 
-  fireEvent.click(screen.getByRole("button", { name: "Remove Location filter" }));
+  fireEvent.click(screen.getByRole("button", { name: "Remove Country filter" }));
   expect(location.value).toBe("");
   expect(program.value).toBe("Internship");
   expect(discipline.value).toBe("Computer Science");
@@ -90,7 +90,7 @@ it("saves an opportunity as a draft and retains the form if the server rejects i
   fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
   fireEvent.click(screen.getByRole("button", { name: "Add opportunity" }));
   fireEvent.change(screen.getByLabelText("Program name"), { target: { value: "Preview test" } });
-  choose("Location", "Malaysia");
+  choose("Country", "Malaysia");
   choose("Type", "Internship");
   fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
 
@@ -121,7 +121,7 @@ it("publishes a draft with the selected disciplines even after narrowing the pic
   fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
   fireEvent.click(screen.getByRole("button", { name: "Add opportunity" }));
   fireEvent.change(screen.getByLabelText("Program name"), { target: { value: "Preview test" } });
-  choose("Location", "Australia");
+  choose("Country", "Australia");
   choose("Type", "Graduate");
   fireEvent.click(screen.getByRole("button", { name: "Choose disciplines" }));
   fireEvent.change(screen.getByRole("searchbox", { name: "Search disciplines" }), { target: { value: "computer" } });
@@ -131,7 +131,7 @@ it("publishes a draft with the selected disciplines even after narrowing the pic
   fireEvent.keyDown(screen.getByRole("searchbox", { name: "Search disciplines" }), { key: "Escape" });
   expect(screen.queryByRole("checkbox", { name: "Finance" })).toBeNull();
   expect(document.activeElement).toBe(screen.getByRole("button", { name: "Change disciplines" }));
-  choose("Application status", "Rolling");
+  choose("Status", "Rolling");
   fireEvent.change(screen.getByLabelText(/Application link or email/), { target: { value: "example.com" } });
   fireEvent.click(screen.getByRole("button", { name: "Publish" }));
 
@@ -147,7 +147,7 @@ it("saves a company directly with all chosen industries after a search", async (
   render(<TrackerEditor groups={[employer]} canEdit />);
   fireEvent.click(screen.getByRole("button", { name: "Add company" }));
   fireEvent.change(screen.getByLabelText("Company name"), { target: { value: "Demo supplier" } });
-  choose("Location", "Malaysia and Australia");
+  expect(screen.queryByRole("combobox", { name: /Country/ })).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Choose industries" }));
   fireEvent.click(screen.getByRole("checkbox", { name: "Technology" }));
   fireEvent.change(screen.getByRole("searchbox", { name: "Search industries" }), { target: { value: "energy" } });
@@ -156,7 +156,7 @@ it("saves a company directly with all chosen industries after a search", async (
   await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Company saved"));
   const form = vi.mocked(saveTrackerRecord).mock.calls[0][0];
   expect(form.get("name")).toBe("Demo supplier");
-  expect(form.getAll("countries")).toEqual(["Malaysia", "Australia"]);
+  expect(form.has("countries")).toBe(false);
   expect(form.getAll("industries")).toEqual(["Technology", "Energy"]);
 });
 
@@ -221,20 +221,25 @@ it("uses the saved company logo in both directories", () => {
   expect(cms.container.querySelector("img")?.getAttribute("src")).toBe(group.logoUrl);
 });
 
-it("inherits the company's sole location without a program location picker", async () => {
+it("prefills the country and clears an incompatible state when changing it", async () => {
   vi.mocked(saveTrackerRecord).mockResolvedValue("");
   const company: Group = { ...employer, countries: ["Malaysia"], roles: [] };
   render(<TrackerEditor groups={[company]} canEdit />);
   const columns = screen.getAllByRole("columnheader").map((cell) => cell.textContent);
-  expect(columns.slice(0, 3)).toEqual(["Company", "Industry", "Location"]);
+  expect(columns.slice(0, 3)).toEqual(["Company", "Industry", "Country"]);
   fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
   fireEvent.click(screen.getByRole("button", { name: "Add opportunity" }));
-  expect(screen.queryByRole("combobox", { name: /Location/ })).toBeNull();
+  expect(screen.getByRole("combobox", { name: /Country/ }).textContent).toContain("Malaysia");
+  choose("State/Territory", "Selangor");
+  choose("Country", "Australia");
+  expect(screen.getByRole("combobox", { name: /State/ }).textContent).not.toContain("Selangor");
+  choose("State/Territory", "Victoria");
   fireEvent.change(screen.getByLabelText("Program name"), { target: { value: "Finance graduate intake" } });
   choose("Type", "Graduate");
   fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
   await waitFor(() => expect(vi.mocked(saveTrackerRecord)).toHaveBeenCalled());
-  expect(vi.mocked(saveTrackerRecord).mock.calls[0][0].get("country")).toBe("Malaysia");
+  expect(vi.mocked(saveTrackerRecord).mock.calls[0][0].get("country")).toBe("Australia");
+  expect(vi.mocked(saveTrackerRecord).mock.calls[0][0].get("state")).toBe("Victoria");
 });
 
 it("loads, changes and clears an existing deadline with the CMS calendar", async () => {

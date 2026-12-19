@@ -1,0 +1,5194 @@
+[
+  {
+    "name": "BDO Malaysia",
+    "industries": [
+      "Accounting"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "BDO Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Economics",
+          "Business",
+          "Commerce",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.bdo.my/en-gb/careers",
+        "published": true
+      },
+      {
+        "title": "Graduate Associate",
+        "program": "Graduate",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Economics",
+          "Business",
+          "Commerce",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.bdo.my/en-gb/careers",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Crowe Malaysia",
+    "industries": [
+      "Accounting"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Crowe Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Economics",
+          "Business",
+          "Commerce",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.crowe.com/my/careers/internship",
+        "published": true
+      },
+      {
+        "title": "Fresh Graduate Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Economics",
+          "Business",
+          "Commerce",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.crowe.com/my/careers/trainee",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Deloitte Malaysia",
+    "industries": [
+      "Accounting",
+      "Consulting",
+      "Law"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Amplify Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Business",
+          "Economics",
+          "Law",
+          "Information Technology",
+          "Computer Science",
+          "Data Science",
+          "Cybersecurity"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/deloitte-malaysia",
+        "published": true
+      },
+      {
+        "title": "Graduate Associate",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.deloitte.com/southeast-asia/en/careers/explore-your-fit/students/graduate-program.html",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "EY Malaysia",
+    "industries": [
+      "Accounting",
+      "Consulting",
+      "Law"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "EY Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Economics",
+          "Commerce",
+          "Business",
+          "Computer Science",
+          "Information Technology",
+          "Data Science",
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.ey.com/en_my/careers/student-entry-level-programs/ey-graduate-and-internship-opportunities",
+        "published": true
+      },
+      {
+        "title": "EY Graduate Associate",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.ey.com/en_my/careers/student-entry-level-programs/ey-graduate-and-internship-opportunities",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Grant Thornton Malaysia",
+    "industries": [
+      "Accounting"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Grant Thornton Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Business",
+          "Economics",
+          "Commerce",
+          "Environmental Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.grantthornton.com.my/careers/students-and-graduates/internship/",
+        "published": true
+      },
+      {
+        "title": "Fresh Graduate Associate",
+        "program": "Graduate",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Business",
+          "Economics",
+          "Commerce",
+          "Environmental Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.grantthornton.com.my/careers/students-and-graduates/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "KPMG Malaysia",
+    "industries": [
+      "Accounting",
+      "Consulting",
+      "Law"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Year-Round Functional Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Business",
+          "Economics",
+          "Information Technology",
+          "Data Science",
+          "Cybersecurity"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://career4u.kpmg.com.my/?grade=Internship",
+        "published": true
+      },
+      {
+        "title": "KPMG In Malaysia - Advisory - TRC - All Hires - Cyber Defense",
+        "program": "Graduate",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Business",
+          "Economics",
+          "Information Technology",
+          "Data Science",
+          "Cybersecurity"
+        ],
+        "country": "Malaysia",
+        "state": "Selangor",
+        "status": "Open",
+        "deadline": "31/12/2027",
+        "link": "https://career4u.kpmg.com.my/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "PwC Malaysia",
+    "industries": [
+      "Accounting",
+      "Consulting",
+      "Law"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "PwC Malaysia Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Business",
+          "Economics",
+          "Law",
+          "Information Technology",
+          "Computer Science",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.pwc.com/my/en/careers/internships/job-search.html",
+        "published": true
+      },
+      {
+        "title": "PwC Graduate Associate",
+        "program": "Graduate",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Business",
+          "Economics",
+          "Law",
+          "Information Technology",
+          "Computer Science",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.pwc.com/my/en/careers/graduates-non-graduates.html",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "BASF",
+    "industries": [
+      "Manufacturing",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "BASF Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Chemistry",
+          "Information Technology",
+          "Finance",
+          "Supply Chain and Logistics",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.basf.com/my/en/careers/students",
+        "published": true
+      },
+      {
+        "title": "Grow Graduate Program & Digital Trainee Program",
+        "program": "Graduate",
+        "disciplines": [
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Chemistry",
+          "Information Technology",
+          "Data Science",
+          "Finance",
+          "Supply Chain and Logistics",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.basf.com/my/en/careers/graduates",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "FGV Holdings",
+    "industries": [
+      "Agriculture",
+      "Consumer Goods",
+      "Logistics"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "FGV Industrial Training",
+        "program": "Internship",
+        "disciplines": [
+          "Agriculture",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Food Science and Nutrition",
+          "Chemistry",
+          "Finance",
+          "Business",
+          "Supply Chain and Logistics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.fgvholdings.com/careers/",
+        "published": true
+      },
+      {
+        "title": "FGV Graduate Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Agriculture",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Food Science and Nutrition",
+          "Chemistry",
+          "Finance",
+          "Business",
+          "Supply Chain and Logistics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.fgvholdings.com/careers/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "IOI Group",
+    "industries": [
+      "Agriculture",
+      "Manufacturing"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "IOI Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Agriculture",
+          "Chemistry",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Food Science and Nutrition",
+          "Finance",
+          "Accounting",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.ioigroup.com/careers/why-work-with-us/",
+        "published": true
+      },
+      {
+        "title": "IOI Management Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Agriculture",
+          "Chemistry",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Food Science and Nutrition",
+          "Finance",
+          "Accounting",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.ioigroup.com/careers/why-work-with-us/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Kuala Lumpur Kepong (KLK)",
+    "industries": [
+      "Agriculture"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "KLK Industrial Training",
+        "program": "Internship",
+        "disciplines": [
+          "Agriculture",
+          "Chemistry",
+          "Chemical Engineering",
+          "Accounting",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "31/12/2026",
+        "link": "https://www.klk.com.my/career/",
+        "published": true
+      },
+      {
+        "title": "Graduate Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Agriculture",
+          "Chemistry",
+          "Chemical Engineering",
+          "Accounting",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.klk.com.my/career/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "SD Guthrie",
+    "industries": [
+      "Agriculture"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "SD Guthrie Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Agriculture",
+          "Biotechnology",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Food Science and Nutrition",
+          "Environmental Science",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.sdguthrie.com/careers",
+        "published": true
+      },
+      {
+        "title": "Graduate Accelerated Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Agriculture",
+          "Biotechnology",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Food Science and Nutrition",
+          "Environmental Science",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.sdguthrie.com/careers",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "AirAsia",
+    "industries": [
+      "Aviation",
+      "Technology",
+      "Logistics"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Allstar Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Aviation Management",
+          "Aerospace Engineering",
+          "Mechanical Engineering",
+          "Information Technology",
+          "Computer Science",
+          "Data Science",
+          "Finance",
+          "Marketing",
+          "Supply Chain and Logistics",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://mycareer.airasia.com/gb/en/students",
+        "published": true
+      },
+      {
+        "title": "AirAsia / Capital A Graduate Roles",
+        "program": "Graduate",
+        "disciplines": [
+          "Aviation Management",
+          "Aerospace Engineering",
+          "Mechanical Engineering",
+          "Information Technology",
+          "Computer Science",
+          "Data Science",
+          "Finance",
+          "Marketing",
+          "Supply Chain and Logistics",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://mycareer.airasia.com/gb/en/students",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Airbus Helicopters Malaysia",
+    "industries": [
+      "Aviation",
+      "Engineering",
+      "Manufacturing"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Airbus Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Aerospace Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Supply Chain and Logistics",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.ag.airbus.com/en/careers/students-and-graduates",
+        "published": true
+      },
+      {
+        "title": "Airbus Helicopters Malaysia PROTÉGÉ Programme; Airbus Global Graduate Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Aerospace Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Supply Chain and Logistics",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.ag.airbus.com/en/careers/students-and-graduates",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Batik Air",
+    "industries": [
+      "Aviation"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Batik Air Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Aviation Management",
+          "Aerospace Engineering",
+          "Mechanical Engineering",
+          "Hospitality and Tourism",
+          "Business",
+          "Management",
+          "Human Resources"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.batikair.com.my/contact-us/careers",
+        "published": true
+      },
+      {
+        "title": "Cadet Pilot Programme; Graduate Aviation Executive Roles",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.batikair.com.my/contact-us/careers",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Malaysia Airports (MAHB)",
+    "industries": [
+      "Aviation"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "MAHB Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Aviation Management",
+          "Civil Engineering",
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Aerospace Engineering",
+          "Information Technology",
+          "Finance",
+          "Law",
+          "Human Resources",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.malaysiaairports.com.my/go/Internship/3654801/",
+        "published": true
+      },
+      {
+        "title": "MAHB PROTÉGÉ Programme; Graduate Executive Roles",
+        "program": "Graduate",
+        "disciplines": [
+          "Aviation Management",
+          "Civil Engineering",
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Aerospace Engineering",
+          "Information Technology",
+          "Finance",
+          "Law",
+          "Human Resources",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.malaysiaairports.com.my/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Malaysia Aviation Group (MAG)",
+    "industries": [
+      "Aviation"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "MAG Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Aviation Management",
+          "Aerospace Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Business",
+          "Information Technology",
+          "Finance",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://malaysiaaviationgroup.com.my/en/about-us/join-us.html",
+        "published": true
+      },
+      {
+        "title": "LEAP Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://malaysiaaviationgroup.com.my/en/about-us/join-us.html",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Affin Bank",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "AFFIN Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Business",
+          "Finance",
+          "Accounting",
+          "Economics",
+          "Information Technology",
+          "Law",
+          "Human Resources"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/affin-bank/jobs-internships",
+        "published": true
+      },
+      {
+        "title": "AFFIN Astra Graduate Program",
+        "program": "Graduate",
+        "disciplines": [
+          "Business",
+          "Finance",
+          "Accounting",
+          "Economics",
+          "Information Technology",
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/affin-bank",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "AIA Malaysia",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "AIA Corporate Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Actuarial Studies",
+          "Finance",
+          "Business",
+          "Marketing",
+          "Information Technology",
+          "Data Science",
+          "Biomedical Science",
+          "Pharmacy"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.aia.com.my/en/about-aia/careers.html",
+        "published": true
+      },
+      {
+        "title": "AIA Next Gen Underwriting Graduate Programme; Actuarial & Tech Graduate Roles",
+        "program": "Graduate",
+        "disciplines": [
+          "Biomedical Science",
+          "Nursing",
+          "Pharmacy",
+          "Medicine",
+          "Actuarial Studies",
+          "Business",
+          "Information Technology",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.aia.com.my/en/about-aia/careers/next-gen-underwriting-graduate-programme.html",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Allianz Malaysia",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Allianz Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.allianz.com/my/en",
+        "published": true
+      },
+      {
+        "title": "Allianz Management Trainee / Graduate Executive",
+        "program": "Graduate",
+        "disciplines": [
+          "Business",
+          "Finance",
+          "Actuarial Studies",
+          "Marketing",
+          "Information Technology",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.allianz.com/global/en",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "AmBank",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "AmBank Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Business",
+          "Economics",
+          "Information Technology",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.ambankgroup.com/careers",
+        "published": true
+      },
+      {
+        "title": "AmGraduate Management Trainee Programme (AmGrad)",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.ambankgroup.com/careers/employee-culture/amgraduate-management-trainee-programme",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Bank Islam",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Bank Islam Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Finance",
+          "Business",
+          "Accounting",
+          "Economics",
+          "Information Technology",
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://careers.bankislam.com.my/go/INTERNSHIP-PROGRAMME/4728910/",
+        "published": true
+      },
+      {
+        "title": "Young Leaders Programme (YLP) / Graduate Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.bankislam.com.my/go/GRADUATES-PROGRAMME/4728810/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Bank of America Malaysia",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Summer Analyst Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Economics",
+          "Business",
+          "Mathematics",
+          "Statistics",
+          "Computer Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/bank-of-america-malaysia",
+        "published": true
+      },
+      {
+        "title": "Global Markets / Investment Banking / Operations Analyst Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Economics",
+          "Business",
+          "Mathematics",
+          "Statistics",
+          "Computer Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/bank-of-america-malaysia",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "CIMB",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "CIMB Headstart Internship Programme; Digital Apprenticeship Programme (DAPP)",
+        "program": "Internship",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.cimb.com/en/careers/i-am/undergraduate/cimb-internship-programme.html",
+        "published": true
+      },
+      {
+        "title": "The Complete Banker™ (TCB) Programme; Entry Level Programme (ELP); CIMB PROTÉGÉ",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "15 January 2027",
+        "link": "https://www.cimb.com/en/careers/i-am/fresh-graduate/the-complete-banker.html",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Great Eastern",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Great Eastern Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Actuarial Studies",
+          "Finance",
+          "Business",
+          "Marketing",
+          "Information Technology",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.greateasternlife.com/my/en/careers/employee/internship-programme.html",
+        "published": true
+      },
+      {
+        "title": "Great Eastern Management Associate Programme July Intake",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "May 2027",
+        "link": "https://www.greateasternlife.com/my/en/careers/employee/join-our-graduate-programmes.html",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Hong Leong Bank",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "HLB Internship Program",
+        "program": "Internship",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Economics",
+          "Business",
+          "Information Technology",
+          "Data Science",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "Varies by role",
+        "link": "https://www.hlb.com.my/en/personal-banking/about-us/careers/internship-program.html",
+        "published": true
+      },
+      {
+        "title": "Management Associate Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Economics",
+          "Business",
+          "Information Technology",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "1/2/2027",
+        "link": "https://www.hlb.com.my/en/personal-banking/about-us/careers.html",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "HSBC Malaysia",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "HSBC Global Banking / Markets / Tech Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Finance",
+          "Economics",
+          "Business",
+          "Computer Science",
+          "Information Technology",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/hsbc-bank-malaysia",
+        "published": true
+      },
+      {
+        "title": "HSBC Graduate Programme / Graduate Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/hsbc-bank-malaysia",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Maybank",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Maybank Internship Programme January Intake",
+        "program": "Internship",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "12/2/2027",
+        "link": "https://maybankjobs.com/",
+        "published": true
+      },
+      {
+        "title": "Global Maybank Apprentice Programme (GMAP); Maybank PROTÉGÉ (RTW) Programme; Work Placement Programme (WPP)",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://maybankjobs.com/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Moomoo MY",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Moomoo Malaysia Internship (Marketing, Retail Ops, Brand & Social Media)",
+        "program": "Internship",
+        "disciplines": [
+          "Finance",
+          "Marketing",
+          "Business",
+          "Communications",
+          "Media",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/moomoo-malaysia/jobs-internships",
+        "published": true
+      },
+      {
+        "title": "Graduate Brokerage / Customer Service Specialist Roles",
+        "program": "Graduate",
+        "disciplines": [
+          "Finance",
+          "Marketing",
+          "Business",
+          "Communications",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/moomoo-malaysia/jobs-internships",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "OCBC Malaysia",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "OCBC Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Actuarial Studies",
+          "Economics",
+          "Business",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/ocbc-bank-malaysia",
+        "published": true
+      },
+      {
+        "title": "OCBC Graduate Talent Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Actuarial Studies",
+          "Economics",
+          "Mathematics",
+          "Statistics",
+          "Business",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/ocbc-bank-malaysia/jobs-internships/graduate-talent-programme-0",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Principal Malaysia",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Principal Internship Programme (Finance, Accounting, Investments)",
+        "program": "Internship",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Economics",
+          "Actuarial Studies",
+          "Business",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.principal.com.my/en/about-us/career",
+        "published": true
+      },
+      {
+        "title": "Graduate Analyst / Management Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Economics",
+          "Actuarial Studies",
+          "Business",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.principal.com.my/en/about-us/career",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Public Bank",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Public Bank Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Business",
+          "Economics",
+          "Human Resources",
+          "Marketing",
+          "Information Technology",
+          "Computer Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://apply.pbebank.com/eRecruitPortal/ORSF/Intern",
+        "published": true
+      },
+      {
+        "title": "Public Bank Management Trainee / Graduate Executive",
+        "program": "Graduate",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Business",
+          "Economics",
+          "Human Resources",
+          "Marketing",
+          "Information Technology",
+          "Computer Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://apply.pbebank.com/eRecruitPortal/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "RHB",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "RHB Internship Programme; Graduate Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Finance",
+          "Business",
+          "Accounting",
+          "Marketing",
+          "Information Technology",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "Fills by cohort",
+        "link": "https://my.jobstreet.com/rhb-bank-intern-jobs",
+        "published": true
+      },
+      {
+        "title": "RHB Management Trainee / Graduate Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Finance",
+          "Business",
+          "Accounting",
+          "Marketing",
+          "Information Technology",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.rhbgroup.com/careers/index.html",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Standard Chartered Malaysia",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Standard Chartered Summer Internship; GBS Internship",
+        "program": "Internship",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.sc.com/en/global-careers/spotlight-career-opportunities/careers-in-malaysia-gcc/",
+        "published": true
+      },
+      {
+        "title": "Standard Chartered International Graduate Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.sc.com/en/global-careers/spotlight-career-opportunities/careers-in-malaysia-gcc/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "UOB Malaysia",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "UOB Smart Bankers Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "29 Jan 2027",
+        "link": "https://www.uob.com.my/about-us/careers/students-and-graduates.page",
+        "published": true
+      },
+      {
+        "title": "UOB Management Associate Programme (Malaysia)",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "31/12/2026",
+        "link": "https://uobgroup.wd3.myworkdayjobs.com/en-US/UOBExternal/job/UOB-Management-Associate-Programme-2027--Malaysia-_JR96413",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Accenture",
+    "industries": [
+      "Consulting",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Accenture Internship Programme; Postgraduate Internship Program (Master's & MBA)",
+        "program": "Internship",
+        "disciplines": [
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Information Systems",
+          "Artificial Intelligence",
+          "Data Science",
+          "Business",
+          "Economics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "Fills by cohort for February 2027",
+        "link": "https://www.accenture.com/my-en/careers/jobdetails?id=R00360949_en",
+        "published": true
+      },
+      {
+        "title": "Management Consulting / Technology New Associate Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.accenture.com/my-en/careers/jobdetails?id=R00236260_en",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Bain & Company",
+    "industries": [
+      "Consulting"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Associate Consultant Internship (ACI); Summer Associate (MBA)",
+        "program": "Internship",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.bain.com/careers/work-with-us/internships-programs/associate-consultant-internship/",
+        "published": true
+      },
+      {
+        "title": "Associate Consultant (AC); Consultant",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.bain.com/careers/roles/ac/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Boston Consulting Group (BCG)",
+    "industries": [
+      "Consulting"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Associate Internship Malaysia",
+        "program": "Internship",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.bcg.com/global/en/job/58584/Associate-Internship-Malaysia",
+        "published": true
+      },
+      {
+        "title": "Associate (Malaysia)",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.bcg.com/global/en/job/58704/Associate-Malaysia-2027",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "McKinsey & Company",
+    "industries": [
+      "Consulting"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Business Analyst Intern; Associate Intern",
+        "program": "Internship",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.mckinsey.com/my/careers",
+        "published": true
+      },
+      {
+        "title": "Business Analyst; Associate",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.mckinsey.com/my/careers",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "SGS",
+    "industries": [
+      "Consulting",
+      "Engineering"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "SGS Functional & Lab Internship (Chemistry, Microbiology, E&E, HR)",
+        "program": "Internship",
+        "disciplines": [
+          "Chemistry",
+          "Food Science and Nutrition",
+          "Biology",
+          "Biomedical Science",
+          "Biotechnology",
+          "Electrical Engineering",
+          "Environmental Science",
+          "Human Resources",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.sgs.com/en-my/our-company/careers-at-sgs/job-opportunities",
+        "published": true
+      },
+      {
+        "title": "Graduate Leadership Trainee Programme; Management Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Chemistry",
+          "Food Science and Nutrition",
+          "Biology",
+          "Biotechnology",
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Environmental Science",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.sgs.com/en-my/our-company/careers-at-sgs/job-opportunities",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "China State Construction Engineering (M) Sdn Bhd",
+    "industries": [
+      "Construction",
+      "Engineering"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "CSCEC Malaysia Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Quantity Surveying",
+          "Architecture",
+          "Property and Real Estate"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.jobstreet.com/China-State-Construction-Engineering-Corporation-jobs",
+        "published": true
+      },
+      {
+        "title": "Fresh Graduate Site / Project Engineer Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Quantity Surveying",
+          "Property and Real Estate"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.jobstreet.com/China-State-Construction-Engineering-Corporation-jobs",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Gamuda Berhad",
+    "industries": [
+      "Construction",
+      "Engineering",
+      "Energy",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Gamuda Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Quantity Surveying",
+          "Architecture",
+          "Property and Real Estate",
+          "Computer Science",
+          "Artificial Intelligence",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.gamuda.com.my/job/Gamuda-Internship-Programme-%28General-Application%29/11015-en_GB/",
+        "published": true
+      },
+      {
+        "title": "Gamuda Graduate Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Quantity Surveying",
+          "Architecture",
+          "Property and Real Estate",
+          "Computer Science",
+          "Artificial Intelligence",
+          "Data Science",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.gamuda.com.my/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "IJM Corporation Berhad",
+    "industries": [
+      "Construction",
+      "Engineering",
+      "Manufacturing"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "IJM Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Quantity Surveying",
+          "Property and Real Estate",
+          "Computer Science",
+          "Information Technology",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.ijm.com/careers",
+        "published": true
+      },
+      {
+        "title": "IJM Graduate Engineer / Management Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Quantity Surveying",
+          "Property and Real Estate",
+          "Computer Science",
+          "Information Technology",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.ijm.com/careers",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Prasarana Malaysia Berhad",
+    "industries": [
+      "Construction",
+      "Logistics",
+      "Public Sector"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Prasarana Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Civil Engineering",
+          "Supply Chain and Logistics",
+          "Information Technology",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.prasarana.com.my/career/",
+        "published": true
+      },
+      {
+        "title": "SPEEDS (Strategic Prasarana Executive Enhancement And Development Scheme)",
+        "program": "Graduate",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Civil Engineering",
+          "Supply Chain and Logistics",
+          "Information Technology",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.prasarana.com.my/career/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Sime Darby Property",
+    "industries": [
+      "Construction",
+      "Hospitality"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Sime Darby Property Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Property and Real Estate",
+          "Quantity Surveying",
+          "Architecture",
+          "Civil Engineering",
+          "Business",
+          "Finance",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.simedarbyproperty.com/careers/",
+        "published": true
+      },
+      {
+        "title": "Management Associate Program (MAP)",
+        "program": "Graduate",
+        "disciplines": [
+          "Property and Real Estate",
+          "Quantity Surveying",
+          "Architecture",
+          "Civil Engineering",
+          "Business",
+          "Finance",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.simedarbyproperty.com/careers/graduate/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Sunway Construction (SunCon)",
+    "industries": [
+      "Construction"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "SunCon Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Quantity Surveying",
+          "Property and Real Estate",
+          "Environmental Science",
+          "Human Resources",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.sunwayconstruction.com.my/careers/internship",
+        "published": true
+      },
+      {
+        "title": "SunCon Graduate Engineer / Management Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Quantity Surveying",
+          "Property and Real Estate",
+          "Environmental Science",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.sunwayconstruction.com.my/careers/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "WCT Holdings Berhad",
+    "industries": [
+      "Construction",
+      "Retail"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "WCT Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Quantity Surveying",
+          "Property and Real Estate",
+          "Human Resources",
+          "Marketing",
+          "Accounting"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.jobstreet.com/WCT-Holdings-jobs",
+        "published": true
+      },
+      {
+        "title": "Graduate Site Engineer / Management Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Quantity Surveying",
+          "Property and Real Estate",
+          "Accounting",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.jobstreet.com/WCT-Holdings-jobs",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "YTL Construction",
+    "industries": [
+      "Construction",
+      "Engineering"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "YTL Construction Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Quantity Surveying",
+          "Architecture",
+          "Computer Science",
+          "Accounting",
+          "Finance",
+          "Psychology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://ytlconstruction.com/our-people/a-career-with-us/",
+        "published": true
+      },
+      {
+        "title": "YTL Construction Graduate Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Quantity Surveying",
+          "Architecture",
+          "Computer Science",
+          "Accounting",
+          "Finance",
+          "Psychology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://ytlconstruction.com/our-people/a-career-with-us/graduate-programme/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "DKSH Malaysia",
+    "industries": [
+      "Consumer Goods",
+      "Healthcare",
+      "Logistics"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "DKSH Internship Program",
+        "program": "Internship",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Business",
+          "Marketing",
+          "Information Technology",
+          "Pharmacy",
+          "Biomedical Science",
+          "Food Science and Nutrition"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.jobstreet.com/dksh-internship-jobs",
+        "published": true
+      },
+      {
+        "title": "DKSH Management Associate Program; JET Programme (Junior Executive Trainee)",
+        "program": "Graduate",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Business",
+          "Marketing",
+          "Information Technology",
+          "Pharmacy",
+          "Biomedical Science",
+          "Food Science and Nutrition"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.dksh.com/my-en/home/careers",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "HEINEKEN Malaysia",
+    "industries": [
+      "Consumer Goods",
+      "Manufacturing"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "HEINEKEN Malaysia Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Food Science and Nutrition",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Marketing",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.theheinekencompany.com/job/intern",
+        "published": true
+      },
+      {
+        "title": "HEINEKEN Global Graduate Program (GGP)",
+        "program": "Graduate",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Food Science and Nutrition",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Marketing",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.heinekenmalaysia.com/launch-your-career-with-heinekens-global-graduate-program-2026/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "L’Oréal Malaysia",
+    "industries": [
+      "Consumer Goods"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "L’Oréal Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Marketing",
+          "Business",
+          "Communications",
+          "Media",
+          "Supply Chain and Logistics",
+          "Finance",
+          "Data Science",
+          "Chemistry"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "Fills by cohort of January",
+        "link": "https://my.prosple.com/graduate-employers/loreal-malaysia",
+        "published": true
+      },
+      {
+        "title": "L’Oréal Management Trainee Programme (SeedZ)",
+        "program": "Graduate",
+        "disciplines": [
+          "Marketing",
+          "Business",
+          "Communications",
+          "Media",
+          "Supply Chain and Logistics",
+          "Finance",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/loreal-malaysia",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Mondelēz International Malaysia",
+    "industries": [
+      "Consumer Goods",
+      "Manufacturing"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Mondelēz Early Careers Intern",
+        "program": "Internship",
+        "disciplines": [
+          "Food Science and Nutrition",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Chemical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Supply Chain and Logistics",
+          "Marketing",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/mondelez-malaysia/jobs-internships/early-careers-intern",
+        "published": true
+      },
+      {
+        "title": "Mondelēz Management Trainee / Graduate Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Food Science and Nutrition",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Chemical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Supply Chain and Logistics",
+          "Marketing",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/mondelez-malaysia",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Nestlé Malaysia",
+    "industries": [
+      "Consumer Goods",
+      "Manufacturing"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Nestlé Internship Programme (e.g., SAC Internship)",
+        "program": "Internship",
+        "disciplines": [
+          "Food Science and Nutrition",
+          "Business",
+          "Marketing",
+          "Supply Chain and Logistics",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Finance",
+          "Human Resources"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.nestle.com.my/jobs/students-graduates",
+        "published": true
+      },
+      {
+        "title": "Nestlé Management Trainee Programme (NMT)",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.nestle.com.my/jobs/students-graduates",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Procter & Gamble (P&G) Malaysia",
+    "industries": [
+      "Consumer Goods"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "P&G Malaysia Managerial Internship",
+        "program": "Internship",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.pgcareers.com/apac/en/malaysia-internship",
+        "published": true
+      },
+      {
+        "title": "P&G Day 1 Graduate Management Roles",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.pgcareers.com/apac/en/locations/malaysia",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Unilever Malaysia",
+    "industries": [
+      "Consumer Goods"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Unilever Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Marketing",
+          "Supply Chain and Logistics",
+          "Finance",
+          "Chemistry",
+          "Chemical Engineering",
+          "Food Science and Nutrition",
+          "Information Technology",
+          "Data Science",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://careers.unilever.com/en/malaysia",
+        "published": true
+      },
+      {
+        "title": "Unilever Future Leaders Programme (UFLP)",
+        "program": "Graduate",
+        "disciplines": [
+          "Marketing",
+          "Supply Chain and Logistics",
+          "Finance",
+          "Chemistry",
+          "Chemical Engineering",
+          "Food Science and Nutrition",
+          "Information Technology",
+          "Data Science",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://careers.unilever.com/en/malaysia",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Asia School of Business (ASB)",
+    "industries": [
+      "Education"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "ASB Research / Corporate Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Business",
+          "Economics",
+          "Management",
+          "Data Science",
+          "Communications",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://asb.edu.my/career-opportunities/",
+        "published": true
+      },
+      {
+        "title": "ASB Research / Administrative Associate Roles",
+        "program": "Graduate",
+        "disciplines": [
+          "Business",
+          "Economics",
+          "Management",
+          "Data Science",
+          "Communications"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://asb.edu.my/career-opportunities/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "British Council Malaysia",
+    "industries": [
+      "Education"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "British Council Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Education",
+          "Communications",
+          "Arts and Humanities",
+          "International Relations",
+          "Business",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.britishcouncil.my/internship-opportunities",
+        "published": true
+      },
+      {
+        "title": "Part Time CB Technician, Exams, East Asia",
+        "program": "Graduate",
+        "disciplines": [
+          "Education",
+          "Communications",
+          "Arts and Humanities",
+          "International Relations",
+          "Business",
+          "Management"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "31/12/2026",
+        "link": "https://www.britishcouncil.my/about/jobs",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Sunway Education Group",
+    "industries": [
+      "Education"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Sunway Education Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Education",
+          "Business",
+          "Marketing",
+          "Information Technology",
+          "Communications",
+          "Psychology",
+          "Human Resources"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.jobstreet.com/Sunway-Education-Group-jobs/in-Malaysia?jobId=96451806&type=standard",
+        "published": true
+      },
+      {
+        "title": "Graduate Executive / Management Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Education",
+          "Business",
+          "Marketing",
+          "Information Technology",
+          "Communications",
+          "Psychology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.jobstreet.com/Sunway-Education-Group-jobs/in-Malaysia?jobId=96451806&type=standard",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Taylor’s Education Group",
+    "industries": [
+      "Education"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Taylor’s Corporate & Academic Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Education",
+          "Hospitality and Tourism",
+          "Business",
+          "Marketing",
+          "Information Technology",
+          "Media",
+          "Communications"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.taylors.edu.my/career/",
+        "published": true
+      },
+      {
+        "title": "Taylor’s Graduate Executive / Research & Teaching Associate",
+        "program": "Graduate",
+        "disciplines": [
+          "Education",
+          "Hospitality and Tourism",
+          "Business",
+          "Marketing",
+          "Information Technology",
+          "Media",
+          "Communications"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.taylors.edu.my/career/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Teach For Malaysia",
+    "industries": [
+      "Education"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "TFM Internship",
+        "program": "Internship",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://teachformalaysia.org/intern-campusleader/",
+        "published": true
+      },
+      {
+        "title": "Teach For Malaysia Fellowship",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://teachformalaysia.org/fellowship/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Baker Hughes",
+    "industries": [
+      "Energy",
+      "Engineering",
+      "Manufacturing"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Baker Hughes Early Careers Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Petroleum Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Chemical Engineering",
+          "Supply Chain and Logistics",
+          "Finance",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.bakerhughes.com/global/en/early-careers-internships",
+        "published": true
+      },
+      {
+        "title": "Trainee Fixed Asset",
+        "program": "Graduate",
+        "disciplines": [
+          "Petroleum Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Chemical Engineering",
+          "Supply Chain and Logistics",
+          "Finance",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.bakerhughes.com/global/en/job/R174335/Trainee-Fixed-Asset-2026-Opportunities",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Hibiscus Petroleum Berhad",
+    "industries": [
+      "Energy"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Hibiscus Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Petroleum Engineering",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Earth Science",
+          "Finance",
+          "Accounting"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.hibiscuspetroleum.com/careers/",
+        "published": true
+      },
+      {
+        "title": "Hibiscus Management Trainee / Graduate Engineer",
+        "program": "Graduate",
+        "disciplines": [
+          "Petroleum Engineering",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Earth Science",
+          "Finance",
+          "Accounting"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.hibiscuspetroleum.com/careers/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "PETRONAS",
+    "industries": [
+      "Energy",
+      "Engineering",
+      "Manufacturing"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "PETRONAS Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Petroleum Engineering",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Civil Engineering",
+          "Earth Science",
+          "Chemistry",
+          "Computer Science",
+          "Data Science",
+          "Finance",
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "Varies by Role",
+        "link": "https://www.petronas.com/careers/students-graduates",
+        "published": true
+      },
+      {
+        "title": "PETRONAS Graduate Employability Enhancement Scheme (GEES)",
+        "program": "Graduate",
+        "disciplines": [
+          "Petroleum Engineering",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Civil Engineering",
+          "Earth Science",
+          "Chemistry",
+          "Computer Science",
+          "Data Science",
+          "Finance",
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.petronas.com/careers/students-graduates",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Petron Malaysia Refining & Marketing Bhd",
+    "industries": [
+      "Energy"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Petron Internship Program / Industrial Trainee",
+        "program": "Internship",
+        "disciplines": [
+          "Chemical Engineering",
+          "Petroleum Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Chemistry",
+          "Business",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.petron.com.my/careers/",
+        "published": true
+      },
+      {
+        "title": "General Applications",
+        "program": "Graduate",
+        "disciplines": [
+          "Chemical Engineering",
+          "Petroleum Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Chemistry",
+          "Business",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.petron.com.my/careers/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "SBM Offshore",
+    "industries": [
+      "Energy",
+      "Engineering"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "SBM Offshore Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Mechanical Engineering",
+          "Civil Engineering",
+          "Electrical Engineering",
+          "Petroleum Engineering",
+          "Supply Chain and Logistics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.sbmoffshore.com/go/Graduates%2C-Interns-and-Apprenticeship/797102/",
+        "published": true
+      },
+      {
+        "title": "SBM Offshore Graduate Programme & Apprenticeship",
+        "program": "Graduate",
+        "disciplines": [
+          "Mechanical Engineering",
+          "Civil Engineering",
+          "Electrical Engineering",
+          "Petroleum Engineering",
+          "Supply Chain and Logistics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://careers.sbmoffshore.com/go/Graduates%2C-Interns-and-Apprenticeship/797102/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Schlumberger (SLB)",
+    "industries": [
+      "Energy",
+      "Engineering",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "SLB Paid Student Internship Program",
+        "program": "Internship",
+        "disciplines": [
+          "Petroleum Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Chemical Engineering",
+          "Computer Science",
+          "Software Engineering",
+          "Data Science",
+          "Earth Science",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.slb.com/job-categories/internships",
+        "published": true
+      },
+      {
+        "title": "SLB Early Careers (Field Operations, Commercial & Business, SURF Finance, Digital & Tech)",
+        "program": "Graduate",
+        "disciplines": [
+          "Petroleum Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Chemical Engineering",
+          "Computer Science",
+          "Software Engineering",
+          "Data Science",
+          "Earth Science",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.slb.com/early-careers",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Shell Malaysia",
+    "industries": [
+      "Energy",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Vehicle Care Business Intern\n",
+        "program": "Internship",
+        "disciplines": [
+          "Petroleum Engineering",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Civil Engineering",
+          "Earth Science",
+          "Finance",
+          "Information Technology",
+          "Data Science",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "",
+        "link": "https://www.shell.com.my/about-us/careers/early-careers/shell-assessed-internship-programme.html",
+        "published": true
+      },
+      {
+        "title": "Shell Graduate Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Petroleum Engineering",
+          "Chemical Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Civil Engineering",
+          "Earth Science",
+          "Finance",
+          "Information Technology",
+          "Data Science",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.shell.com.my/about-us/careers/early-careers/shell-graduate-programme/role-availability.html",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Solarvest",
+    "industries": [
+      "Energy",
+      "Engineering"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Solarvest Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Environmental Science",
+          "Business",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://solarvest.com/careers/",
+        "published": true
+      },
+      {
+        "title": "Graduate Project Engineer / Business Development Executive",
+        "program": "Graduate",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Environmental Science",
+          "Business",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://solarvest.com/careers/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Tenaga Nasional Berhad (TNB)",
+    "industries": [
+      "Energy"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "TNB Latihan Industri",
+        "program": "Internship",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Civil Engineering",
+          "Information Technology",
+          "Cybersecurity",
+          "Accounting",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://jobs.tnb.com.my/viewalljobs/",
+        "published": true
+      },
+      {
+        "title": "TNB Graduate Entry-Level Hiring",
+        "program": "Graduate",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Civil Engineering",
+          "Information Technology",
+          "Cybersecurity",
+          "Accounting",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://jobs.tnb.com.my/viewalljobs/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "AECOM",
+    "industries": [
+      "Engineering",
+      "Consulting"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "AECOM Southeast Asia Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Quantity Surveying",
+          "Environmental Science",
+          "Earth Science",
+          "Architecture",
+          "Property and Real Estate"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://aecom.com/careers/graduates-and-early-careers/asia/southeast-asia/",
+        "published": true
+      },
+      {
+        "title": "AECOM Southeast Asia Graduate Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Quantity Surveying",
+          "Environmental Science",
+          "Earth Science",
+          "Architecture",
+          "Property and Real Estate"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://aecom.com/careers/graduates-and-early-careers/asia/southeast-asia/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "BIG Pharmacy",
+    "industries": [
+      "Healthcare"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "BIG Pharmacy Internship Programme (Pharmacy, Accounting, HR)",
+        "program": "Internship",
+        "disciplines": [
+          "Pharmacy",
+          "Food Science and Nutrition",
+          "Accounting",
+          "Finance",
+          "Human Resources",
+          "Business",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/big-pharmacy/jobs-internships/pharmacy-internship",
+        "published": true
+      },
+      {
+        "title": "Provisionally Registered Pharmacist (PRP) Training; Management Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Pharmacy",
+          "Food Science and Nutrition",
+          "Business",
+          "Management",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/big-pharmacy",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "LifeCare Diagnostic Medical Centre",
+    "industries": [
+      "Healthcare"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "LifeCare Clinical / Lab / Corporate Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Biomedical Science",
+          "Nursing",
+          "Physiotherapy",
+          "Food Science and Nutrition",
+          "Marketing",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://lifecare.com.my/career-with-us/",
+        "published": true
+      },
+      {
+        "title": "Graduate Medical Lab Technologist / Clinical & Wellness Executive",
+        "program": "Graduate",
+        "disciplines": [
+          "Biomedical Science",
+          "Nursing",
+          "Physiotherapy",
+          "Medicine",
+          "Food Science and Nutrition",
+          "Marketing",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.facebook.com/CiRNeT.UPM/posts/build-your-future-across-50-companies-step-into-a-fast-track-leadership-journey/1524736786328800/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Hyatt",
+    "industries": [
+      "Hospitality"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Hyatt Malaysia Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Hospitality and Tourism",
+          "Business",
+          "Management",
+          "Accounting",
+          "Finance",
+          "Human Resources",
+          "Marketing",
+          "Mechanical Engineering"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.hyatt.com/en-US/careers/search?searchable=%5B%7B%22id%22%3A200001882%2C%22text%22%3A%22Malaysia%22%2C%22portal%22%3A%5B%5D%2C%22filterId%22%3A%22LOCATION%22%7D%5D&preserveFilters=true",
+        "published": true
+      },
+      {
+        "title": "Hyatt Corporate Management Trainee / Departmental Leadership",
+        "program": "Graduate",
+        "disciplines": [
+          "Hospitality and Tourism",
+          "Business",
+          "Management",
+          "Accounting",
+          "Finance",
+          "Human Resources"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.hyatt.com/en-US/careers/search?searchable=%5B%7B%22id%22%3A200001882%2C%22text%22%3A%22Malaysia%22%2C%22portal%22%3A%5B%5D%2C%22filterId%22%3A%22LOCATION%22%7D%5D&preserveFilters=true",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Marriott International",
+    "industries": [
+      "Hospitality"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Marriott University Internship Program",
+        "program": "Internship",
+        "disciplines": [
+          "Hospitality and Tourism",
+          "Business",
+          "Management",
+          "Human Resources",
+          "Finance",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.marriott.com/career-journeys/early-careers/",
+        "published": true
+      },
+      {
+        "title": "Voyage Leadership Development Program",
+        "program": "Graduate",
+        "disciplines": [
+          "Hospitality and Tourism",
+          "Business",
+          "Management",
+          "Human Resources",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.marriott.com/career-journeys/early-careers/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Tune Hotels",
+    "industries": [
+      "Hospitality"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Tune Hotels Operations & Corporate Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Hospitality and Tourism",
+          "Business",
+          "Management",
+          "Marketing",
+          "Finance",
+          "Accounting"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://malaysia.indeed.com/viewjob?jk=adf31898d7b01c9b",
+        "published": true
+      },
+      {
+        "title": "Ormond RuMa Group Talent Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Hospitality and Tourism",
+          "Business",
+          "Management",
+          "Marketing",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.ormondhotels.com/join-our-team/ormond-ruma-group-talent-programme---management-programmehospitality-402",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Celestica",
+    "industries": [
+      "Manufacturing"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Celestica Internship Program",
+        "program": "Internship",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Aerospace Engineering",
+          "Information Technology",
+          "Supply Chain and Logistics",
+          "Environmental Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.jobstreet.com/celestica-internship-jobs",
+        "published": true
+      },
+      {
+        "title": "Celestica Associate",
+        "program": "Graduate",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Aerospace Engineering",
+          "Information Technology",
+          "Supply Chain and Logistics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.celestica.com/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Continental",
+    "industries": [
+      "Manufacturing",
+      "Engineering",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Continental Student Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Mechanical Engineering",
+          "Mechatronics Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Chemical Engineering",
+          "Materials Science",
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Supply Chain and Logistics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.continental.com/en/career/your-career-level/students-and-graduates/",
+        "published": true
+      },
+      {
+        "title": "Continental Global Graduate Program",
+        "program": "Graduate",
+        "disciplines": [
+          "Mechanical Engineering",
+          "Mechatronics Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Chemical Engineering",
+          "Materials Science",
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Supply Chain and Logistics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.continental.com/en/career/your-career-level/students-and-graduates/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Honeywell",
+    "industries": [
+      "Manufacturing",
+      "Aviation",
+      "Engineering",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Honeywell Student Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Chemical Engineering",
+          "Aerospace Engineering",
+          "Computer Science",
+          "Software Engineering",
+          "Supply Chain and Logistics",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/honeywell-malaysia/jobs-internships",
+        "published": true
+      },
+      {
+        "title": "Future Leader Early Career Programs",
+        "program": "Graduate",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Chemical Engineering",
+          "Aerospace Engineering",
+          "Computer Science",
+          "Software Engineering",
+          "Supply Chain and Logistics",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://careers.honeywell.com/en/sites/Honeywell/pages/student-and-grads",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Infineon",
+    "industries": [
+      "Manufacturing",
+      "Engineering",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Infineon Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Materials Science",
+          "Physics",
+          "Chemistry",
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.infineon.com/careers/students-graduates",
+        "published": true
+      },
+      {
+        "title": "Infineon International Graduate Program (IGP)",
+        "program": "Graduate",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Materials Science",
+          "Physics",
+          "Chemistry",
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.infineon.com/careers/students-graduates/international-graduate-program",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Intel Malaysia",
+    "industries": [
+      "Manufacturing",
+      "Engineering",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Intel Malaysia Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Chemical Engineering",
+          "Materials Science",
+          "Computer Science",
+          "Software Engineering",
+          "Artificial Intelligence",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/intel-malaysia",
+        "published": true
+      },
+      {
+        "title": "Intel Graduate Talent Roles",
+        "program": "Graduate",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Chemical Engineering",
+          "Materials Science",
+          "Computer Science",
+          "Software Engineering",
+          "Artificial Intelligence",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/intel-malaysia",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Micron",
+    "industries": [
+      "Manufacturing",
+      "Engineering",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Micron Internship Program",
+        "program": "Internship",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Chemical Engineering",
+          "Materials Science",
+          "Physics",
+          "Chemistry",
+          "Computer Science",
+          "Data Science",
+          "Supply Chain and Logistics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "March 2027",
+        "link": "https://my.micron.com/about/careers/university-recruiting/internships",
+        "published": true
+      },
+      {
+        "title": "Micron Graduate Roles",
+        "program": "Graduate",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Chemical Engineering",
+          "Materials Science",
+          "Physics",
+          "Chemistry",
+          "Computer Science",
+          "Data Science",
+          "Supply Chain and Logistics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.micron.com/about/careers/university-recruiting",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "PROTON",
+    "industries": [
+      "Manufacturing",
+      "Engineering"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "PROTON Industrial Training / Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Mechatronics Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Information Technology",
+          "Software Engineering",
+          "Finance",
+          "Supply Chain and Logistics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.proton.com/career",
+        "published": true
+      },
+      {
+        "title": "PROTON Young Talent Program",
+        "program": "Graduate",
+        "disciplines": [
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Mechatronics Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Information Technology",
+          "Software Engineering",
+          "Finance",
+          "Supply Chain and Logistics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.proton.com/career",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Siemens",
+    "industries": [
+      "Manufacturing",
+      "Energy",
+      "Engineering",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Siemens Malaysia Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechatronics Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Computer Science",
+          "Software Engineering",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/siemens-malaysia",
+        "published": true
+      },
+      {
+        "title": "Siemens Graduate Program (SGP)",
+        "program": "Graduate",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechatronics Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Computer Science",
+          "Software Engineering",
+          "Finance",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/siemens-malaysia",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "STMicroelectronics",
+    "industries": [
+      "Manufacturing",
+      "Engineering",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "STMicroelectronics Internship & Thesis Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechatronics Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Materials Science",
+          "Physics",
+          "Information Technology",
+          "Computer Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/stmicroelectronics-malaysia/jobs-internships",
+        "published": true
+      },
+      {
+        "title": "ST Graduate Engineer Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechatronics Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Materials Science",
+          "Physics",
+          "Information Technology",
+          "Computer Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.st.com/content/st_com/en/about/careers/students-and-graduates.html",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Western Digital",
+    "industries": [
+      "Manufacturing",
+      "Engineering",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Western Digital Internship Program",
+        "program": "Internship",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Chemical Engineering",
+          "Materials Science",
+          "Physics",
+          "Computer Science",
+          "Software Engineering",
+          "Data Science",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.westerndigital.com/careers/students-and-grads",
+        "published": true
+      },
+      {
+        "title": "Western Digital Early Talent Program",
+        "program": "Graduate",
+        "disciplines": [
+          "Electrical Engineering",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Chemical Engineering",
+          "Materials Science",
+          "Physics",
+          "Computer Science",
+          "Software Engineering",
+          "Data Science",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.westerndigital.com/careers/students-and-grads",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Lee Hishammuddin Allen & Gledhill (LHAG)",
+    "industries": [
+      "Law"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "LHAG Legal Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.lh-ag.com/careers/",
+        "published": true
+      },
+      {
+        "title": "LHAG Pupillage (Chambering) Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.lh-ag.com/careers/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Shearn Delamore & Co.",
+    "industries": [
+      "Law"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Shearn Delamore Legal Internship; Drew Network Asia (DNA) Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.shearndelamore.com/careers/application-form-pupillage-and-internships/",
+        "published": true
+      },
+      {
+        "title": "Shearn Delamore Pupillage (Chambering) Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.shearndelamore.com/careers/application-form-pupillage-and-internships/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Steven Thiru",
+    "industries": [
+      "Law"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Legal Internship at Messrs Steven Thiru",
+        "program": "Internship",
+        "disciplines": [
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://steventhiru.my/recruitment/",
+        "published": true
+      },
+      {
+        "title": "Pupillage at Messrs Steven Thiru",
+        "program": "Graduate",
+        "disciplines": [
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://steventhiru.my/recruitment/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Wong & Partners",
+    "industries": [
+      "Law"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Wong & Partners Vacation Scheme",
+        "program": "Internship",
+        "disciplines": [
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.wongpartners.com/en/careers",
+        "published": true
+      },
+      {
+        "title": "Wong & Partners Pupillage Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.wongpartners.com/en/careers",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "CEVA Logistics Malaysia",
+    "industries": [
+      "Logistics"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "CEVA Logistics & Supply Chain Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Industrial and Manufacturing Engineering",
+          "Business",
+          "Management",
+          "Mechanical Engineering"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.cevalogistics.com/en/careers/early-careers/asia-pacific",
+        "published": true
+      },
+      {
+        "title": "Graduate Operations / Supply Chain Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Industrial and Manufacturing Engineering",
+          "Business",
+          "Management",
+          "Mechanical Engineering"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.cevalogistics.com/en/careers/early-careers/asia-pacific",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "DHL",
+    "industries": [
+      "Logistics",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "DHL Local Internships; AIESEC Upgrade International Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Industrial and Manufacturing Engineering",
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Business",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.dhl.com/global/en/job/DPDHGLOBALMY04141ENGLOBALEXTERNALLUMESSEAPAC/Internship-Graduate-Trainee-Applications-Universities-Hiring",
+        "published": true
+      },
+      {
+        "title": "DHL Graduate Trainee Program",
+        "program": "Graduate",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Industrial and Manufacturing Engineering",
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Business",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.dhl.com/global/en/job/DPDHGLOBALMY04141ENGLOBALEXTERNALLUMESSEAPAC/Internship-Graduate-Trainee-Applications-Universities-Hiring",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Hapag-Lloyd Business Services",
+    "industries": [
+      "Logistics"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Hapag-Lloyd Student Internship / Legal Internship / Thesis Project",
+        "program": "Internship",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Business",
+          "Accounting",
+          "Finance",
+          "Information Technology",
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.hapag-lloyd.com/en/company/career/working-on-land/students-interns.html",
+        "published": true
+      },
+      {
+        "title": "Graduate Operations / Customer Service / Finance Specialist",
+        "program": "Graduate",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Business",
+          "Accounting",
+          "Finance",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.hapag-lloyd.com/en/company/career/working-on-land/students-interns.html",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "J&T Express Malaysia",
+    "industries": [
+      "Logistics"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "J&T Express Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Business",
+          "Human Resources",
+          "Information Technology",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "",
+        "link": "https://jtexpress.my/career",
+        "published": true
+      },
+      {
+        "title": "Graduate Operations / Quality Control / Network Management Executive",
+        "program": "Graduate",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Business",
+          "Management",
+          "Information Technology",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://jtexpress.my/career",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "TASCO Berhad",
+    "industries": [
+      "Logistics"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "TASCO Supply Chain Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Business",
+          "Accounting",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://malaysia.indeed.com/cmp/Tasco-Berhad-5/jobs/l-Shah-Alam",
+        "published": true
+      },
+      {
+        "title": "TASCO Management Trainee Program",
+        "program": "Graduate",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Business",
+          "Management",
+          "Accounting"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://malaysia.indeed.com/cmp/Tasco-Berhad-5/jobs/l-Shah-Alam",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Tiong Nam Logistics Solutions",
+    "industries": [
+      "Logistics"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Tiong Nam Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Business",
+          "Mechanical Engineering",
+          "Accounting"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.tiongnam.com/careers",
+        "published": true
+      },
+      {
+        "title": "Graduate Logistics / Operations Executive",
+        "program": "Graduate",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Business",
+          "Management",
+          "Accounting"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.tiongnam.com/career/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Cognizant",
+    "industries": [
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Cognizant Student Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Information Systems",
+          "Artificial Intelligence",
+          "Data Science",
+          "Design"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/cognizant-malaysia",
+        "published": true
+      },
+      {
+        "title": "Cognizant Graduate Program (GenC / Analyst)",
+        "program": "Graduate",
+        "disciplines": [
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Information Systems",
+          "Artificial Intelligence",
+          "Data Science",
+          "Design"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/cognizant-malaysia/jobs-internships/graduate-program-0",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "foodpanda Malaysia",
+    "industries": [
+      "Technology",
+      "Logistics",
+      "Retail"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "foodpanda Internship Program",
+        "program": "Internship",
+        "disciplines": [
+          "Business",
+          "Marketing",
+          "Supply Chain and Logistics",
+          "Data Science",
+          "Economics",
+          "Communications"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.foodpanda.com/jobs?options=375&page=1",
+        "published": true
+      },
+      {
+        "title": "Graduate Commercial / Operations / Data Analyst Roles",
+        "program": "Graduate",
+        "disciplines": [
+          "Business",
+          "Marketing",
+          "Supply Chain and Logistics",
+          "Data Science",
+          "Economics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/foodpanda-malaysia",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Hilti Asia IT Services",
+    "industries": [
+      "Technology",
+      "Construction",
+      "Manufacturing"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Hilti IT / Digital Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Information Systems",
+          "Data Science",
+          "Cybersecurity"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.hilti.group/en/where-we-are/kuala-lumpur-malaysia/",
+        "published": true
+      },
+      {
+        "title": "Hilti Outperformer Global Management Trainee; IT Graduate Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Information Systems",
+          "Data Science",
+          "Cybersecurity",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://careers.hilti.group/en/where-we-are/kuala-lumpur-malaysia/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Malaysian Communications and Multimedia Commission (MCMC)",
+    "industries": [
+      "Public Sector",
+      "Telecommunications"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "MCMC Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Electrical Engineering",
+          "Information Technology",
+          "Cybersecurity",
+          "Law",
+          "Economics",
+          "Communications",
+          "Media",
+          "Public Policy"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.mcmc.gov.my/en/career",
+        "published": true
+      },
+      {
+        "title": "MCMC Graduate Management Trainee Programme (ACE@MCMC)",
+        "program": "Graduate",
+        "disciplines": [
+          "Electrical Engineering",
+          "Information Technology",
+          "Cybersecurity",
+          "Law",
+          "Economics",
+          "Communications",
+          "Media",
+          "Public Policy"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.mcmc.gov.my/en/career",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Maxis",
+    "industries": [
+      "Telecommunications"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Maxis Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Electrical Engineering",
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Data Science",
+          "Cybersecurity",
+          "Business",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.maxis.com.my/en/about-maxis/career/",
+        "published": true
+      },
+      {
+        "title": "Maxis Graduate Programme (MGP)",
+        "program": "Graduate",
+        "disciplines": [
+          "Electrical Engineering",
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Data Science",
+          "Cybersecurity",
+          "Business",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.maxis.com.my/en/about-maxis/career/maxis-graduate-programme/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Treasury Wine Estates",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Qantas Group",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Virgin Australia",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "ANZ Group",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Commonwealth Bank (CBA)",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Computershare",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Insurance Australia Group (IAG)",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Macquarie Group",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "National Australia Bank (NAB)",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "QBE Insurance",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Suncorp Group",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Westpac Group",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Built",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "CIMIC Group",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Downer EDI",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Goodman Group",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Lendlease",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Scentre Group",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Transurban",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Ventia",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Ampol",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Jemena",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Origin Energy",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Santos",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Viva Energy",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Woodside Energy",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Zinfra",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "BlueScope Steel",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Orica",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Worley",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Cochlear",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "CSL",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Ramsay Health Care",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Sonic Healthcare",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Flight Centre Travel Group",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Brambles",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "BHP",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Fortescue",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Rio Tinto",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "South32",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Coles Group",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Endeavour Group",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "JB Hi-Fi",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Wesfarmers",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Woolworths Group",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Atlassian",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Canva",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "WiseTech Global",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Xero Australia",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  },
+  {
+    "name": "Telstra",
+    "industries": [],
+    "countries": [
+      "Australia"
+    ],
+    "roles": []
+  }
+]

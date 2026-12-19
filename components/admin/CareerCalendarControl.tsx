@@ -19,13 +19,14 @@ export function careerCalendarValue(date: Date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
-export function CareerCalendarControl({ label, value, onChange, disabled, emptyLabel, clearLabel, popover = false }: {
+export function CareerCalendarControl({ label, value, onChange, disabled, emptyLabel, clearLabel, textPlaceholder, popover = false }: {
   label: string;
   value?: string | null;
   onChange: (value: string) => void;
   disabled?: boolean;
   emptyLabel: string;
   clearLabel?: string;
+  textPlaceholder?: string;
   popover?: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -78,11 +79,17 @@ export function CareerCalendarControl({ label, value, onChange, disabled, emptyL
       <button type="button" ref={setReference} className="masca-event-dates__summary" disabled={disabled}
         aria-label={`Choose ${label.toLowerCase()}`} aria-describedby={`${id}-value`} aria-expanded={open}
         aria-controls={open ? id : undefined} onClick={() => setOpen(!open)}>
-        <strong id={`${id}-value`}>{date ? dayFormat.format(date) : emptyLabel}</strong>
+        <strong id={`${id}-value`}>{date ? dayFormat.format(date) : (textPlaceholder && value) || emptyLabel}</strong>
         {popover ? <CalendarDays size={18} aria-hidden /> : <span className="masca-event-dates__change">{open ? "Hide calendar" : "Choose date"}</span>}
       </button>
       {open && <div id={id} ref={popover ? setFloating : undefined}
         style={popover ? floatingStyles : undefined} className="masca-event-dates__calendar">
+        {textPlaceholder && <label className="tracker-editor__field">
+          Deadline text
+          <input value={value ?? ""} maxLength={150} placeholder={textPlaceholder} disabled={disabled}
+            onChange={(event) => onChange(event.target.value)}
+            onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); close(); } }} />
+        </label>}
         <Suspense fallback={<p role="status">Loading calendar…</p>}>
           <Calendar inline selected={date} calendarStartDay={1} disabled={disabled}
             onChange={(day) => { if (day) choose(careerCalendarValue(day)); }}

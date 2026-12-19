@@ -154,7 +154,7 @@
   min-height: 44px; padding: .6rem .85rem; border-radius: .55rem; font-size: max(15px, 1rem);
 }
 .tracker-editor__deadline .masca-event-dates__summary { justify-content: space-between; }
-.tracker-editor__deadline .masca-event-dates__summary strong { font-weight: 400; }
+.tracker-editor__deadline .masca-event-dates__summary strong { font-weight: 400; overflow-wrap: anywhere; }
 .tracker-editor .tracker-editor__deadline .tracker-editor__required { color: var(--tracker-muted); }
 .tracker-editor__deadline .masca-event-dates__calendar {
   z-index: 100; box-sizing: border-box; overflow: auto; overscroll-behavior: contain;
@@ -231,13 +231,15 @@
   .tracker-editor .tracker-editor__mobileIndustries { display: block; color: var(--tracker-muted); margin-bottom: .5rem; font-size: .88rem; }
   .tracker-editor table .tracker-editor__detailCell { padding: .5rem 0 1rem; }
   .tracker-editor__companyBody { padding-inline: .65rem 0; }
+}
+@media (max-width: 72rem) {
   .tracker-editor__roles thead {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
   }
   .tracker-editor__roles, .tracker-editor__roles tbody, .tracker-editor__roles tr { display: block; }
   .tracker-editor__roles tr { padding: .5rem; border-radius: .35rem; }
   .tracker-editor__roles tbody th { display: block; padding: .35rem; font-weight: 600; }
-  .tracker-editor__roles tbody td { display: grid; grid-template-columns: 6.8rem 1fr; align-items: baseline; padding: .2rem .35rem; }
+  .tracker-editor__roles tbody td { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: baseline; padding: .2rem .35rem; }
   .tracker-editor__roles td::before { content: attr(data-label); color: var(--tracker-muted); }
   .tracker-editor__badge { justify-self: start; }
 }

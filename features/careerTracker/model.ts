@@ -77,24 +77,35 @@ export const disciplines = [
   "Software Engineering",
   "Statistics",
   "Supply Chain and Logistics",
+  "Hospitality and Tourism",
+  "Quantity Surveying",
+  "Food Science and Nutrition",
+  "Industrial and Manufacturing Engineering",
+  "Petroleum Engineering",
+  "Aviation Management",
+  "Materials Science",
 ];
 export const countries = ["Malaysia", "Australia"] as const;
+export const regions: Record<typeof countries[number], string[]> = {
+  Malaysia: ["Johor","Kedah","Kelantan","Melaka","Negeri Sembilan","Pahang","Pulau Pinang","Perak","Perlis","Sabah","Sarawak","Selangor","Terengganu","Kuala Lumpur","Labuan","Putrajaya"],
+  Australia: ["New South Wales","Queensland","South Australia","Tasmania","Victoria","Western Australia","Australian Capital Territory","Northern Territory"],
+};
 export const programs = ["Internship", "Graduate"] as const;
 export const statuses = ["Open", "Closed", "Rolling"] as const;
 
 export const companyInput = z.object({
   name: z.string().trim().min(1).max(120),
   industries: z.array(z.enum(industries)).min(1),
-  countries: z.array(z.enum(countries)).min(1, "Choose at least one company location.").transform((values) => countries.filter((country) => values.includes(country))),
 });
 export const roleInput = z
   .object({
     title: z.string().trim().min(1).max(150),
     country: z.enum(countries),
+    state: z.string().trim().optional(),
     program: z.enum(programs),
     disciplines: z.array(z.enum(disciplines)),
     status: z.enum(statuses).or(z.literal("")),
-    deadline: z.string().refine(validCareerDate, "Enter a valid deadline."),
+    deadline: z.string().trim().max(150).refine((value) => !/^\d{4}-\d{2}-\d{2}$/.test(value) || validCareerDate(value), "Enter a valid deadline."),
     link: z
       .string()
       .trim()
@@ -105,11 +116,13 @@ export const roleInput = z
       ),
     published: z.boolean(),
   })
+  .refine((v) => !v.state || regions[v.country].includes(v.state), "Choose a state or territory in the selected country.")
   .refine(
     (v) => !v.published || (v.link && v.status && v.disciplines.length),
     "Publishing requires an application link, status and at least one discipline.",
   );
 export type Company = z.infer<typeof companyInput> & {
+  countries: (typeof countries[number])[];
   logoUrl?: string | null;
   id: string;
   revision: number;
@@ -150,4 +163,10 @@ export function applicationHref(value: string) {
   return /^[^\s@?:/]+@[^\s@?:/]+\.[^\s@?:/]+$/.test(value)
     ? "mailto:" + value
     : "https://" + value;
+}
+
+const deadlineFormat = new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+export function deadlineLabel(value: string) {
+  if (!value) return "—";
+  return validCareerDate(value) ? deadlineFormat.format(new Date(value)) : value;
 }

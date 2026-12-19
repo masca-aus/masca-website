@@ -9,7 +9,7 @@ import { ChoiceSelect } from "@/components/forms/ChoiceSelect";
 import "../eventEditor.css";
 import { saveTrackerRecord } from "@/features/careerTracker/actions";
 import {
-  countries, disciplines, industries, programs, statuses,
+  countries, disciplines, industries, programs, regions, statuses,
   type Group, type Role,
 } from "@/features/careerTracker/model";
 
@@ -114,14 +114,18 @@ function SelectField({
   );
 }
 
-function CompanyLocations({ initial = [] }: { initial?: Group["countries"] }) {
-  const [selected, setSelected] = useState(initial.length > 1 ? "both" : initial[0] ?? "");
+function ProgramLocation({ group, role }: { group: Group; role?: Role }) {
+  const [country, setCountry] = useState<string>(role?.country ?? (group.countries.length === 1 ? group.countries[0] : ""));
+  const [state, setState] = useState(role?.state ?? "");
+  const options = countries.find((value) => value === country);
   return (
-    <div>
-      <ChoiceSelect name="companyLocation" label="Location" required searchable={false} value={selected} onChange={setSelected}
-        options={[...countries.map((country) => ({ value: country, label: country })), { value: "both", label: "Malaysia and Australia" }]} />
-      {countries.filter((country) => selected === "both" || selected === country).map((country) =>
-        <input key={country} type="hidden" name="countries" value={country} />)}
+    <div className="tracker-editor__fieldGrid">
+      <ChoiceSelect name="country" label="Country" required searchable={false} value={country}
+        onChange={(next) => { if (next !== country) setState(""); setCountry(next); }}
+        options={countries.map((value) => ({ value, label: value }))} />
+      <ChoiceSelect name="state" label="State/Territory (Optional)" value={state} onChange={setState}
+        placeholder={country ? "Any state or territory" : "Choose a country first"} disabled={!country}
+        options={(options ? regions[options] : []).map((value) => ({ value, label: value }))} />
     </div>
   );
 }
@@ -188,7 +192,7 @@ export function TrackerRecordForm({
           <h1 ref={heading} id="tracker-record-title" tabIndex={-1}>
             {record ? "Edit" : "Add"} {isCompany ? "company" : "opportunity"}
           </h1>
-          {selection.kind === "role" && <p>{selection.group.name}{selection.group.countries.length === 1 && ` · ${selection.group.countries[0]}`}</p>}
+          {selection.kind === "role" && <p>{selection.group.name}</p>}
         </div>
         {!isCompany && <span className="masca-wizard-badge" data-live={published}>{defaultPublication}</span>}
       </header>
@@ -199,40 +203,35 @@ export function TrackerRecordForm({
       <fieldset disabled={saving} className="tracker-editor__formFields">
         {selection.kind === "company" ? (
           <>
+            <h2>Company Information</h2>
             <label className="tracker-editor__field">
               Company name
               <input name="name" required maxLength={120} defaultValue={selection.group?.name} />
             </label>
-            <TagPicker name="industries" label="Industries" options={industries} initial={selection.group?.industries ?? []} required />
-            <CompanyLocations initial={selection.group?.countries} />
+            <TagPicker name="industries" label="Industry" options={industries} initial={selection.group?.industries ?? []} required />
             <CompanyLogoField initial={selection.group?.logoUrl} />
           </>
         ) : (
           <>
             <section className="tracker-editor__programDetails" aria-labelledby="tracker-program-details">
-              <h2 id="tracker-program-details">Program details</h2>
+              <h2 id="tracker-program-details">Program Information</h2>
               <input type="hidden" name="companyId" value={selection.group.id} />
-              <label className="tracker-editor__field">
-                Program name
-                <input name="title" required maxLength={150} defaultValue={role?.title} />
-              </label>
               <div className="tracker-editor__fieldGrid">
-                {selection.group.countries.length === 1
-                  ? <input type="hidden" name="country" value={selection.group.countries[0]} />
-                  : <SelectField name="country" label="Location" options={selection.group.countries} initial={role?.country} required />}
+                <label className="tracker-editor__field">
+                  Program name
+                  <input name="title" required maxLength={150} defaultValue={role?.title} />
+                </label>
                 <SelectField name="program" label="Type" options={programs} initial={role?.program} required />
               </div>
-              <TagPicker name="disciplines" label="Eligible disciplines" options={disciplines} initial={role?.disciplines ?? []} />
-            </section>
-            <section className="tracker-editor__applications" aria-labelledby="tracker-application">
-              <h2 id="tracker-application">Applications</h2>
+              <TagPicker name="disciplines" label="Discipline" options={disciplines} initial={role?.disciplines ?? []} />
+              <ProgramLocation group={selection.group} role={role} />
               <div className="tracker-editor__fieldGrid">
-                <SelectField name="status" label="Application status" options={statuses} initial={role?.status} />
+                <SelectField name="status" label="Status" options={statuses} initial={role?.status} />
                 <fieldset className="tracker-editor__deadline masca-event-dates">
                   <legend>Deadline <span className="tracker-editor__required">(optional)</span></legend>
                   <input type="hidden" name="deadline" value={deadline} />
                   <CareerCalendarControl label="Deadline" value={deadline} onChange={setDeadline} disabled={saving}
-                    emptyLabel="Choose a date" clearLabel="Clear deadline" popover />
+                    emptyLabel="Choose a date or enter text" textPlaceholder="e.g. May 2027 or Varies by role" clearLabel="Clear deadline" popover />
                 </fieldset>
               </div>
               <label className="tracker-editor__field">

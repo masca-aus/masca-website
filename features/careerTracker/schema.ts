@@ -19,6 +19,8 @@ UPDATE career_tracker_preview.companies c SET countries = ARRAY(
   WHERE r.company_id=c.id AND r.data->>'country' IN ('Australia','Malaysia') ORDER BY 1
 ) WHERE c.countries IS NULL;
 ALTER TABLE career_tracker_preview.companies ALTER COLUMN countries SET DEFAULT '{}', ALTER COLUMN countries SET NOT NULL;
+CREATE TABLE IF NOT EXISTS career_tracker_preview.imports (source text PRIMARY KEY);
+ALTER TABLE career_tracker_preview.imports ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON ALL TABLES IN SCHEMA career_tracker_preview FROM PUBLIC, anon, authenticated;
 ALTER TABLE career_tracker_preview.companies ENABLE ROW LEVEL SECURITY;
 ALTER TABLE career_tracker_preview.opportunities ENABLE ROW LEVEL SECURITY;
