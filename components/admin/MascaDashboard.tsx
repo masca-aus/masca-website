@@ -70,7 +70,9 @@ function ContentRow({ area, account, context }: { area: PermissionArea; account?
   const scoped = contentAreas.includes(area as ContentArea);
   const editable = !account || (scoped ? areaScopes(account, area as ContentArea, context.branch).length > 0 : mayEditArea(account, area));
   const href = collectionLink(area, scoped && context.branch !== 'all' ? { owningScope: { equals: context.branch } } : undefined);
-  const createHref = `/admin/collections/${area}/create${scoped && context.branch !== 'all' ? `?branch=${context.branch}` : ''}`;
+  const createHref = area === 'care-pathways' && process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'codex/cares-auth-preview'
+    ? '/admin/collections/care-pathways?resource=new-category'
+    : `/admin/collections/${area}/create${scoped && context.branch !== 'all' ? `?branch=${context.branch}` : ''}`;
   return <div className="masca-dashboard__content-row"><span className="masca-dashboard__content-icon" data-area={area}><Icon size={21} aria-hidden="true" /></span><div className="masca-dashboard__content-label"><h3><Link href={href}>{name}</Link></h3><p>{description}</p></div><div className="masca-dashboard__row-actions"><Link className="masca-dashboard__manage" href={href}>{editable ? 'Manage' : 'Browse'}</Link>{editable && <Link className="masca-dashboard__add" href={createHref}>{action}</Link>}</div></div>;
 }
 

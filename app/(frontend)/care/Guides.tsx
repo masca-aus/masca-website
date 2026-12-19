@@ -23,7 +23,7 @@ import type { PublicCarePage } from "@/features/care/publicCarePage";
 import type { PublicCarePathway } from "@/features/care/publicCarePathways";
 import CarePathways from "./CarePathways";
 import "./guides.css";
-const cms = "/cares-cms-preview";
+const cms = "/admin/collections/care-pathways";
 function SearchBox({ articles }: { articles: Entry[] }) {
   const [q, set] = useState("");
   const hits = articles.filter((a) => match(a, q));
@@ -149,7 +149,7 @@ export function Reader({ id }: { id: string }) {
         <a
           href={
             cms +
-            "#" +
+            "?resource=" +
             category.id +
             "/" +
             topic.id +

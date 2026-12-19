@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import Board from "./Board";
+import { redirect } from "next/navigation";
 export default function Page() {
   if (process.env.VERCEL_ENV !== "preview") notFound();
-  return <Board />;
+  redirect("/admin/collections/care-pathways");
 }

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link"
 import { ArrowUpRight, RotateCw, TramFront } from "lucide-react";
 import { useState, useEffect, useRef, type CSSProperties } from "react";
 import { stateStamps, WhatsAppIcon, LandmarkArt } from "./StateCommunities";
@@ -119,7 +120,7 @@ export default function PostcardPreview() {
         <section className={editing ? "editor" : ""}>
           {editing ? (
             <>
-              <a href="/cares-cms-preview#communities">← Communities</a>
+              <Link prefetch={false} href="/admin/collections/care-pathways?resource=communities">← Communities</Link>
               <h2>Community postcards</h2>
               <p>Changes apply to this browser only.</p>
             </>

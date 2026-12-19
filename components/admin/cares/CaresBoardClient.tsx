@@ -48,16 +48,17 @@ function useRefreshAfter(close?: () => void) {
   };
 }
 
-export function CaresBoardClient({ categories, openCategoryId, canCreate }: {
+export function CaresBoardClient({ categories, openCategoryId, canCreate, classic }: {
   categories: BoardCategory[];
   openCategoryId: number | null;
+  classic?: boolean;
   canCreate: boolean;
 }) {
   const open = categories.find((category) => category.id === openCategoryId);
   return (
     <div className="cares-board">
       {open ? (
-        <CategoryView category={open} index={categories.indexOf(open)} canCreate={canCreate} />
+        <CategoryView boardUrl={classic ? BOARD_URL + "?editor=classic" : BOARD_URL} category={open} index={categories.indexOf(open)} canCreate={canCreate} />
       ) : (
         <CategoriesView categories={categories} canCreate={canCreate} />
       )}
@@ -116,7 +117,7 @@ function CategoriesView({ categories, canCreate }: { categories: BoardCategory[]
   );
 }
 
-function CategoryView({ category, index, canCreate }: { category: BoardCategory; index: number; canCreate: boolean }) {
+function CategoryView({ boardUrl, category, index, canCreate }: { boardUrl: string; category: BoardCategory; index: number; canCreate: boolean }) {
   const router = useRouter();
   const [EditDrawer, , { openDrawer, closeDrawer }] = useDocumentDrawer({ collectionSlug: COLLECTION, id: category.id });
   const { onSave } = useRefreshAfter();
@@ -125,7 +126,7 @@ function CategoryView({ category, index, canCreate }: { category: BoardCategory;
   return (
     <>
       <nav aria-label="Breadcrumb" className="cares-board__crumbs">
-        <Link href={BOARD_URL}><ArrowLeft size={14} aria-hidden="true" /> Cares</Link>
+        <Link href={boardUrl}><ArrowLeft size={14} aria-hidden="true" /> Cares</Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{category.title}</span>
       </nav>
@@ -147,7 +148,7 @@ function CategoryView({ category, index, canCreate }: { category: BoardCategory;
         onSave={onSave}
         onDelete={() => {
           closeDrawer();
-          router.push(BOARD_URL);
+          router.push(boardUrl);
           router.refresh();
         }}
       />

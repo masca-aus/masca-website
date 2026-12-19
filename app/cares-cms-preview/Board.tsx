@@ -1,5 +1,8 @@
 "use client";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useNav } from "@payloadcms/ui";
+import "./preview.css";
 import { useEffect, useState, useRef } from "react";
 import {
   Heart,
@@ -25,22 +28,31 @@ const sections = ["Resources", "Helplines", "Communities", "Page settings"];
 const icons = [Heart, Wallet, House, GraduationCap];
 export default function Board() {
   const { rows, save, reset, ready } = useLibrary();
-  const [route, setRoute] = useState(""),
-    [query, search] = useState(""),
+  const route = useSearchParams().get("resource") || "";
+  const [query, search] = useState(""),
     [entry, edit] = useState<Entry>(),
     [menu, more] = useState("");
+  const { shouldAnimate, setNavOpen } = useNav();
+  useEffect(() => {
+    if (shouldAnimate && window.matchMedia("(min-width: 1200px)").matches)
+      setNavOpen(true);
+  }, [shouldAnimate, setNavOpen]);
   const modal = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    function read() {
-      setRoute(location.hash.slice(1));
-      search("");
-      more("");
-      window.scrollTo(0, 0);
-    }
-    read();
-    window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
-  }, []);
+    if (!ready || route !== "new-category") return;
+    const frame = requestAnimationFrame(() => {
+      const url = new URL(location.href);
+      url.searchParams.delete("resource");
+      history.replaceState(null, "", url);
+      open({
+        id: crypto.randomUUID(),
+        kind: "Category",
+        title: "",
+        description: "",
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [ready, route]);
   const [section, topic, article] = route.split("/");
   const tab = ["resources", "helplines", "communities", "settings"].indexOf(
     section,
@@ -62,8 +74,12 @@ export default function Board() {
     modal.current?.showModal();
   }
   function go(s: string) {
-    history.pushState(history.state, "", "#" + s);
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    const url = new URL(location.href);
+    url.searchParams.set("resource", s);
+    history.pushState(null, "", url);
+    search("");
+    more("");
+    window.scrollTo(0, 0);
   }
   function add(t: Entry, dup?: Entry) {
     const id = crypto.randomUUID();
@@ -184,10 +200,10 @@ export default function Board() {
       </div>
     );
   }
-  if (!ready) return <main>Opening Cares…</main>;
+  if (!ready) return <div className="cares-sandbox">Opening Cares…</div>;
   if (active && active.kind === "Article")
     return (
-      <main>
+      <div className="cares-sandbox">
         <Editor
           key={active.id}
           item={active}
@@ -195,7 +211,7 @@ export default function Board() {
           save={update}
           back={() => go(section + "/" + topic)}
         />
-      </main>
+      </div>
     );
   const kind = index === 1 ? "Helpline" : group ? "Topic" : "Category";
   const filtered = rows
@@ -218,12 +234,8 @@ export default function Board() {
         (e.kind === "Topic" && children(e.id).some((a) => match(a, query))),
     );
   return (
-    <main>
+    <div className="cares-sandbox">
       <header>
-        <strong>
-          <Heart size={19} />
-          MASCA Cares
-        </strong>
         <nav>
           {sections.map((s, i) => (
             <button
@@ -237,7 +249,7 @@ export default function Board() {
             </button>
           ))}
         </nav>
-        <Link href="/care" prefetch={false}>
+        <Link href="/care" target="_blank" rel="noreferrer" prefetch={false}>
           View public page <ArrowUpRight size={16} />
         </Link>
       </header>
@@ -295,10 +307,13 @@ export default function Board() {
         </div>
       </div>
       <div className="hint">
-        <Link href="/admin/collections/care-pathways" prefetch={false}>
-          ← Cares admin
+        <Link
+          href="/admin/collections/care-pathways?editor=classic"
+          prefetch={false}
+        >
+          Original editor
         </Link>
-        <b>Preview</b> Changes stay in this browser.{" "}
+        <b>Preview</b> Sample content · Changes stay in this browser.{" "}
         <button
           onClick={() => {
             if (
@@ -321,6 +336,8 @@ export default function Board() {
             <a
               className="tile"
               key={s.code}
+              target="_blank"
+              rel="noreferrer"
               href={"/care?editor=communities&state=" + s.code + "#communities"}
             >
               <div className="art">
@@ -361,29 +378,22 @@ export default function Board() {
               if (e.kind === "Article") return articleRow(e);
               if (e.kind === "Category") {
                 const Icon = icons[Number(e.id)] || Folder,
-                  topics = children(e.id);
+                  topics = children(e.id),
+                  articleCount = topics
+                    .flatMap((t) => children(t.id))
+                    .filter((a) => !a.archived).length;
                 return (
                   <button className="tile" key={e.id} onClick={() => go(e.id)}>
                     <span className="symbol">
                       <Icon size={23} />
                     </span>
                     <h2>{e.title}</h2>
-                    <p>
-                      {topics.length} topics ·{" "}
-                      {
-                        topics
-                          .flatMap((t) => children(t.id))
-                          .filter((a) => !a.archived).length
-                      }{" "}
-                      articles
-                    </p>
-                    <div className="names">
-                      {topics.map((t) => (
-                        <div key={t.id}>{t.title}</div>
-                      ))}
-                    </div>
+                    <p>{e.description}</p>
                     <footer>
-                      Manage resources <ArrowRight size={16} />
+                      {topics.length} {topics.length === 1 ? "topic" : "topics"}{" "}
+                      · {articleCount}{" "}
+                      {articleCount === 1 ? "article" : "articles"}{" "}
+                      <ArrowRight size={16} />
                     </footer>
                   </button>
                 );
@@ -522,6 +532,6 @@ export default function Board() {
           </form>
         )}
       </dialog>
-    </main>
+    </div>
   );
 }
