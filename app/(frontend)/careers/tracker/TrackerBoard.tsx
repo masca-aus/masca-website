@@ -125,8 +125,11 @@ export function TrackerBoard({ groups }: { groups: Group[] }) {
   return (
     <main id="main" className={styles.page}>
       <header className={styles.heading}>
-        <h1>Career tracker</h1>
-        <p>Explore internships and graduate programs in Malaysia and Australia.</p>
+        <div>
+          <span className={styles.kicker}>MASCA Career Tracker</span>
+          <h1>Internships &amp; <br />graduate programs</h1>
+          <p>Find opportunities in Malaysia and Australia.</p>
+        </div>
       </header>
 
       <section aria-label="Filter opportunities">

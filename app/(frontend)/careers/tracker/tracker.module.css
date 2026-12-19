@@ -8,15 +8,50 @@
   font-family: var(--font-montserrat, system-ui), sans-serif;
   width: min(100% - 3rem, 74rem);
   margin-inline: auto;
-  padding: 7.75rem 0 5rem;
+  padding: 4.75rem 0 5rem;
   min-height: 75vh;
   line-height: 1.5;
 }
 .page :is(button, summary) { cursor: pointer; }
 .page :is(button, a, input, summary):focus-visible { outline: 2px solid #4955c6; outline-offset: 3px; }
 .page :is(h1, h2, h3, p, dl, dd) { margin: 0; }
-.heading h1 { font-size: clamp(2rem, 3.4vw, 2.7rem); color: var(--navy); letter-spacing: -.045em; line-height: 1.15; font-weight: 700; }
-.heading p { margin-top: .5rem; color: var(--muted); font-size: .97rem; }
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2.125rem 0;
+  background: #eff4ff;
+  box-shadow: 0 0 0 100vmax #eff4ff;
+  clip-path: inset(0 -100vmax);
+}
+.heading::after {
+  content: "";
+  flex: none;
+  width: 46%;
+  aspect-ratio: 560 / 232;
+  background: url("/illustrations/tracker-skyline.svg") center / contain no-repeat;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  color: #162578;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.kicker::before { content: ""; width: 1.75rem; height: 4px; background: #ffca00; }
+.heading h1 {
+  margin-top: .875rem;
+  font-size: clamp(2rem, 4vw, 3.375rem);
+  color: var(--navy);
+  letter-spacing: -.045em;
+  line-height: 1.06;
+  font-weight: 700;
+}
+.heading p { margin-top: 1rem; color: #39496b; font-size: .97rem; }
 .tabs { display: flex; gap: 1.7rem; border-bottom: 1px solid var(--line); margin-top: 1rem; }
 .tabs button {
   position: relative; padding: .85rem .3rem; font-size: .95rem; min-width: 3rem; color: var(--muted); font-weight: 600;
@@ -112,7 +147,11 @@
   .company summary, .labels { grid-template-columns: 1rem minmax(0, 1.5fr) 1fr .65fr .85fr; gap: .7rem; }
 }
 @media (max-width: 47rem) {
-  .page { width: calc(100% - 2rem); padding-top: 6.2rem; }
+  .heading { display: block; padding: 1.5rem 0 .75rem; }
+  .heading::after { display: block; width: min(72%, 290px); margin: .375rem 0 0 auto; }
+  .heading h1 { font-size: clamp(1.6rem, 8.5vw, 2.375rem); margin-top: .625rem; }
+  .heading p { margin-top: .625rem; font-size: .95rem; }
+  .page { width: calc(100% - 2rem); padding-top: 3.75rem; }
   .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; }
   .filters :global(.masca-choice):nth-child(3) :global(.masca-choice__panel) { left: auto; }
   .filters :global(.masca-choice) > button, .search input { padding-block: .6rem; min-height: 44px; }
