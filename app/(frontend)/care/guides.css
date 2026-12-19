@@ -1,0 +1,224 @@
+.directory-tools,
+.guide-line,
+.guide-line a,
+.directory-tools > a,
+.guide-search label,
+.guide-search a,
+.guide-columns summary,
+.guide-link,
+.guide-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-content: space-between;
+}
+.directory-tools {
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.directory-tools > a,
+.guide-line a {
+  font-size: 14px;
+  font-weight: 600;
+  color: #292988;
+}
+.guide-search {
+  width: 100%;
+  max-width: 620px;
+  color: #515972;
+  font-size: 15px;
+}
+.guide-search label {
+  border-radius: 12px;
+  border: 1px solid #d9dce9;
+  background: #fafbfe;
+  padding: 13px;
+}
+.guide-search label:focus-within {
+  outline: 2px solid #373797;
+}
+.guide-search input {
+  width: 100%;
+  min-width: 0;
+  outline: none;
+}
+.guide-search > div {
+  max-height: 260px;
+  overflow: auto;
+  padding: 8px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 6px 22px #11144b17;
+}
+.guide-search a {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+.guide-area {
+  max-width: 1190px;
+  padding: 135px 5% 90px;
+  margin: auto;
+  min-height: 70vh;
+  color: #141754;
+  overflow-wrap: anywhere;
+}
+.guide-line {
+  margin-bottom: 32px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e3e5ec;
+}
+.guide-columns {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 7%;
+}
+.guide-columns aside {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+  padding: 4px;
+}
+.guide-columns details {
+  border-bottom: 1px solid #e7e8ed;
+  padding: 6px 0;
+}
+.guide-columns summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 12px 6px;
+}
+.guide-columns summary::-webkit-details-marker {
+  display: none;
+}
+.guide-columns details[open] svg {
+  transform: rotate(180deg);
+}
+.guide-columns details a {
+  display: block;
+  padding: 9px 12px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+.guide-columns details a.guide-sub {
+  padding-left: 24px;
+  font-size: 13px;
+}
+.guide-columns a:hover,
+.guide-line a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guide-columns [aria-current] {
+  font-weight: 650;
+  color: #111177;
+  background: #eef0ff;
+}
+.guide-columns nav,
+.guide-columns small {
+  color: #60657c;
+  font-size: 14px;
+}
+.guide-columns h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.11;
+  margin: 16px 0;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  color: #050565;
+}
+.guide-columns h2,
+.guide-columns h3 {
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 32px 0 14px;
+  font-weight: 700;
+  color: #080860;
+}
+.guide-copy,
+.guide-columns article > p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #34374c;
+  margin-top: 28px;
+}
+.guide-copy p {
+  margin: 14px 0;
+}
+.guide-copy a,
+.guide-contact {
+  color: #25259d;
+  text-decoration: underline;
+}
+.guide-copy ul,
+.guide-copy ol {
+  padding-left: 25px;
+  list-style: disc;
+}
+.guide-copy ol {
+  list-style: decimal;
+}
+.guide-copy li {
+  margin: 6px 0;
+}
+.guide-copy img {
+  max-width: 100%;
+  border-radius: 12px;
+}
+.guide-link {
+  padding: 15px 0;
+  border-top: 1px solid #e5e6ef;
+  font-weight: 600;
+}
+.guide-contact {
+  display: block;
+  padding: 22px;
+  background: #f3f4fc;
+  border-radius: 12px;
+  margin-top: 36px;
+  font-weight: 600;
+}
+.guide-toggle {
+  display: none;
+}
+.guide-top {
+  position: fixed;
+  bottom: 25px;
+  right: 22px;
+  background: navy;
+  color: white;
+  border-radius: 50%;
+  padding: 13px;
+  cursor: pointer;
+}
+@media (max-width: 800px) {
+  .guide-columns {
+    display: block;
+  }
+  .guide-area {
+    padding-top: 105px;
+  }
+  .guide-columns aside {
+    position: static;
+    display: none;
+    margin-bottom: 24px;
+  }
+  .guide-columns aside[data-open="true"] {
+    display: block;
+  }
+  .guide-toggle {
+    display: flex;
+    width: 100%;
+    padding: 14px;
+    background: #eef0ff;
+    border-radius: 10px;
+    margin-bottom: 22px;
+  }
+  .guide-line a {
+    font-size: 12px;
+  }
+  .guide-copy {
+    font-size: 16px;
+  }
+}

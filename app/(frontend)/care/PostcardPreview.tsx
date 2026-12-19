@@ -2,6 +2,7 @@
 import { ArrowUpRight, RotateCw, TramFront } from "lucide-react";
 import { useState, useEffect, useRef, type CSSProperties } from "react";
 import { stateStamps, WhatsAppIcon, LandmarkArt } from "./StateCommunities";
+import { Wording } from "./Guides";
 import { scenes } from "./PostcardScenes";
 import "./postcard-preview.css";
 const notes = [
@@ -54,13 +55,41 @@ export default function PostcardPreview() {
       safeLink(d.whatsappUrl, "chat.whatsapp.com"),
   );
   useEffect(() => {
-    if (new URLSearchParams(location.search).get("editor") === "communities") {
-      const code = new URLSearchParams(location.search).get("state");
-      select(Math.max(0, stateStamps.findIndex((stamp) => stamp.code === code)));
-      enable(true);
-      edit(true);
-      flip(true);
-    }
+    const frame = requestAnimationFrame(() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("cares-cards") || "[]");
+        setDrafts((old) =>
+          old.map((s, i) => {
+            const card = saved[i];
+            return card &&
+              safeLink(card.instagramUrl, "instagram.com") &&
+              safeLink(card.whatsappUrl, "chat.whatsapp.com")
+              ? {
+                  ...s,
+                  note: card.note,
+                  instagramUrl: card.instagramUrl,
+                  whatsappUrl: card.whatsappUrl,
+                }
+              : s;
+          }),
+        );
+      } catch {}
+      if (
+        new URLSearchParams(location.search).get("editor") === "communities"
+      ) {
+        const code = new URLSearchParams(location.search).get("state");
+        select(
+          Math.max(
+            0,
+            stateStamps.findIndex((stamp) => stamp.code === code),
+          ),
+        );
+        enable(true);
+        edit(true);
+        flip(true);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
   function replay() {
     const tram = card.current?.querySelector(".tram");
@@ -90,23 +119,24 @@ export default function PostcardPreview() {
         <section className={editing ? "editor" : ""}>
           {editing ? (
             <>
-              <small>CMS DESIGN PREVIEW</small>
+              <a href="/cares-cms-preview#communities">← Communities</a>
               <h2>Community postcards</h2>
-              <p>
-                Try a change in this tab. Refresh to reset. Nothing is
-                published.
-              </p>
+              <p>Changes apply to this browser only.</p>
             </>
           ) : (
             <>
               <small>STATE COMMUNITIES</small>
               <h2>
-                A little piece <br />
-                of <i>home.</i>
+                <Wording id="s3" field="title">
+                  A little piece <br />
+                  of <i>home.</i>
+                </Wording>
               </h2>
               <p>
-                Choose your state or territory to meet other Malaysian students
-                nearby.
+                <Wording id="s3" field="description">
+                  Choose your state or territory to meet other Malaysian
+                  students nearby.
+                </Wording>
               </p>
             </>
           )}
@@ -175,6 +205,21 @@ export default function PostcardPreview() {
                 <button
                   disabled={!valid}
                   onClick={() => {
+                    try {
+                      localStorage.setItem(
+                        "cares-cards",
+                        JSON.stringify(
+                          drafts.map(({ note, instagramUrl, whatsappUrl }) => ({
+                            note,
+                            instagramUrl,
+                            whatsappUrl,
+                          })),
+                        ),
+                      );
+                    } catch {
+                      alert("Could not save changes.");
+                      return;
+                    }
                     edit(false);
                     flip(false);
                   }}

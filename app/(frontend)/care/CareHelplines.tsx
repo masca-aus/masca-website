@@ -1,3 +1,4 @@
+import {Wording} from "./Guides"
 import { Download, Phone, UserPlus } from "lucide-react";
 import { dialable, type PublicCarePage, type PublicHelpline } from "@/features/care/publicCarePage";
 import styles from "./care.module.css";
@@ -16,8 +17,8 @@ export default function CareHelplines({
       <div className={`container ${styles.section} ${styles.help}`}>
         <div>
           <span className={styles.label}>{intro.eyebrow}</span>
-          <h2 id="helplines-heading">{intro.heading}</h2>
-          <p>{intro.intro}</p>
+          <h2 id="helplines-heading">{process.env.VERCEL_ENV==="preview"?<Wording id="s1" field="title">{intro.heading}</Wording>:intro.heading}</h2>
+          <p>{process.env.VERCEL_ENV==="preview"?<Wording id="s1" field="description">{intro.intro}</Wording>:intro.intro}</p>
           <details>
             <summary>
               <Download size={17} aria-hidden />

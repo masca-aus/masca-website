@@ -1,3 +1,4 @@
+import {Directory,DemoContacts,Wording} from "./Guides";
 import PostcardPreview from "./PostcardPreview";
 import type { Metadata } from "next";
 
@@ -29,10 +30,10 @@ export default async function MascaCaresPage() {
           <div>
             <span className="eyebrow text-yellow-500">{hero.eyebrow}</span>
             <h1>
-              {hero.heading}{" "}
+              {process.env.VERCEL_ENV==="preview"?<Wording id="s0" field="title">{hero.heading}</Wording>:hero.heading}{" "}
               <span className="font-accent font-normal text-yellow-500">{hero.headingHighlight}</span>
             </h1>
-            <p>{hero.intro}</p>
+            <p>{process.env.VERCEL_ENV==="preview"?<Wording id="s0" field="description">{hero.intro}</Wording>:hero.intro}</p>
             <div className="flex flex-wrap gap-3">
               {pathways.length > 0 && <FindNextStepButton label={hero.primaryButtonLabel} />}
               <Button href={hero.secondaryButtonUrl} variant="outlineLight">
@@ -61,9 +62,9 @@ export default async function MascaCaresPage() {
         </div>
       </section>
 
-      <CareHelplines intro={page.helplinesIntro} helplines={page.helplines} offlineCard={page.offlineCard} />
+      <CareHelplines intro={page.helplinesIntro} helplines={page.helplines} offlineCard={page.offlineCard} />{process.env.VERCEL_ENV==="preview"&&<DemoContacts/>}
 
-      <CarePathways intro={page.pathwaysIntro} pathways={pathways} />
+      {process.env.VERCEL_ENV==="preview"?<Directory intro={page.pathwaysIntro}/>: <CarePathways intro={page.pathwaysIntro} pathways={pathways} />}
 
       {process.env.VERCEL_ENV === "preview" ? <PostcardPreview /> : <StateCommunities intro={page.statesIntro} />}
 
@@ -73,9 +74,9 @@ export default async function MascaCaresPage() {
           <div className="rounded-2xl bg-blue-600 px-6 py-10 text-center">
             <span className="eyebrow text-yellow-500">{closing.eyebrow}</span>
             <h2 id="quick-support-heading" className="mx-auto mt-4 max-w-3xl text-white">
-              {closing.heading}
+              {process.env.VERCEL_ENV==="preview"?<Wording id="s4" field="title">{closing.heading}</Wording>:closing.heading}
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-blue-100">{closing.text}</p>
+            <p className="mx-auto mt-5 max-w-2xl text-blue-100">{process.env.VERCEL_ENV==="preview"?<Wording id="s4" field="description">{closing.text}</Wording>:closing.text}</p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-5">
               <a
                 className="inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4"

@@ -43,5 +43,5 @@ export async function CaresBoard({ payload, user, searchParams, hasCreatePermiss
   const requested = Number(searchParams?.category);
   const openCategoryId = categories.some((category) => category.id === requested) ? requested : null;
 
-  return <CaresBoardClient categories={categories} openCategoryId={openCategoryId} canCreate={hasCreatePermission} />;
+  return <>{process.env.VERCEL_GIT_COMMIT_REF==="codex/cares-auth-preview" && process.env.VERCEL_ENV==="preview" && <a href="/cares-cms-preview" className="masca-action masca-action--secondary">Try the resource editor preview ↗</a>}<CaresBoardClient categories={categories} openCategoryId={openCategoryId} canCreate={hasCreatePermission} /></>;
 }

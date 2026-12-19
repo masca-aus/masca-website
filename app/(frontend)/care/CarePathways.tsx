@@ -34,10 +34,10 @@ const icons: Record<CarePathwayIcon, LucideIcon> = {
 
 export default function CarePathways({
   intro,
-  pathways,
+  pathways, tools,
 }: {
   intro: PublicCarePage["pathwaysIntro"];
-  pathways: PublicCarePathway[];
+  pathways: PublicCarePathway[]; tools?: React.ReactNode;
 }) {
   const [active, setActive] = useState<number | null>(null);
 
@@ -57,7 +57,7 @@ export default function CarePathways({
     <section id="choose-a-path" aria-labelledby="choose-a-path-heading" className={`container ${styles.section}`}>
       <span className={styles.label}>{intro.eyebrow}</span>
       <h2 id="choose-a-path-heading">{intro.heading}</h2>
-      <p>{intro.intro}</p>
+      <p>{intro.intro}</p>{tools}
       <div className={styles.grid} data-columns={columns}>
         {pathways.map((path) => {
           const Icon = icons[path.icon];
@@ -107,7 +107,7 @@ export default function CarePathways({
                 >
                   {count ? (
                     path.children.map((item) => (
-                      <Link href={carePathwayHref(path, item)} key={item.id}>
+                      <Link href={tools?"/care/guides/"+item.slug:carePathwayHref(path, item)} key={item.id}>
                         <strong>{item.title}</strong>
                         <ArrowRight size={18} aria-hidden />
                         {item.shortDescription && <span>{item.shortDescription}</span>}
