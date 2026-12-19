@@ -448,8 +448,7 @@
 .stamps :global(.drawing) {
   width: 100%;
   aspect-ratio: 300/168;
-  filter: grayscale(1) sepia(0.3) hue-rotate(172deg) saturate(1.7)
-    contrast(1.16);
+  filter: saturate(0.55);
   mix-blend-mode: multiply;
 }
 .stamps :global(.tram) {
