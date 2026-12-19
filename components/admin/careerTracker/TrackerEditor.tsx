@@ -1,9 +1,9 @@
 "use client";
 
 import { Fragment, useId, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Building2, ChevronDown, Eye, FileText, Pencil, Plus, Search } from "lucide-react";
+import { ArrowUpRight, Building2, ChevronDown, Copy, Pencil, Plus, Search } from "lucide-react";
 import { autoUpdate, flip, offset, shift, useFloating } from "@floating-ui/react-dom";
-import { applicationHref, deadlineLabel, industries, type Group } from "@/features/careerTracker/model";
+import { applicationHref, countries, deadlineLabel, industries, programs, type Group, type Role } from "@/features/careerTracker/model";
 import { ChoiceSelect } from "@/components/forms/ChoiceSelect";
 import { SectionToolbar } from "../SectionToolbar";
 import { TrackerRecordForm, type TrackerSelection } from "./TrackerRecordForm";
@@ -41,35 +41,39 @@ function OpportunityList({ company, canEdit, open }: {
     <div className="tracker-editor__companyBody">
       <p className="tracker-editor__mobileIndustries">{company.industries.join(", ")}</p>
       <div className="tracker-editor__companyToolbar">
-        <h2>Opportunities</h2>
+        <h2>{company.roles.length} {company.roles.length === 1 ? "opportunity" : "opportunities"}</h2>
         {canEdit && <div className="tracker-editor__actions">
           <button className="tracker-editor__button" type="button" onClick={() => open({ kind: "company", group: company })}>Edit company</button>
           <button className="tracker-editor__button tracker-editor__button--filled" type="button" onClick={() => open({ kind: "role", group: company })}><Plus size={16} aria-hidden />Add opportunity</button>
         </div>}
       </div>
       {!company.roles.length ? <p className="tracker-editor__empty">No opportunities yet.</p> : (
-        <table className="tracker-editor__roles" aria-label={`Opportunities at ${company.name}`}>
-          <thead><tr>{["Program", "Discipline", "Applications", "Deadline", "Visibility", "Actions"].map((label) =>
-            <th scope="col" key={label}>{label}</th>)}</tr></thead>
-          <tbody>{company.roles.map((role) => <tr key={role.id}>
-            <th scope="row">
-              <strong>{role.title}</strong>
-              <span className="tracker-editor__programCountry">{[role.program, role.country, role.state].filter(Boolean).join(" · ")}</span>
-            </th>
-            <td data-label="Discipline"><DisciplineSummary values={role.disciplines} /></td>
-            <td data-label="Applications"><span className="tracker-editor__badge" data-state={role.status}>{role.status || "Unspecified"}</span></td>
-            <td data-label="Deadline">{deadlineLabel(role.deadline)}</td>
-            <td data-label="Visibility"><span className="tracker-editor__badge" data-state={role.published ? "Published" : "Draft"}>{role.published ? "Published" : "Draft"}</span></td>
-            <td data-label="Actions">
+        <ul className="tracker-editor__entries" aria-label={`Opportunities at ${company.name}`}>
+          {company.roles.map((role) => (
+            <li key={role.id}>
+              <div className="tracker-editor__entryInfo">
+                <h3>{role.title}</h3>
+                <p>{[role.program, role.country, role.state].filter(Boolean).join(" · ")}</p>
+                <DisciplineSummary values={role.disciplines} />
+              </div>
+              <dl>
+                <div><dt>Applications</dt><dd><span className="tracker-editor__badge" data-state={role.status}>{role.status || "Unspecified"}</span></dd></div>
+                <div><dt>Deadline</dt><dd>{deadlineLabel(role.deadline)}</dd></div>
+                <div><dt>Visibility</dt><dd><span className="tracker-editor__badge" data-state={role.published ? "Published" : "Draft"}>{role.published ? "Published" : "Draft"}</span></dd></div>
+              </dl>
               <div className="tracker-editor__rowActions">
                 {applicationHref(role.link) && <a href={applicationHref(role.link)} target="_blank" rel="noreferrer"
                   aria-label={`Application link for ${role.title}`} title="Open application link"><ArrowUpRight size={17} aria-hidden /></a>}
-                {canEdit && <button type="button" aria-label={`Edit ${role.title}`} title="Edit opportunity"
-                  onClick={() => open({ kind: "role", group: company, role })}><Pencil size={15} aria-hidden /></button>}
+                {canEdit && <>
+                  <button type="button" aria-label={`Duplicate ${role.title}`} title="Duplicate for a new intake"
+                    onClick={() => open({ kind: "role", group: company, copy: role })}><Copy size={15} aria-hidden /></button>
+                  <button type="button" aria-label={`Edit ${role.title}`} title="Edit opportunity"
+                    onClick={() => open({ kind: "role", group: company, role })}><Pencil size={15} aria-hidden /> Edit</button>
+                </>}
               </div>
-            </td>
-          </tr>)}</tbody>
-        </table>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );
@@ -83,33 +87,79 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
   const [expanded, setExpanded] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const listHeading = useRef<HTMLHeadingElement>(null);
-  const returningToList = useRef(false);
-
+  const [scope, setScope] = useState("Companies");
+  const [country, setCountry] = useState("");
+  const [program, setProgram] = useState("");
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(20);
+  const returnPoint = useRef<{ top: number; left: number; container: Element; trigger: string } | null>(null);
   useEffect(() => {
-    if (!selection && returningToList.current) {
-      listHeading.current?.focus();
-      returningToList.current = false;
-    }
+    const point = returnPoint.current;
+    if (selection || !point) return;
+    const target = (point.trigger && document.getElementById(point.trigger)) || listHeading.current;
+    target?.focus({ preventScroll: true });
+    point.container.scrollTop = point.top;
+    point.container.scrollLeft = point.left;
+    returnPoint.current = null;
   }, [selection]);
-  const opportunities = groups.flatMap((group) => group.roles);
-  const publishedCount = opportunities.filter((role) => role.published).length;
-  const term = query.trim().toLowerCase();
-  const companies = groups.filter((group) => (!industry || group.industries.includes(industry)) &&
-    [group.name, ...group.industries, ...group.countries, ...group.roles.flatMap((role) => [role.title, role.state ?? ""])].some((text) => text.toLowerCase().includes(term)));
 
+  const opportunities = groups.flatMap((group) => group.roles);
+  const published = opportunities.filter((role) => role.published);
+  const metrics = [
+    { name: "Companies", count: groups.length },
+    { name: "Published", count: published.length },
+    ...["Open", "Rolling", "Closed"].map((name) => ({ name, count: published.filter((role) => role.status === name).length })),
+    { name: "Drafts", count: opportunities.length - published.length },
+  ];
+  const term = query.trim().toLowerCase();
+  const matches = (text: string) => text.toLowerCase().includes(term);
+  const matchesScope = (role: Role) => scope === "Companies" ||
+    (scope === "Drafts" ? !role.published : role.published && (scope === "Published" || role.status === scope));
+  const companies = groups.flatMap((group) => {
+    if (industry && !group.industries.includes(industry)) return [];
+    const companyMatch = [group.name, ...group.industries].some(matches);
+    const roles = group.roles.filter((role) => matchesScope(role) &&
+      (!country || country === role.country) && (!program || program === role.program) &&
+      (companyMatch || [role.title, role.state ?? "", role.country, ...role.disciplines].some(matches)));
+    if (!roles.length && (group.roles.length || program || scope !== "Companies" ||
+      (country && !group.countries.some((value) => value === country)) ||
+      (!companyMatch && !group.countries.some(matches)))) return [];
+    return [{ ...group, roles }];
+  });
+  const currentPage = Math.min(page, Math.max(1, Math.ceil(companies.length / limit)));
+  const start = (currentPage - 1) * limit;
+  const matchedCount = companies.reduce((n, group) => n + group.roles.length, 0);
+  const activeFilters = [industry, country, program].filter(Boolean).length;
+  function reset() {
+    setPage(1);
+    setQuery("");
+    setCountry("");
+    setIndustry("");
+    setProgram("");
+    setScope("Companies");
+  }
+  function changePage(next: number) {
+    setPage(next);
+    listHeading.current?.focus({ preventScroll: true });
+    listHeading.current?.scrollIntoView?.({ block: "start" });
+  }
   function open(record: TrackerSelection) {
+    const trigger = listHeading.current;
+    let container = trigger?.parentElement;
+    while (container && !/(auto|scroll)/.test(getComputedStyle(container).overflowY)) container = container.parentElement;
+    const scroller = container ?? document.scrollingElement ?? document.documentElement;
+    returnPoint.current = { top: scroller.scrollTop, left: scroller.scrollLeft, container: scroller, trigger: record.group ? `toggle-${record.group.id}` : "" };
     setMessage("");
     select(record);
   }
   function close() {
-    returningToList.current = true;
     select(null);
   }
 
   return (
     <main className="tracker-editor">
       {selection && canEdit ? (
-        <TrackerRecordForm selection={selection} onClose={close} onSave={(confirmation) => {
+        <TrackerRecordForm groups={groups} selection={selection} onClose={close} onSave={(confirmation) => {
           setMessage(confirmation);
           close();
         }} />
@@ -125,44 +175,57 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
           <header className="tracker-editor__header">
             <div className="tracker-editor__titleLine">
               <h1 ref={listHeading} tabIndex={-1}>New career tracker</h1>
-              {canEdit && <button className="tracker-editor__button tracker-editor__button--filled" type="button"
-                onClick={() => open({ kind: "company" })}>Add company</button>}
+              {canEdit && <div className="tracker-editor__actions">
+                <button className="tracker-editor__button" type="button" onClick={() => open({ kind: "company" })}>Add company</button>
+                <button className="tracker-editor__button tracker-editor__button--filled" type="button"
+                  aria-label="Add opportunity from directory" onClick={() => open({ kind: "role" })}><Plus size={16} aria-hidden />Add opportunity</button>
+              </div>}
             </div>
-            <p>Select a company to manage its opportunities.</p>
+            <p>Manage companies and their internship and graduate opportunities.</p>
           </header>
-          <dl className="tracker-editor__overview" aria-label="Tracker overview">
-            <div><dt><Building2 size={16} aria-hidden />Companies</dt><dd>{groups.length}</dd></div>
-            <div><dt><Eye size={16} aria-hidden />Published opportunities</dt><dd>{publishedCount}</dd></div>
-            <div><dt><FileText size={16} aria-hidden />Draft opportunities</dt><dd>{opportunities.length - publishedCount}</dd></div>
-          </dl>
+          <div className="tracker-editor__overview" role="group" aria-label="Tracker overview">
+            {metrics.map(({ name, count }) => <button type="button" key={name} aria-label={`${name} ${count}`} aria-pressed={scope === name}
+              onClick={() => { setScope(scope === name ? "Companies" : name); setPage(1); }}>
+              <span>{name}</span><strong>{count}</strong>
+            </button>)}
+          </div>
           {!canEdit && <p className="tracker-editor__notice">Read-only. National Careers editing access is required to make changes.</p>}
           <div role="status" className="tracker-editor__success">{message}</div>
           <div className="tracker-editor__controls">
             <div className="tracker-editor__search">
               <Search size={18} aria-hidden />
-              <input type="search" aria-label="Search companies, opportunities or industries" placeholder="Search the directory"
-                value={query} onChange={(event) => setQuery(event.target.value)} />
+              <input type="search" aria-label="Search companies, programs, disciplines or industries" placeholder="Search the directory"
+                value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} />
             </div>
             <button className="tracker-editor__button" type="button" aria-expanded={filtersOpen} aria-controls="tracker-directory-filters"
-              onClick={() => setFiltersOpen(!filtersOpen)}>Filters{industry && " (1)"} <ChevronDown size={15} aria-hidden /></button>
+              onClick={() => setFiltersOpen(!filtersOpen)}>Filters{activeFilters > 0 && ` (${activeFilters})`} <ChevronDown size={15} aria-hidden /></button>
           </div>
           <div className="tracker-editor__filterPanel" id="tracker-directory-filters" hidden={!filtersOpen}>
-            <ChoiceSelect label="Industry" value={industry} onChange={setIndustry}
-              placeholder="All industries" options={industries.map((value) => ({ label: value, value }))} />
+            {([
+              ["Industry", industry, setIndustry, industries],
+              ["Country", country, setCountry, countries],
+              ["Type", program, setProgram, programs],
+            ] as const).map(([label, value, update, options]) =>
+              <ChoiceSelect key={label} label={label} value={value} onChange={(next) => { update(next); setPage(1); }}
+                placeholder={`Any ${label.toLowerCase()}`} options={options.map((item) => ({ label: item, value: item }))} />)}
           </div>
+          {(term || activeFilters > 0 || scope !== "Companies") && <div className="tracker-editor__results">
+            <span>{companies.length} {companies.length === 1 ? "company" : "companies"} · {matchedCount} matching {matchedCount === 1 ? "opportunity" : "opportunities"}</span>
+            <button type="button" className="tracker-editor__button" onClick={reset}>Clear filters</button>
+          </div>}
           <table className="tracker-editor__companies" aria-label="Companies">
             <thead><tr>
               <th scope="col">Company</th><th scope="col" className="tracker-editor__wide">Industry</th><th scope="col">Country</th><th scope="col" className="tracker-editor__wide">Opportunities</th>
             </tr></thead>
             <tbody>
-              {companies.map((company, index) => {
+              {companies.slice(start, start + limit).map((company, index) => {
                 const isOpen = expanded === company.id;
                 const published = company.roles.filter((role) => role.published).length;
                 const drafts = company.roles.length - published;
                 return <Fragment key={company.id}>
                   <tr className="tracker-editor__company" data-shaded={index % 2 === 0} data-expanded={isOpen}>
                     <th scope="row">
-                      <button type="button" className="tracker-editor__companyToggle"
+                      <button type="button" id={`toggle-${company.id}`} className="tracker-editor__companyToggle"
                         aria-expanded={isOpen} aria-controls={isOpen ? `company-${company.id}` : undefined}
                         onClick={() => setExpanded(isOpen ? null : company.id)}>
                         <span className="tracker-editor__companyIcon">
@@ -175,7 +238,7 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
                       </button>
                     </th>
                     <td className="tracker-editor__wide">{company.industries.join(", ")}</td>
-                    <td>{company.countries.join(", ") || "Unspecified"}</td>
+                    <td>{(company.roles.length ? [...new Set(company.roles.map((role) => role.country))] : company.countries).join(", ") || "—"}</td>
                     <td className="tracker-editor__wide">
                       {[published && `${published} published`, drafts && `${drafts} ${drafts === 1 ? "draft" : "drafts"}`].filter(Boolean).join(" · ") || "No opportunities"}
                     </td>
@@ -188,7 +251,14 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
             </tbody>
           </table>
           {!companies.length && <p className="tracker-editor__empty">{groups.length ? "No companies match your search or filters." : "No companies have been added."}</p>}
-          <p className="tracker-editor__total">{companies.length} {companies.length === 1 ? "company" : "companies"}</p>
+          {companies.length > 0 && <nav aria-label="Company pages" className="tracker-editor__pages">
+            <span>{start + 1}–{Math.min(start + limit, companies.length)} of {companies.length}</span>
+            <ChoiceSelect label="Per page" required searchable={false} value={String(limit)}
+              options={["10", "20", "50"].map((value) => ({ label: value, value }))}
+              onChange={(value) => { setLimit(Number(value)); setPage(1); }} />
+            <button className="tracker-editor__button" type="button" disabled={!start} onClick={() => changePage(currentPage - 1)}>Previous</button>
+            <button className="tracker-editor__button" type="button" disabled={start + limit >= companies.length} onClick={() => changePage(currentPage + 1)}>Next</button>
+          </nav>}
         </>
       )}
     </main>

@@ -15,7 +15,7 @@ import {
 
 export type TrackerSelection =
   | { kind: "company"; group?: Group }
-  | { kind: "role"; group: Group; role?: Role };
+  | { kind: "role"; group?: Group; role?: Role; copy?: Role };
 
 const publications = { draft: "Draft", published: "Published" };
 
@@ -114,8 +114,8 @@ function SelectField({
   );
 }
 
-function ProgramLocation({ group, role }: { group: Group; role?: Role }) {
-  const [country, setCountry] = useState<string>(role?.country ?? (group.countries.length === 1 ? group.countries[0] : ""));
+function ProgramLocation({ group, role }: { group?: Group; role?: Role }) {
+  const [country, setCountry] = useState<string>(role?.country ?? (group?.countries.length === 1 ? group.countries[0] : ""));
   const [state, setState] = useState(role?.state ?? "");
   const options = countries.find((value) => value === country);
   return (
@@ -131,9 +131,10 @@ function ProgramLocation({ group, role }: { group: Group; role?: Role }) {
 }
 
 export function TrackerRecordForm({
-  selection, onClose, onSave,
+  selection, groups, onClose, onSave,
 }: {
   selection: TrackerSelection;
+  groups: Group[];
   onClose: () => void;
   onSave: (message: string) => void;
 }) {
@@ -143,11 +144,18 @@ export function TrackerRecordForm({
   const heading = useRef<HTMLHeadingElement>(null);
   const errorBox = useRef<HTMLParagraphElement>(null);
   const router = useRouter();
-  const isCompany = selection.kind === "company";
-  const role = selection.kind === "role" ? selection.role : undefined;
-  const [deadline, setDeadline] = useState(role?.deadline ?? "");
-  const record = isCompany ? selection.group : role;
-  const published = role?.published === true;
+  const [withProgram, setWithProgram] = useState(selection.kind === "role");
+  const isCompany = !withProgram;
+  const [creating, setCreating] = useState(selection.kind === "company" && !selection.group);
+  const [companyId, setCompanyId] = useState(selection.group?.id ?? "");
+  const group = groups.find((item) => item.id === companyId);
+  const existing = selection.kind === "role" ? selection.role : undefined;
+  const copy = selection.kind === "role" ? selection.copy : undefined;
+  const role = existing ?? copy;
+  const [status, setStatus] = useState<string>(existing?.status ?? "");
+  const [deadline, setDeadline] = useState(existing?.deadline ?? "");
+  const record = isCompany ? selection.group : existing;
+  const published = existing?.published === true;
   const defaultPublication = published ? publications.published : publications.draft;
 
   useEffect(() => { heading.current?.focus(); }, []);
@@ -192,18 +200,26 @@ export function TrackerRecordForm({
           <h1 ref={heading} id="tracker-record-title" tabIndex={-1}>
             {record ? "Edit" : "Add"} {isCompany ? "company" : "opportunity"}
           </h1>
-          {selection.kind === "role" && <p>{selection.group.name}</p>}
+          {copy && <p>New intake copied from {copy.title}. Check the link and set a new status and deadline.</p>}
         </div>
         {!isCompany && <span className="masca-wizard-badge" data-live={published}>{defaultPublication}</span>}
       </header>
 
-      <input type="hidden" name="kind" value={selection.kind} />
+      <input type="hidden" name="kind" value={isCompany ? "company" : "role"} />
       <input type="hidden" name="id" value={record?.id ?? ""} />
       <input type="hidden" name="revision" value={record?.revision ?? ""} />
       <fieldset disabled={saving} className="tracker-editor__formFields">
-        {selection.kind === "company" ? (
+        <section className="tracker-editor__programDetails">
+          <div className="tracker-editor__companyToolbar">
+            <h2>Company information</h2>
+            {!existing && !isCompany && !selection.group && selection.kind === "role" &&
+              <button className="tracker-editor__button" type="button" onClick={() => setCreating(!creating)}>
+                {creating ? "Choose existing company" : "Add new company"}
+              </button>}
+          </div>
+          {isCompany || creating ? (
           <>
-            <h2>Company Information</h2>
+            {creating && <input type="hidden" name="newCompany" value="true" />}
             <label className="tracker-editor__field">
               Company name
               <input name="name" required maxLength={120} defaultValue={selection.group?.name} />
@@ -211,12 +227,27 @@ export function TrackerRecordForm({
             <TagPicker name="industries" label="Industry" options={industries} initial={selection.group?.industries ?? []} required />
             <CompanyLogoField initial={selection.group?.logoUrl} />
           </>
-        ) : (
+          ) : (
+            <>
+              {selection.group ? <input type="hidden" name="companyId" value={selection.group.id} /> :
+                <ChoiceSelect name="companyId" label="Company" placeholder="Search or select a company" required
+                  options={groups.map((item) => ({ label: item.name, value: item.id }))}
+                  value={companyId} onChange={setCompanyId} />}
+              {group && <div className="tracker-editor__chosen">
+                {group.logoUrl && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img width={36} height={36} src={group.logoUrl} alt="" />
+                )}
+                <div>{selection.group && <strong>{group.name}</strong>}<p>{group.industries.join(", ") || "Industry not specified"}</p></div>
+              </div>}
+            </>
+          )}
+        </section>
+        {!isCompany && (
           <>
             <section className="tracker-editor__programDetails" aria-labelledby="tracker-program-details">
-              <h2 id="tracker-program-details">Program Information</h2>
-              <input type="hidden" name="companyId" value={selection.group.id} />
-              <div className="tracker-editor__fieldGrid">
+              <h2 id="tracker-program-details">Program information</h2>
+              <div className="tracker-editor__fieldGrid tracker-editor__programName">
                 <label className="tracker-editor__field">
                   Program name
                   <input name="title" required maxLength={150} defaultValue={role?.title} />
@@ -224,9 +255,14 @@ export function TrackerRecordForm({
                 <SelectField name="program" label="Type" options={programs} initial={role?.program} required />
               </div>
               <TagPicker name="disciplines" label="Discipline" options={disciplines} initial={role?.disciplines ?? []} />
-              <ProgramLocation group={selection.group} role={role} />
+              <ProgramLocation key={creating ? "new" : companyId} group={creating ? undefined : group} role={role} />
+            </section>
+            <section className="tracker-editor__applications">
+              <h2>Applications</h2>
               <div className="tracker-editor__fieldGrid">
-                <SelectField name="status" label="Status" options={statuses} initial={role?.status} />
+                <ChoiceSelect name="status" label="Status (required to publish)" searchable={false}
+                  options={statuses.map((value) => ({ label: value, value }))} value={status}
+                  onChange={setStatus} />
                 <fieldset className="tracker-editor__deadline masca-event-dates">
                   <legend>Deadline <span className="tracker-editor__required">(optional)</span></legend>
                   <input type="hidden" name="deadline" value={deadline} />
@@ -238,7 +274,12 @@ export function TrackerRecordForm({
                 <span>Application link or email <span className="tracker-editor__required">(required to publish)</span></span>
                 <input name="link" maxLength={2000} placeholder="https://company.com/careers" defaultValue={role?.link} />
               </label>
-              <p className="tracker-editor__hint">Students can use the Apply link when applications are Open or Rolling.</p>
+              <p className="tracker-editor__outcome" aria-live="polite">
+                {published ? "After saving" : "When published"}, {status === "Closed"
+                  ? "students can see this opportunity without an Apply link."
+                  : status ? "students can see this opportunity and use the Apply link." : "the application status determines whether students can apply."}
+                {" "}Drafts are hidden from students.
+              </p>
             </section>
           </>
         )}
@@ -249,9 +290,13 @@ export function TrackerRecordForm({
         <button className="masca-wizard-secondary" type="button" disabled={saving} onClick={onClose}>Cancel</button>
         <div className="masca-wizard-save-actions">
           {isCompany ? (
-            <button className="masca-wizard-primary" type="submit" disabled={saving}>
-              {saving ? "Saving…" : "Save company"}
-            </button>
+            <>
+              {!selection.group && <button className="masca-wizard-secondary" type="button" disabled={saving}
+                onClick={() => setWithProgram(true)}>Include first opportunity</button>}
+              <button className="masca-wizard-primary" type="submit" disabled={saving}>
+                {saving ? "Saving…" : "Save company"}
+              </button>
+            </>
           ) : (
             <>
               <button className={published ? "masca-wizard-primary" : "masca-wizard-secondary"} type="submit"

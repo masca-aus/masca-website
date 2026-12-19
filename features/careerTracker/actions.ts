@@ -27,10 +27,14 @@ async function saveCompany(db: PoolClient, form: FormData, id: string, revision:
     logo = prepared;
   }
   if (!id) {
-    await db.query(
-      "INSERT INTO career_tracker_preview.companies(name,industries,logo) VALUES ($1,$2,$3)",
+    const created = await db.query<{ id: string }>(
+      "INSERT INTO career_tracker_preview.companies(name,industries,logo) VALUES ($1,$2,$3) RETURNING id",
       [name, industries, logo],
     );
+    if (form.get("kind") === "role") {
+      form.set("companyId", created.rows[0].id);
+      return saveProgram(db, form, "", 0);
+    }
     return "";
   }
 
@@ -73,7 +77,11 @@ export async function saveTrackerRecord(form: FormData): Promise<string> {
   const db = await trackerDB().connect();
   try {
     await db.query("BEGIN");
-    const error = kind === "company" ? await saveCompany(db, form, id, revision) : await saveProgram(db, form, id, revision);
+    // Create both records in this transaction so a rejected program leaves no orphan company.
+    const inlineCompany = kind === "role" && !id && form.get("newCompany") === "true";
+    const error = kind === "company" || inlineCompany
+      ? await saveCompany(db, form, id, revision)
+      : await saveProgram(db, form, id, revision);
     if (error) {
       await db.query("ROLLBACK");
       return error;

@@ -116,4 +116,16 @@ describe.runIf(!!url)("tracker company and logo lifecycle in disposable Postgres
     expect(await saveTrackerRecord(company)).toBe("");
     expect((await logo()).status).toBe(404);
   });
+
+  it("rolls back an inline company on failure and saves both records on retry", async () => {
+    const record = new FormData();
+    for (const [key, value] of Object.entries({ kind: "role", newCompany: "true", name: "Inline employer",
+      industries: "Technology", title: "First program", program: "Graduate", country: "Australia",
+      disciplines: "Computer Science", deadline: "", status: "Open", publication: "Published", link: "" })) record.set(key, value);
+    expect(await saveTrackerRecord(record)).toContain("Publishing requires");
+    expect((await loadTracker(true)).some((group) => group.name === "Inline employer")).toBe(false);
+    record.set("link", "example.com");
+    expect(await saveTrackerRecord(record)).toBe("");
+    expect((await loadTracker()).find((group) => group.name === "Inline employer")?.roles[0].title).toBe("First program");
+  });
 });

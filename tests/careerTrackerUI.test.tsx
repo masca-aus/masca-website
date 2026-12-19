@@ -165,14 +165,14 @@ it("shows directory-wide overview totals even when the directory is filtered", (
   const empty = { ...employer, id: "empty", name: "Another company", roles: [] };
   const view = render(<TrackerEditor groups={[mixed, empty]} canEdit={false} />);
   function counts() {
-    return within(screen.getByLabelText("Tracker overview")).getAllByRole("definition").map((cell) => cell.textContent);
+    return within(screen.getByLabelText("Tracker overview")).getAllByRole("button").map((cell) => cell.querySelector("strong")?.textContent);
   }
-  expect(counts()).toEqual(["2", "1", "1"]);
+  expect(counts()).toEqual(["2", "1", "0", "0", "1", "1"]);
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: "No matching company" } });
   expect(screen.getByText("No companies match your search or filters.")).toBeTruthy();
-  expect(counts()).toEqual(["2", "1", "1"]);
+  expect(counts()).toEqual(["2", "1", "0", "0", "1", "1"]);
   view.rerender(<TrackerEditor groups={[]} canEdit />);
-  expect(counts()).toEqual(["0", "0", "0"]);
+  expect(counts()).toEqual(["0", "0", "0", "0", "0", "0"]);
 });
 
 it("searches by opportunity and filters the company table by industry", () => {
@@ -281,4 +281,43 @@ it("summarises opportunities and keeps all eligible disciplines accessible to vi
   expect(Array.from(panel.querySelectorAll("li"), (item) => item.textContent)).toEqual(disciplines);
   expect(screen.queryByRole("button", { name: /Edit / })).toBeNull();
   expect(screen.getByRole("link", { name: /Application link for Computer/ }).getAttribute("href")).toBe("https://example.com");
+});
+
+it("filters by published status, preserves search and restores the expanded company after editing", async () => {
+  vi.mocked(saveTrackerRecord).mockResolvedValue("");
+  render(<TrackerEditor groups={[employer]} canEdit />);
+  fireEvent.click(screen.getByRole("button", { name: "Closed 1" }));
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Finance" } });
+  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  expect(screen.queryByText("Computer Science Internship")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Edit Finance Graduate" }));
+  expect(screen.getByText(/without an Apply link/)).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+  await screen.findByText("Finance Graduate");
+  expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("Finance");
+  expect(screen.getByRole("button", { name: "Closed 1" }).getAttribute("aria-pressed")).toBe("true");
+});
+
+it("creates a new intake privately without inheriting a live status, deadline or record ID", async () => {
+  vi.mocked(saveTrackerRecord).mockResolvedValue("");
+  render(<TrackerEditor groups={[{ ...employer, roles: [{ ...employer.roles[0], deadline: "May 2027" }] }]} canEdit />);
+  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  fireEvent.click(screen.getByRole("button", { name: /Duplicate Computer Science/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+  await screen.findByText(/saved as a draft/);
+  const form = vi.mocked(saveTrackerRecord).mock.calls[0][0];
+  expect(Object.fromEntries(form)).toMatchObject({ id: "", status: "", deadline: "", publication: "Draft", companyId: employer.id });
+});
+
+it("lets an editor start from the directory and choose an existing company", async () => {
+  vi.mocked(saveTrackerRecord).mockResolvedValue("");
+  render(<TrackerEditor groups={[employer]} canEdit />);
+  fireEvent.click(screen.getByRole("button", { name: "Add opportunity from directory" }));
+  choose("Company", employer.name);
+  fireEvent.change(screen.getByLabelText("Program name"), { target: { value: "Research" } });
+  choose("Country", "Australia");
+  choose("Type", "Internship");
+  fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+  await screen.findByText(/saved as a draft/);
+  expect(vi.mocked(saveTrackerRecord).mock.calls[0][0].get("companyId")).toBe(employer.id);
 });
