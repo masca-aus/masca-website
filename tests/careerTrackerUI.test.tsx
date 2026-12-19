@@ -268,3 +268,17 @@ it("loads, changes and clears an existing deadline with the CMS calendar", async
   expect(saved.get("deadline")).toBe("");
   expect(saved.get("status")).toBe("Open");
 });
+
+it("summarises opportunities and keeps all eligible disciplines accessible to viewers", () => {
+  const disciplines = ["Computer Science", "Finance", "Economics", "Business"];
+  const roles = [{ ...employer.roles[0], disciplines, state: "Victoria" }, { ...employer.roles[1], published: false }];
+  render(<TrackerEditor groups={[{ ...employer, roles }]} canEdit={false} />);
+  expect(screen.getByText("1 published · 1 draft")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  expect(screen.getByText("Internship · Australia · Victoria")).toBeTruthy();
+  const trigger = screen.getByRole("button", { name: "+2 more" });
+  const panel = document.getElementById(trigger.getAttribute("popovertarget")!)!;
+  expect(Array.from(panel.querySelectorAll("li"), (item) => item.textContent)).toEqual(disciplines);
+  expect(screen.queryByRole("button", { name: /Edit / })).toBeNull();
+  expect(screen.getByRole("link", { name: /Application link for Computer/ }).getAttribute("href")).toBe("https://example.com");
+});
