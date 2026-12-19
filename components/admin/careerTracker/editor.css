@@ -154,7 +154,8 @@
 .tracker-editor__company[data-expanded="true"] { background: var(--tracker-highlight); }
 .tracker-editor__company[data-expanded="true"] > th { color: var(--tracker-accent); }
 .tracker-editor__company[data-expanded="false"]:hover { background: color-mix(in srgb, #6174dc 6%, var(--tracker-panel)); }
-.tracker-editor__companyToggle:hover span:last-of-type { color: var(--tracker-accent); }
+.tracker-editor__company > :is(th, td):not(.tracker-editor__companyActions) { cursor: pointer; }
+.tracker-editor__company:hover .tracker-editor__companyToggle span:last-of-type { color: var(--tracker-accent); }
 .tracker-editor__actions .tracker-editor__button--filled { color: white; background: #010066; }
 .tracker-editor__actions .tracker-editor__button--filled:hover { background: #222980; }
 .tracker-editor__badge[data-state="Open"] { background: #e2f6eb; color: #14623d; border-color: transparent; }

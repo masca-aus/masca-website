@@ -389,3 +389,20 @@ it("checks publishing fields independently of draft requirements", () => {
   expect(checks.queryByRole("link")).toBeNull();
   expect(checks.getAllByText("Missing")).toHaveLength(2);
 });
+
+it("toggles from company cells while keeping actions and expanded details independent", () => {
+  render(<TrackerEditor groups={[employer]} canEdit />);
+  const toggle = screen.getByRole("button", { name: employer.name });
+  const row = toggle.closest("tr")!;
+  fireEvent.click(within(row).getByText("Technology"));
+  expect(toggle.getAttribute("aria-expanded")).toBe("true");
+  fireEvent.click(screen.getByText("Computer Science Internship"));
+  fireEvent.click(within(row).getByRole("button", { name: /Company actions/ }));
+  expect(toggle.getAttribute("aria-expanded")).toBe("true");
+  fireEvent.click(row.cells[2]);
+  expect(toggle.getAttribute("aria-expanded")).toBe("false");
+  fireEvent.click(row.cells[3]);
+  expect(toggle.getAttribute("aria-expanded")).toBe("true");
+  fireEvent.click(toggle);
+  expect(toggle.getAttribute("aria-expanded")).toBe("false");
+});

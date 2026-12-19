@@ -341,7 +341,16 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
                 const published = company.roles.filter((role) => role.published).length;
                 const drafts = company.roles.length - published;
                 return <Fragment key={company.id}>
-                  <tr className="tracker-editor__company" data-shaded={index % 2 === 0} data-expanded={isOpen}>
+                  <tr className="tracker-editor__company" data-shaded={index % 2 === 0} data-expanded={isOpen}
+                    onClick={(event) => {
+                      // Keep the native toggle as the only keyboard control. Menu clicks can bubble from a portal.
+                      const target = event.target;
+                      if (!(target instanceof Element) || !event.currentTarget.contains(target) ||
+                        target.closest("button, a, input, select, textarea, .tracker-editor__companyActions")) return;
+                      const selection = window.getSelection();
+                      if (selection && !selection.isCollapsed && event.currentTarget.contains(selection.anchorNode)) return;
+                      toggleCompany(company.id);
+                    }}>
                     <th scope="row">
                       <button type="button" id={`toggle-${company.id}`} className="tracker-editor__companyToggle"
                         aria-expanded={isOpen} aria-controls={isOpen ? `company-${company.id}` : undefined}
