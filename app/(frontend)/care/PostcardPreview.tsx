@@ -1,0 +1,283 @@
+"use client";
+import { ArrowUpRight, RotateCw, TramFront } from "lucide-react";
+import { useState, useEffect, useRef, type CSSProperties } from "react";
+import { stateStamps, WhatsAppIcon, LandmarkArt } from "./StateCommunities";
+import { scenes } from "./PostcardScenes";
+import "./postcard-preview.css";
+const notes = [
+  "Coming on your own? Try asking in the group chat, “Is anyone going to the next event?”",
+  "New to Brisbane? Say hello in the group chat and ask who else is settling in this week.",
+  "Looking for familiar faces in Sydney? Ask if anyone from your campus is going to the next meetup.",
+  "Settling into Perth? Ask the group for a favourite spot to grab lunch near campus.",
+  "New to Adelaide? Check Instagram for the next gathering. You’re welcome to come along on your own.",
+  "Just arrived in Canberra? Introduce yourself and see who else is new to your campus.",
+];
+function safeLink(value: string, host: string) {
+  if (!value) return true;
+  try {
+    const u = new URL(value);
+    return (
+      u.protocol === "https:" &&
+      [host, "www." + host].includes(u.hostname) &&
+      u.pathname.length > 1 &&
+      !u.username &&
+      !u.password
+    );
+  } catch {
+    return false;
+  }
+}
+export default function PostcardPreview() {
+  const [drafts, setDrafts] = useState(() =>
+    stateStamps.map((s, i) => ({
+      ...s,
+      note: notes[i],
+      whatsappUrl: s.whatsappUrl || "",
+    })),
+  );
+  const [index, select] = useState(0);
+  const [editing, edit] = useState(false);
+  const [sandbox, enable] = useState(false);
+  const [back, flip] = useState(false);
+  const card = useRef<HTMLButtonElement>(null);
+  const s = drafts[index];
+  function update(key: "note" | "instagramUrl" | "whatsappUrl", value: string) {
+    setDrafts((old) =>
+      old.map((item, i) => (i === index ? { ...item, [key]: value } : item)),
+    );
+  }
+  const valid = drafts.every(
+    (d) =>
+      d.note.trim() &&
+      (d.instagramUrl || d.whatsappUrl) &&
+      safeLink(d.instagramUrl, "instagram.com") &&
+      safeLink(d.whatsappUrl, "chat.whatsapp.com"),
+  );
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("editor") === "communities") {
+      enable(true);
+      edit(true);
+      flip(true);
+    }
+  }, []);
+  function replay() {
+    const tram = card.current?.querySelector(".tram");
+    if (!tram) return;
+    tram.classList.remove("run");
+    tram.getBoundingClientRect();
+    tram.classList.add("run");
+  }
+  useEffect(() => {
+    if (index !== 0 || back || !card.current) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        replay();
+        observer.disconnect();
+      }
+    });
+    observer.observe(card.current);
+    return () => observer.disconnect();
+  }, [index, back]);
+  return (
+    <section
+      id="communities"
+      aria-label="State communities"
+      className="care-postcards bg-blue-50"
+    >
+      <div className="board">
+        <section className={editing ? "editor" : ""}>
+          {editing ? (
+            <>
+              <small>CMS DESIGN PREVIEW</small>
+              <h2>Community postcards</h2>
+              <p>
+                Try a change in this tab. Refresh to reset. Nothing is
+                published.
+              </p>
+            </>
+          ) : (
+            <>
+              <small>STATE COMMUNITIES</small>
+              <h2>
+                A little piece <br />
+                of <i>home.</i>
+              </h2>
+              <p>
+                Choose your state or territory to meet other Malaysian students
+                nearby.
+              </p>
+            </>
+          )}
+          <div className="picker">
+            {drafts.map((d, i) => (
+              <button
+                type="button"
+                key={d.code}
+                title={d.name}
+                aria-label={d.name}
+                aria-pressed={index === i}
+                onClick={() => {
+                  select(i);
+                  flip(editing);
+                }}
+              >
+                <span style={{ color: d.colour }}>
+                  <LandmarkArt stamp={d} />
+                </span>
+                {d.code}
+              </button>
+            ))}
+          </div>
+          <div>
+            <h3 aria-live="polite">
+              {s.name} · {s.city}
+            </h3>
+            {editing ? (
+              <>
+                <label>
+                  Welcome note · {s.note.length}/110
+                  <textarea
+                    rows={4}
+                    maxLength={110}
+                    value={s.note}
+                    onFocus={() => flip(true)}
+                    onChange={(e) => update("note", e.target.value)}
+                  />
+                </label>
+                <label>
+                  Instagram
+                  <input
+                    type="url"
+                    value={s.instagramUrl}
+                    onChange={(e) =>
+                      update("instagramUrl", e.target.value.trim())
+                    }
+                  />
+                </label>
+                <label>
+                  WhatsApp group
+                  <input
+                    type="url"
+                    value={s.whatsappUrl}
+                    onChange={(e) =>
+                      update("whatsappUrl", e.target.value.trim())
+                    }
+                  />
+                </label>
+                {!valid && (
+                  <p role="alert">
+                    Each community needs a note and at least one valid Instagram
+                    or WhatsApp group link.
+                  </p>
+                )}
+                <button
+                  disabled={!valid}
+                  onClick={() => {
+                    edit(false);
+                    flip(false);
+                  }}
+                >
+                  Preview on page
+                </button>
+              </>
+            ) : (
+              <>
+                <div className="links">
+                  {s.instagramUrl && (
+                    <a
+                      href={s.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Instagram <ArrowUpRight size={15} />
+                    </a>
+                  )}
+                  {s.whatsappUrl && (
+                    <a
+                      href={s.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <WhatsAppIcon />
+                      WhatsApp <ArrowUpRight size={15} />
+                    </a>
+                  )}
+                </div>
+                {sandbox && (
+                  <button
+                    onClick={() => {
+                      edit(true);
+                      flip(true);
+                    }}
+                  >
+                    Return to editor
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        </section>
+        <figure style={{ "--ink": s.colour } as CSSProperties}>
+          <button
+            ref={card}
+            className="postcard"
+            aria-pressed={back}
+            aria-label={
+              back ? "Show illustration" : "Read " + s.name + " postcard"
+            }
+            aria-describedby="card-description"
+            onClick={() => flip(!back)}
+          >
+            <span className="sheet" aria-hidden="true">
+              <span className="paper front">
+                <span className="greeting">
+                  SALAM DARI <b>{s.city}</b>
+                </span>
+                {scenes[index]}
+                <span className="caption">
+                  <b>{s.code}</b>
+                  {s.landmark}
+                </span>
+              </span>
+              <span className="paper reverse">
+                <span className="message">
+                  <span className="script">Dear friend,</span>
+                  {s.note}
+                </span>
+                <span className="address">
+                  <span className="mark">
+                    MASCA
+                    <br />♡<br />
+                    {s.code}
+                  </span>
+                  <span className="to">
+                    To a Malaysian student finding their feet in {s.name}
+                  </span>
+                  <span className="script">
+                    Salam, <br />
+                    MASCA {s.name}
+                  </span>
+                </span>
+              </span>
+            </span>
+          </button>
+          <span id="card-description" className="sr-only" aria-live="polite">
+            {back ? s.note : s.landmark}
+          </span>
+          <figcaption className="controls">
+            <button onClick={() => flip(!back)}>
+              <RotateCw size={16} />
+              {back ? "Show illustration" : "Read postcard"}
+            </button>
+            {!index && !back && (
+              <button className="replay" onClick={replay}>
+                <TramFront size={16} />
+                Replay tram
+              </button>
+            )}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
