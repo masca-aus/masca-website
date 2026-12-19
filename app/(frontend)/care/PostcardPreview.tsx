@@ -143,19 +143,12 @@ export default function PostcardPreview() {
           )}
           <div className={styles.stamps}>
             {drafts.map((d, i) => (
-              <article
-                key={d.code}
-                aria-labelledby={`state-${d.code}`}
-                style={{ "--ink": d.colour } as CSSProperties}
-              >
-                <div className={styles.greeting}>
-                  <span>
-                    Salam dari <em>{d.city}</em>
-                  </span>
-                  <b aria-hidden="true">{d.code}</b>
-                </div>
+              <article key={d.code} aria-labelledby={`state-${d.code}`}>
                 {scenes[i]}
-                <h3 id={`state-${d.code}`}>{d.name}</h3>
+                <h3 id={`state-${d.code}`}>
+                  {d.code === "ACT" ? d.code : d.name}
+                  <span>{d.city}</span>
+                </h3>
                 <p>{d.note}</p>
                 <div className={styles.socials}>
                   {d.instagramUrl && (

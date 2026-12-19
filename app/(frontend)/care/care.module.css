@@ -428,7 +428,7 @@
   scroll-margin-top: 5rem;
 }
 .communities {
-  background: #fffbf3;
+  background: #f6f5f1;
 }
 .stamps {
   margin-top: 2rem;
@@ -437,88 +437,71 @@
   gap: clamp(1rem, 2vw, 2rem);
 }
 .stamps article {
-  container-type: inline-size;
   display: flex;
   flex-direction: column;
-  padding: clamp(1rem, 1.45vw, 1.45rem);
+  padding: clamp(1rem, 1.45vw, 1.45rem) clamp(1rem, 1.45vw, 1.45rem) 0.5rem;
   background: #fffefa;
-  border: 1px solid #e4dccb;
-  border-radius: 7px;
-  box-shadow:
-    0 3px 4px #43321b08,
-    0 9px 20px #43321b09;
-  color: color-mix(in srgb, var(--ink), #261426 26%);
-}
-.greeting {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font:
-    italic clamp(1.06rem, 7.4cqi, 1.6rem)/1.2 Georgia,
-    serif;
-}
-.greeting em {
-  font-weight: bold;
-}
-.greeting b {
-  position: relative;
-  background: color-mix(in srgb, var(--ink) 12%, white);
-  padding: 8px 6px;
-  border: 1.5px dashed currentColor;
-  outline: 1px solid currentColor;
-  outline-offset: -4px;
-  font: 750 0.7rem/1.45 var(--font-sans, sans-serif);
-  letter-spacing: 0.09em;
-  min-width: 42px;
-  text-align: center;
-  transform: rotate(6deg);
+  border: 1px solid #dfded7;
+  box-shadow: 0 2px 3px #231b0706;
+  color: #243349;
 }
 .stamps :global(.drawing) {
-  aspect-ratio: 300 / 168;
   width: 100%;
-  margin: 0.6rem 0 0.9rem;
+  aspect-ratio: 300/168;
+  filter: grayscale(1) sepia(0.3) hue-rotate(172deg) saturate(1.7)
+    contrast(1.16);
+  mix-blend-mode: multiply;
 }
 .stamps :global(.tram) {
   transform: translate(410px, 187px);
 }
 .stamps h3 {
-  font-size: clamp(1.08rem, 1.36vw, 1.3rem);
-  line-height: 1.28;
+  margin-top: 1rem;
+  font:
+    600 clamp(1.28rem, 1.6vw, 1.5rem)/1.22 Georgia,
+    serif;
   letter-spacing: -0.025em;
-  color: #181846;
-  font-weight: 750;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.stamps h3 span {
+  font: 500 0.82rem/1.5 var(--font-sans, sans-serif);
+  letter-spacing: 0;
+  color: #526075;
 }
 .stamps p {
-  font-size: 0.89rem;
+  font-size: 0.88rem;
   line-height: 1.55;
-  margin: 0.4rem 0 1rem;
+  margin: 0.55rem 0 1rem;
+  color: #465163;
 }
 .socials {
   display: flex;
-  gap: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0 1.35rem;
   margin-top: auto;
-  border-top: 1px dashed #d7cfbe;
-  padding-top: 1rem;
+  border-top: 1px solid #e3e1d9;
+  padding-top: 0.25rem;
 }
 .socials a {
-  flex: 1;
-  border-radius: 0.55rem;
-  color: #962754;
-  background: #fcebf2;
-  font-size: 0.84rem;
-  gap: 0.4rem;
-}
-.socials a[href*="chat.whatsapp.com"] {
-  background: #e2f6ed;
-  color: #086346;
+  font-size: 0.83rem;
+  font-weight: 600;
+  gap: 0.42rem;
 }
 .socials a:is(:hover, :focus-visible) {
-  background: #962754;
-  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.socials a[href*="chat.whatsapp.com"]:is(:hover, :focus-visible) {
-  background: #086346;
+@media (max-width: 74rem) {
+  .socials {
+    column-gap: 0.85rem;
+  }
+  .socials a {
+    font-size: 0.79rem;
+  }
 }
 @media (max-width: 66rem) {
   .stamps {
@@ -538,24 +521,14 @@
     gap: 0.25rem;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .stamps article {
     transition:
       transform 0.2s,
       box-shadow 0.2s;
   }
-  .stamps article:focus-within {
-    box-shadow: 0 8px 22px #43321b1a;
-  }
-  .socials a {
-    transition:
-      background-color 0.18s,
-      color 0.18s;
-  }
-  @media (hover: hover) {
-    .stamps article:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 22px #43321b1a;
-    }
+  .stamps article:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px #281f0b0d;
   }
 }
