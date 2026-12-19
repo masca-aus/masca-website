@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useNav } from "@payloadcms/ui";
 import "./preview.css";
-import { useEffect, useState, useRef } from "react";
+import { useDeferredValue, useEffect, useState, useRef } from "react";
 import {
   Heart,
   Wallet,
@@ -14,6 +14,7 @@ import {
   ArrowLeft,
   Plus,
   Search,
+  X,
   ChevronDown,
   Folder,
   PenLine,
@@ -37,6 +38,25 @@ export default function Board() {
     if (shouldAnimate && window.matchMedia("(min-width: 1200px)").matches)
       setNavOpen(true);
   }, [shouldAnimate, setNavOpen]);
+  const picker = useRef<HTMLDialogElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const term = useDeferredValue(query.trim());
+  useEffect(() => {
+    if (!menu) return;
+    function close(event: PointerEvent) {
+      if (!(event.target instanceof Element && event.target.closest(".more")))
+        more("");
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") more("");
+    }
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [menu]);
   const modal = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (!ready || route !== "new-category") return;
@@ -63,7 +83,7 @@ export default function Board() {
   const children = (id: string) => rows.filter((e) => e.parent === id);
   const get = (id?: string) => rows.find((e) => e.id === id);
   const active = get(article);
-  const drafts = rows.filter((e) => e.draft || e.revision);
+  const drafts = rows.filter((e) => !e.archived && (e.draft || e.revision));
   function update(e: Entry) {
     return save(
       get(e.id) ? rows.map((r) => (r.id === e.id ? e : r)) : [...rows, e],
@@ -73,13 +93,13 @@ export default function Board() {
     edit(e);
     modal.current?.showModal();
   }
-  function go(s: string) {
+  function go(s: string, keepPosition = false) {
     const url = new URL(location.href);
     url.searchParams.set("resource", s);
     history.pushState(null, "", url);
     search("");
     more("");
-    window.scrollTo(0, 0);
+    if (!keepPosition) window.scrollTo(0, 0);
   }
   function add(t: Entry, dup?: Entry) {
     const id = crypto.randomUUID();
@@ -173,7 +193,14 @@ export default function Board() {
           onClick={() => go(t.parent + "/" + t.id + "/" + a.id)}
         >
           <FileText size={17} />
-          {a.revision?.title || a.title || "Untitled article"}
+          <div>
+            {a.revision?.title || a.title || "Untitled article"}
+            {(!group || term) && (
+              <span className="origin">
+                {get(t.parent)?.title} · {t.title}
+              </span>
+            )}
+          </div>
         </button>
         <small data-live={!a.draft && !a.archived && !a.revision}>
           {a.archived
@@ -215,23 +242,19 @@ export default function Board() {
     );
   const kind = index === 1 ? "Helpline" : group ? "Topic" : "Category";
   const filtered = rows
-    .filter((e) =>
-      index === 1
-        ? e.kind === "Helpline"
-        : index === 3
-          ? e.kind === "Section"
-          : group
-            ? e.parent === group.id
-            : section === "drafts"
-              ? drafts.includes(e)
-              : query
-                ? ["Category", "Topic", "Article"].includes(e.kind)
-                : e.kind === "Category",
-    )
+    .filter((e) => {
+      if (index === 1) return e.kind === "Helpline";
+      if (index === 3) return e.kind === "Section";
+      if (section === "drafts") return drafts.includes(e);
+      if (term) {
+        if (group)
+          return e.parent === group.id || get(e.parent)?.parent === group.id;
+        return ["Category", "Topic", "Article"].includes(e.kind);
+      }
+      return group ? e.parent === group.id : e.kind === "Category";
+    })
     .filter(
-      (e) =>
-        match(e.revision ? { ...e, ...e.revision } : e, query) ||
-        (e.kind === "Topic" && children(e.id).some((a) => match(a, query))),
+      (e) => !term || match(e.revision ? { ...e, ...e.revision } : e, term),
     );
   return (
     <div className="cares-sandbox">
@@ -253,58 +276,271 @@ export default function Board() {
           View public page <ArrowUpRight size={16} />
         </Link>
       </header>
-      <div className="heading">
-        <div>
-          {(group || section === "drafts") && (
-            <button className="back" onClick={() => go("resources")}>
-              <ArrowLeft size={15} />
-              All resources
-            </button>
-          )}
-          <h1>
-            {group?.title ||
-              (section === "drafts" ? "Drafts" : sections[index])}
-          </h1>
-          <p>
-            {group?.description ||
-              [
-                "Manage the guides students see on the Cares page.",
-                "Review support contacts and phone numbers.",
-                "Select a state to preview its postcard and social links.",
-                "Edit the wording on the Cares page.",
-              ][index]}
-          </p>
+      <div key={section} className="resource-view">
+        <div className="heading">
+          <div>
+            {(group || section === "drafts") && (
+              <button className="back" onClick={() => go("resources")}>
+                <ArrowLeft size={15} />
+                All resources
+              </button>
+            )}
+            <h1>
+              {group?.title ||
+                (section === "drafts" ? "Drafts" : sections[index])}
+            </h1>
+            <p>
+              {group
+                ? "Open a topic to edit its articles."
+                : section === "drafts"
+                  ? "Continue writing or review unpublished changes."
+                  : [
+                      "Manage the guides students see on the Cares page.",
+                      "Review support contacts and phone numbers.",
+                      "Select a state to preview its postcard and social links.",
+                      "Edit the wording on the Cares page.",
+                    ][index]}
+            </p>
+          </div>
+          <div className="actions">
+            {index === 0 && !group && (
+              <button onClick={() => go("drafts")}>
+                Drafts ({drafts.length})
+              </button>
+            )}
+            {group && (
+              <button onClick={() => open(group)}>
+                <PenLine size={15} />
+                Edit category
+              </button>
+            )}
+            {index < 2 && (
+              <button
+                className={index === 0 && !group ? "secondary" : "primary"}
+                onClick={() =>
+                  open({
+                    id: crypto.randomUUID(),
+                    kind,
+                    parent: group?.id,
+                    title: "",
+                    description: "",
+                  })
+                }
+              >
+                <Plus size={17} />
+                Add {kind.toLowerCase()}
+              </button>
+            )}
+            {index === 0 && !group && (
+              <button
+                className="primary"
+                onClick={() => picker.current?.showModal()}
+              >
+                <Plus size={17} />
+                Add article
+              </button>
+            )}
+          </div>
         </div>
-        <div className="actions">
-          {index === 0 && !group && (
-            <button onClick={() => go("drafts")}>
-              Drafts ({drafts.length})
-            </button>
-          )}
-          {group && (
-            <button onClick={() => open(group)}>
-              <PenLine size={15} />
-              Edit category
-            </button>
-          )}
-          {index < 2 && (
-            <button
-              className="primary"
-              onClick={() =>
-                open({
-                  id: crypto.randomUUID(),
-                  kind,
-                  parent: group?.id,
-                  title: "",
-                  description: "",
-                })
+        {index === 2 ? (
+          <div className="grid">
+            {stateStamps.map((s) => (
+              <a
+                className="tile"
+                key={s.code}
+                target="_blank"
+                rel="noreferrer"
+                href={
+                  "/care?editor=communities&state=" + s.code + "#communities"
+                }
+              >
+                <div className="art">
+                  <LandmarkArt stamp={s} />
+                </div>
+                <h2>{s.name}</h2>
+                <p>
+                  {s.whatsappUrl ? "Instagram · WhatsApp" : "Instagram only"}
+                </p>
+                <footer>
+                  Edit postcard <ArrowUpRight size={16} />
+                </footer>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <>
+            <label className="search">
+              <Search size={18} />
+              <input
+                type="search"
+                ref={input}
+                aria-label="Search"
+                placeholder={
+                  index === 0
+                    ? "Search categories, topics and articles"
+                    : "Search this list"
+                }
+                value={query}
+                onChange={(e) => {
+                  more("");
+                  search(e.target.value);
+                }}
+              />
+              {query && (
+                <button
+                  aria-label="Clear search"
+                  onClick={() => {
+                    search("");
+                    input.current?.focus();
+                  }}
+                >
+                  <X size={16} />
+                </button>
+              )}
+            </label>
+            <div aria-live="polite" className="matches">
+              {term &&
+                filtered.length +
+                  " " +
+                  (filtered.length === 1 ? "result" : "results")}
+            </div>
+            <div
+              className={
+                index === 0 && !group && !term && section !== "drafts"
+                  ? "grid"
+                  : "list"
               }
             >
-              <Plus size={17} />
-              Add {kind.toLowerCase()}
-            </button>
-          )}
-        </div>
+              {filtered.map((e) => {
+                if (e.kind === "Article") return articleRow(e);
+                if (term && (e.kind === "Category" || e.kind === "Topic"))
+                  return (
+                    <button
+                      className="row"
+                      key={e.id}
+                      onClick={() =>
+                        go(e.parent ? e.parent + "/" + e.id : e.id)
+                      }
+                    >
+                      <div>
+                        <b>{e.title}</b>
+                        <p>
+                          {e.kind}
+                          {e.parent ? " · " + get(e.parent)?.title : ""}
+                        </p>
+                      </div>
+                      <ArrowRight size={16} />
+                    </button>
+                  );
+                if (e.kind === "Category") {
+                  const Icon = icons[Number(e.id)] || Folder,
+                    topics = children(e.id),
+                    articles = topics
+                      .flatMap((t) => children(t.id))
+                      .filter((a) => !a.archived),
+                    published = articles.filter((a) => !a.draft).length,
+                    pending = articles.filter(
+                      (a) => a.draft || a.revision,
+                    ).length;
+                  return (
+                    <button
+                      className="tile category-card"
+                      key={e.id}
+                      onClick={() => go(e.id)}
+                    >
+                      <span className="symbol">
+                        <Icon size={22} />
+                      </span>
+                      <h2>{e.title}</h2>
+                      <p>
+                        {topics.length}{" "}
+                        {topics.length === 1 ? "topic" : "topics"} ·{" "}
+                        {articles.length}{" "}
+                        {articles.length === 1 ? "article" : "articles"}
+                      </p>
+                      <div className="activity">
+                        <span>{published} published</span>
+                        {pending > 0 && (
+                          <span>
+                            {pending} {pending === 1 ? "draft" : "drafts"}
+                          </span>
+                        )}
+                      </div>
+                      <footer>
+                        Manage resources <ArrowRight size={16} />
+                      </footer>
+                    </button>
+                  );
+                }
+                if (e.kind === "Topic") {
+                  const list = children(e.id),
+                    expanded = topic === e.id;
+                  return (
+                    <section key={e.id} className="topic">
+                      <div className="topic-head" {...drag(e)}>
+                        <GripVertical size={17} />
+                        <button
+                          className="grow"
+                          aria-expanded={expanded}
+                          aria-controls={"articles-" + e.id}
+                          onClick={() => {
+                            search("");
+                            go(
+                              e.parent + (topic === e.id ? "" : "/" + e.id),
+                              true,
+                            );
+                          }}
+                        >
+                          <ChevronDown size={17} />
+                          {e.title}
+                          <span>
+                            {list.length}{" "}
+                            {list.length === 1 ? "article" : "articles"}
+                          </span>
+                        </button>
+                        {actions(e)}
+                      </div>
+                      <div
+                        className="disclosure"
+                        id={"articles-" + e.id}
+                        data-expanded={expanded}
+                        inert={!expanded}
+                      >
+                        <div className="clip">
+                          <div className="articles">
+                            {list.map(articleRow)}
+                            <button className="add" onClick={() => add(e)}>
+                              <Plus size={17} />
+                              Add article
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+                  );
+                }
+                return (
+                  <button className="row" key={e.id} onClick={() => open(e)}>
+                    <div>
+                      <b>{e.title}</b>
+                      <p>{e.phone || e.description}</p>
+                    </div>
+                    <PenLine size={16} />
+                  </button>
+                );
+              })}
+              {!filtered.length && (
+                <p className="empty">
+                  {query
+                    ? "No matches found."
+                    : section === "drafts"
+                      ? "Your drafts will appear here."
+                      : "Add a topic to start writing."}
+                </p>
+              )}
+            </div>
+          </>
+        )}
       </div>
       <div className="hint">
         <Link
@@ -330,132 +566,46 @@ export default function Board() {
           Reset sample data
         </button>
       </div>
-      {index === 2 ? (
-        <div className="grid">
-          {stateStamps.map((s) => (
-            <a
-              className="tile"
-              key={s.code}
-              target="_blank"
-              rel="noreferrer"
-              href={"/care?editor=communities&state=" + s.code + "#communities"}
-            >
-              <div className="art">
-                <LandmarkArt stamp={s} />
-              </div>
-              <h2>{s.name}</h2>
-              <p>{s.whatsappUrl ? "Instagram · WhatsApp" : "Instagram only"}</p>
-              <footer>
-                Edit postcard <ArrowUpRight size={16} />
-              </footer>
-            </a>
+      <dialog ref={picker} aria-labelledby="pick-title">
+        <div className="picker-content">
+          <div className="picker-heading">
+            <h2 id="pick-title">Add article</h2>
+            <button aria-label="Close" onClick={() => picker.current?.close()}>
+              <X size={18} />
+            </button>
+          </div>
+          <p>Choose where the article belongs.</p>
+          {categories.map((c) => (
+            <div key={c.id}>
+              <h3>{c.title}</h3>
+              {children(c.id).map((t) => (
+                <button
+                  className="pick"
+                  key={t.id}
+                  onClick={() => {
+                    picker.current?.close();
+                    add(t);
+                  }}
+                >
+                  {t.title}
+                  <ArrowRight size={16} />
+                </button>
+              ))}
+              {!children(c.id).length && (
+                <button
+                  className="pick"
+                  onClick={() => {
+                    picker.current?.close();
+                    go(c.id);
+                  }}
+                >
+                  Set up a topic first <ArrowRight size={16} />
+                </button>
+              )}
+            </div>
           ))}
         </div>
-      ) : (
-        <>
-          <label className="search">
-            <Search size={18} />
-            <input
-              type="search"
-              aria-label="Search"
-              placeholder={
-                index === 0
-                  ? "Search categories, topics and articles"
-                  : "Search this list"
-              }
-              value={query}
-              onChange={(e) => search(e.target.value)}
-            />
-          </label>
-          <div
-            className={
-              index === 0 && !group && !query && section !== "drafts"
-                ? "grid"
-                : "list"
-            }
-          >
-            {filtered.map((e) => {
-              if (e.kind === "Article") return articleRow(e);
-              if (e.kind === "Category") {
-                const Icon = icons[Number(e.id)] || Folder,
-                  topics = children(e.id),
-                  articleCount = topics
-                    .flatMap((t) => children(t.id))
-                    .filter((a) => !a.archived).length;
-                return (
-                  <button className="tile" key={e.id} onClick={() => go(e.id)}>
-                    <span className="symbol">
-                      <Icon size={23} />
-                    </span>
-                    <h2>{e.title}</h2>
-                    <p>{e.description}</p>
-                    <footer>
-                      {topics.length} {topics.length === 1 ? "topic" : "topics"}{" "}
-                      · {articleCount}{" "}
-                      {articleCount === 1 ? "article" : "articles"}{" "}
-                      <ArrowRight size={16} />
-                    </footer>
-                  </button>
-                );
-              }
-              if (e.kind === "Topic") {
-                const list = children(e.id),
-                  expanded = topic === e.id || !!query;
-                return (
-                  <section key={e.id} className="topic">
-                    <div className="topic-head" {...drag(e)}>
-                      <GripVertical size={17} />
-                      <button
-                        className="grow"
-                        aria-expanded={expanded}
-                        onClick={() => {
-                          search("");
-                          go(e.parent + (topic === e.id ? "" : "/" + e.id));
-                        }}
-                      >
-                        <ChevronDown size={17} />
-                        {e.title}
-                        <span>
-                          {list.length}{" "}
-                          {list.length === 1 ? "article" : "articles"}
-                        </span>
-                      </button>
-                      {actions(e)}
-                    </div>
-                    {expanded && (
-                      <div className="articles">
-                        {list.map(articleRow)}
-                        <button className="add" onClick={() => add(e)}>
-                          <Plus size={17} />
-                          Add article
-                        </button>
-                      </div>
-                    )}
-                  </section>
-                );
-              }
-              return (
-                <button className="row" key={e.id} onClick={() => open(e)}>
-                  <div>
-                    <b>{e.title}</b>
-                    <p>{e.phone || e.description}</p>
-                  </div>
-                  <PenLine size={16} />
-                </button>
-              );
-            })}
-            {!filtered.length && (
-              <p className="empty">
-                {query
-                  ? "No matches found."
-                  : section === "drafts"
-                    ? "Your drafts will appear here."
-                    : "Add a topic to start writing."}
-              </p>
-            )}
-          </div>
-        </>
-      )}
+      </dialog>
       <dialog ref={modal}>
         {entry && (
           <form
