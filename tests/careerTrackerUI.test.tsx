@@ -52,22 +52,20 @@ afterEach(() => {
 
 it("removes just one active filter and leaves closed roles without an Apply link", () => {
   render(<TrackerBoard groups={[employer]} />);
-  const location = screen.getByLabelText("Country") as HTMLSelectElement;
-  const program = screen.getByLabelText("Type") as HTMLSelectElement;
-  const discipline = screen.getByRole("combobox", { name: "Discipline" }) as HTMLSelectElement;
-  fireEvent.change(location, { target: { value: "Australia" } });
-  fireEvent.change(program, { target: { value: "Internship" } });
-  fireEvent.change(discipline, { target: { value: "Computer Science" } });
+  choose("Country", "Australia");
+  const program = screen.getByRole("button", { name: "Internships" });
+  fireEvent.click(program);
+  choose("Discipline", "Computer Science");
 
   expect(screen.getByText("1 employer · 1 opportunity")).toBeTruthy();
   expect(screen.queryByText("Finance Graduate")).toBeNull();
-  fireEvent.change(location, { target: { value: "Malaysia" } });
+  choose("Country", "Malaysia");
   expect(screen.getByText("0 employers · 0 opportunities")).toBeTruthy();
 
   fireEvent.click(screen.getByRole("button", { name: "Remove Country filter" }));
-  expect(location.value).toBe("");
-  expect(program.value).toBe("Internship");
-  expect(discipline.value).toBe("Computer Science");
+  expect(screen.getByRole("combobox", { name: /^Country/ }).textContent).toContain("Any country");
+  expect(program.getAttribute("aria-pressed")).toBe("true");
+  expect(screen.getByRole("combobox", { name: /^Discipline/ }).textContent).toContain("Computer Science");
   expect(screen.getByText("1 employer · 1 opportunity")).toBeTruthy();
 
   fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
@@ -75,6 +73,14 @@ it("removes just one active filter and leaves closed roles without an Apply link
   expect(within(closed).queryByRole("link", { hidden: true })).toBeNull();
   const open = screen.getByText("Computer Science Internship").closest("article")!;
   expect(within(open).getByRole("link", { hidden: true }).getAttribute("href")).toBe("https://example.com");
+});
+
+it("intersects program search and country on the same opportunity", () => {
+  render(<TrackerBoard groups={[employer]} />);
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "finance" } });
+  expect(screen.getByText("1 employer · 1 opportunity")).toBeTruthy();
+  choose("Country", "Australia");
+  expect(screen.getByText("0 employers · 0 opportunities")).toBeTruthy();
 });
 
 function choose(label: string, value: string) {
@@ -262,7 +268,7 @@ it("loads, changes and clears an existing deadline with the CMS calendar", async
   await screen.findByRole("alert");
   expect(vi.mocked(saveTrackerRecord).mock.calls[0][0].get("deadline")).toBe("2027-02-03");
   fireEvent.click(trigger);
-  fireEvent.click(screen.getByRole("button", { name: "Clear deadline" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Clear deadline" }));
   fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
   const saved = vi.mocked(saveTrackerRecord).mock.calls[1][0];
   expect(saved.get("deadline")).toBe("");
