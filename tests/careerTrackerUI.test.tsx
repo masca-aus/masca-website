@@ -406,3 +406,31 @@ it("toggles from company cells while keeping actions and expanded details indepe
   fireEvent.click(toggle);
   expect(toggle.getAttribute("aria-expanded")).toBe("false");
 });
+
+it("clears the CMS query without replacing the search field and restores all company rows", () => {
+  const other = { ...employer, id: "other", name: "Another company", roles: [] };
+  render(<TrackerEditor groups={[employer, other]} canEdit />);
+  const field = screen.getByRole("searchbox") as HTMLInputElement;
+  fireEvent.change(field, { target: { value: "Finance" } });
+  expect(screen.queryByRole("button", { name: other.name })).toBeNull();
+  expect(screen.getByText("1 company · 1 opportunity")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+  expect(screen.getByRole("searchbox")).toBe(field);
+  expect(field.value).toBe("");
+  expect(screen.getByText("2 companies · 2 opportunities")).toBeTruthy();
+});
+
+it("preserves the expanded public employer when narrowing a search", () => {
+  render(<TrackerBoard groups={[employer]} />);
+  const company = screen.getByText(employer.name).closest("details")!;
+  company.open = true;
+  const field = screen.getByRole("searchbox") as HTMLInputElement;
+  fireEvent.change(field, { target: { value: "Fin" } });
+  fireEvent.change(field, { target: { value: "Finance" } });
+  expect(screen.getByText(employer.name).closest("details")).toBe(company);
+  expect(company.open).toBe(true);
+  expect(screen.queryByText("Computer Science Internship")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+  expect(field.value).toBe("");
+  expect(screen.getByText("1 employer · 2 opportunities")).toBeTruthy();
+});
