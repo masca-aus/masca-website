@@ -67,7 +67,7 @@ export const CarePage: GlobalConfig = {
   label: "Cares page",
   admin: {
     // Keep the editor reachable from the Cares board without a second sidebar tab.
-    hidden: true,
+    group: false,
     description:
       "Everything on the public Cares page apart from the categories and topics, which are managed under Cares. Any wording left blank shows the standard text.",
     components: {

@@ -29,6 +29,13 @@ vi.mock("@payloadcms/db-postgres", async () => {
 import configPromise from "@payload-config";
 
 describe("payload config", () => {
+  it("keeps the Cares page editor reachable from its board without another navigation group", async () => {
+    const config = await configPromise;
+    const page = config.globals.find(({ slug }) => slug === "care-page");
+    expect(page?.admin.group).toBe(false);
+    expect(page?.admin.hidden).toBeFalsy();
+  });
+
   it("uses the implicit public schema required by the database adapter", async () => {
     await configPromise;
     expect(capturedDatabasePool.schemaName).toBeUndefined();
