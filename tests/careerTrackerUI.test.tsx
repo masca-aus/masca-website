@@ -346,3 +346,18 @@ it("updates just application status and uses the saved revision for Undo", async
   expect(change).toEqual({ kind: "status", id: "intern", companyId: employer.id, revision: "2", status: "Closed" });
   expect(undo).toEqual({ ...change, revision: "3", status: "Open" });
 });
+
+it("uses a local employer icon, falls back to initials and prioritises CMS uploads", () => {
+  const group = { ...employer, name: "CIMB" };
+  const board = render(<TrackerBoard groups={[group]} />);
+  const icon = board.container.querySelector("img")!;
+  expect(icon.getAttribute("src")).toBe("/tracker-logos/cimb.com.webp");
+  fireEvent.error(icon);
+  expect(board.container.querySelector("img")).toBeNull();
+  expect(screen.getByText("C")).toBeTruthy();
+  const logoUrl = "/api/career-tracker/logos/company?v=2";
+  board.rerender(<TrackerBoard groups={[{ ...group, logoUrl }]} />);
+  expect(board.container.querySelector("img")?.getAttribute("src")).toBe(logoUrl);
+  board.rerender(<TrackerBoard groups={[employer]} />);
+  expect(board.container.querySelector("img")).toBeNull();
+});

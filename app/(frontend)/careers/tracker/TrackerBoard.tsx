@@ -8,6 +8,7 @@ import {
   statuses, type Filters, type Group, type Role,
 } from "@/features/careerTracker/model";
 import CompanyMark from "../CompanyMark";
+import logoDomains from "./logoDomains.json";
 import styles from "./tracker.module.css";
 
 const initial: Filters = { country: "", industry: "", program: "", discipline: "", status: "" };
@@ -42,15 +43,20 @@ function Opportunity({ role }: { role: Role }) {
   );
 }
 
+// Use only reviewed domains. A CMS upload overrides the bundled website icon.
+const employerDomains = new Map(Object.entries(logoDomains));
+
 function Employer({ group }: { group: Group }) {
   const { roles } = group;
+  const domain = employerDomains.get(group.name);
+  const logo = group.logoUrl || (domain ? `/tracker-logos/${domain}.webp` : undefined);
   const types = programs.filter((type) => roles.some((role) => role.program === type));
   return (
     <details id={`employer-${group.id}`} className={styles.company}>
       <summary>
         <ChevronDown size={17} aria-hidden className={styles.chevron} />
         <span className={styles.employer}>
-          <span className={styles.logo} data-tone={Array.from(group.name).reduce((sum, char) => sum + char.charCodeAt(0), 0) % 4}><CompanyMark key={group.logoUrl} name={group.name} logoUrl={group.logoUrl ?? undefined} /></span>
+          <span className={styles.logo} data-tone={Array.from(group.name).reduce((sum, char) => sum + char.charCodeAt(0), 0) % 4}><CompanyMark key={logo} name={group.name} logoUrl={logo} /></span>
           <span><strong>{group.name}</strong><small>{group.industries.join(", ")}</small></span>
         </span>
         <span className={styles.types}>{roles.length} {roles.length === 1 ? "role" : "roles"} · {types.join(", ")}</span>
@@ -126,9 +132,9 @@ export function TrackerBoard({ groups }: { groups: Group[] }) {
     <main id="main" className={styles.page}>
       <header className={styles.heading}>
         <div>
-          <span className={styles.kicker}>MASCA Career Tracker</span>
-          <h1>Internships &amp; <br />graduate programs</h1>
-          <p>Find opportunities in Malaysia and Australia.</p>
+          <span className={styles.kicker}>MASCA Careers · Career tracker</span>
+          <h1>Find your <span className="font-accent font-normal text-yellow-500">next role</span></h1>
+          <p>Explore internships and graduate programs in Malaysia and Australia.</p>
         </div>
       </header>
 

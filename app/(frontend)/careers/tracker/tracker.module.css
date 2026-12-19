@@ -20,9 +20,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 2.125rem 0;
-  background: #eff4ff;
-  box-shadow: 0 0 0 100vmax #eff4ff;
+  padding: 2.375rem 0;
+  background: var(--navy);
+  box-shadow: 0 0 0 100vmax var(--navy);
   clip-path: inset(0 -100vmax);
 }
 .heading::after {
@@ -33,25 +33,22 @@
   background: url("/illustrations/tracker-skyline.svg") center / contain no-repeat;
 }
 .kicker {
-  display: flex;
-  align-items: center;
-  gap: .625rem;
-  color: #162578;
+  color: var(--color-yellow-500);
   font-size: .75rem;
   font-weight: 700;
-  letter-spacing: .15em;
+  letter-spacing: .08em;
   text-transform: uppercase;
 }
-.kicker::before { content: ""; width: 1.75rem; height: 4px; background: #ffca00; }
 .heading h1 {
-  margin-top: .875rem;
-  font-size: clamp(2rem, 4vw, 3.375rem);
-  color: var(--navy);
-  letter-spacing: -.045em;
-  line-height: 1.06;
+  margin-top: 1.125rem;
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  color: white;
+  letter-spacing: -.02em;
+  line-height: 1.08;
   font-weight: 700;
 }
-.heading p { margin-top: 1rem; color: #39496b; font-size: .97rem; }
+.heading h1 span { white-space: nowrap; }
+.heading p { margin-top: 1.125rem; max-width: 29rem; color: #e5e5f0cc; font-size: 1.125rem; }
 .tabs { display: flex; gap: 1.7rem; border-bottom: 1px solid var(--line); margin-top: 1rem; }
 .tabs button {
   position: relative; padding: .85rem .3rem; font-size: .95rem; min-width: 3rem; color: var(--muted); font-weight: 600;
@@ -114,6 +111,7 @@
 .logo[data-tone="1"] > span { background: #e3f2ee; color: #216355; }
 .logo[data-tone="2"] > span { background: #fbf0dd; color: #80502c; }
 .logo[data-tone="0"] > span { background: #f0eaf9; color: #63418d; }
+.logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: scale-down; background: white; padding: .35rem; }
 .types, .country { color: #424d63; }
 .statuses { display: flex; gap: .25rem .9rem; flex-wrap: wrap; }
 .status { display: inline-flex; align-items: center; gap: .42rem; font-size: .85rem; font-weight: 550; white-space: nowrap; }
@@ -147,9 +145,9 @@
   .company summary, .labels { grid-template-columns: 1rem minmax(0, 1.5fr) 1fr .65fr .85fr; gap: .7rem; }
 }
 @media (max-width: 47rem) {
-  .heading { display: block; padding: 1.5rem 0 .75rem; }
+  .heading { display: block; padding: 2rem 0 .75rem; }
   .heading::after { display: block; width: min(72%, 290px); margin: .375rem 0 0 auto; }
-  .heading h1 { font-size: clamp(1.6rem, 8.5vw, 2.375rem); margin-top: .625rem; }
+  .heading h1 { font-size: clamp(1.8rem, 9.2vw, 2.5rem); margin-top: .625rem; }
   .heading p { margin-top: .625rem; font-size: .95rem; }
   .page { width: calc(100% - 2rem); padding-top: 3.75rem; }
   .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; }
@@ -174,6 +172,16 @@
   .tabs button::after, .chevron, .apply svg { transition: transform 200ms cubic-bezier(.22,.75,.24,1); }
   .page :is(button, summary, a) { transition: color 160ms, background-color 160ms; }
   .apply:hover svg { transform: translate(2px, -2px); }
+  .company { transition: background-color 180ms; }
+  .company[open] .opportunity, .chips button, .empty {
+    animation: reveal 210ms ease-out backwards;
+  }
+  .company[open] .opportunity:nth-child(2) { animation-delay: 40ms; }
+  .company[open] .opportunity:nth-child(n+3) { animation-delay: 70ms; }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   @supports (interpolate-size: allow-keywords) {
     .company { interpolate-size: allow-keywords; }
     .company::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 240ms ease, opacity 180ms, content-visibility 240ms allow-discrete; }
