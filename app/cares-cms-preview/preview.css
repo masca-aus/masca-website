@@ -1,0 +1,399 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #272935;
+  font:
+    15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+main {
+  max-width: 1260px;
+  padding: 24px 5% 80px;
+  margin: auto;
+}
+header,
+header strong,
+nav,
+button,
+a,
+.heading,
+.actions,
+.search,
+span,
+footer,
+.hint,
+[role="status"] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0;
+  transition: 0.18s ease;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+header {
+  gap: 40px;
+  border-bottom: 1px solid #dddfe6;
+}
+header strong {
+  color: #070768;
+  font-size: 17px;
+  letter-spacing: -0.4px;
+}
+header a {
+  margin-left: auto;
+  font-size: 14px;
+}
+nav {
+  gap: 16px;
+}
+nav button {
+  padding: 15px 8px;
+  border-bottom: 3px solid transparent;
+  font-weight: 500;
+}
+nav button[aria-pressed="true"] {
+  border-color: #ffca00;
+  font-weight: 650;
+}
+button:hover,
+a:hover {
+  color: #101094;
+}
+.heading,
+footer {
+  justify-content: space-between;
+}
+.heading {
+  margin: 35px 0 23px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: 34px;
+  letter-spacing: -1.1px;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+p,
+.hint,
+span,
+.back {
+  color: #636676;
+}
+p {
+  margin-top: 5px;
+}
+.actions button,
+form button {
+  border-radius: 8px;
+  padding: 10px 16px;
+  border: 1px solid #d8dae1;
+  white-space: nowrap;
+  font-weight: 550;
+  font-size: 14px;
+}
+button.primary {
+  background: #060568;
+  color: white;
+  border-color: #060568;
+}
+.primary:hover {
+  background: #232293;
+}
+.metrics,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.metrics {
+  border-radius: 12px;
+  border: 1px solid #dbdde5;
+  overflow: hidden;
+}
+.metrics button {
+  display: block;
+  text-align: left;
+  padding: 15px 22px;
+  border-right: 1px solid #e0e1e6;
+}
+.metrics button:last-child {
+  border: none;
+}
+.metrics button:hover,
+.row:hover {
+  background: #f8f9fc;
+}
+.metrics button[aria-pressed="true"] {
+  background: #eff1ff;
+  color: #060568;
+}
+.metrics button[aria-pressed="true"] span {
+  color: inherit;
+}
+.metrics b {
+  font-size: 25px;
+}
+span,
+footer {
+  font-size: 14px;
+  font-weight: 500;
+}
+.hint {
+  font-size: 13px;
+  margin: 16px 0 26px;
+}
+.hint b,
+small {
+  background: #f1f2f7;
+  color: #454964;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.search {
+  padding: 0 16px;
+  background: #f5f6f8;
+  border-radius: 10px;
+  color: #636676;
+  margin: 16px 0 22px;
+}
+.search input {
+  background: transparent;
+  border: none;
+  font: inherit;
+  padding: 14px 4px;
+  width: 100%;
+}
+.grid {
+  gap: 16px;
+}
+.tile {
+  padding: 21px;
+  align-items: start;
+  flex-direction: column;
+  border: 1px solid #dfe1e8;
+  border-radius: 14px;
+  text-align: left;
+  gap: 4px;
+  min-width: 0;
+}
+.tile:hover {
+  box-shadow: 0 8px 22px #191b5710;
+  transform: translateY(-3px);
+  border-color: #abb3db;
+}
+.symbol {
+  padding: 12px;
+  border-radius: 13px;
+  background: #ffe8ef;
+  color: #b33259;
+  margin-bottom: 10px;
+}
+.tile:nth-child(2) .symbol {
+  background: #def5ec;
+  color: #17654f;
+}
+.tile:nth-child(3) .symbol {
+  background: #fff1cd;
+  color: #97560a;
+}
+.tile:nth-child(4) .symbol {
+  background: #e8e8ff;
+  color: #464193;
+}
+.tile p {
+  font-size: 14px;
+  margin: 0 0 22px;
+}
+footer {
+  width: 100%;
+  border-top: 1px solid #e3e4e9;
+  padding-top: 14px;
+  margin-top: auto;
+  font-weight: 600;
+  color: #161564;
+}
+.art {
+  width: 100%;
+}
+.art svg {
+  width: 100%;
+  height: 108px;
+}
+.row {
+  width: 100%;
+  padding: 18px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e6e7ee;
+}
+.row div {
+  margin-right: auto;
+}
+.row p {
+  font-size: 14px;
+}
+.row svg {
+  flex-shrink: 0;
+}
+.empty {
+  padding: 44px;
+  text-align: center;
+}
+dialog {
+  width: min(580px, 96%);
+  border: 0;
+  border-radius: 18px;
+  color: inherit;
+  padding: 0;
+}
+dialog::backdrop {
+  background: #10133066;
+}
+form {
+  padding: 25px;
+}
+form h2 {
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+form label {
+  font-size: 14px;
+  font-weight: 600;
+}
+form input,
+textarea {
+  display: block;
+  width: 100%;
+  line-height: 1.5;
+  font-family: inherit;
+  font-size: 16px;
+  padding: 10px;
+  border: 1px solid #cccfd9;
+  border-radius: 8px;
+  margin: 5px 0 16px;
+}
+fieldset,
+.sample {
+  border: 1px solid #e1e3e8;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 14px 0;
+}
+form footer {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 16px 0;
+  margin-top: 20px;
+  justify-content: end;
+  flex-wrap: wrap;
+}
+form footer button:first-child {
+  margin-right: auto;
+}
+.sample {
+  background: #f5f6fe;
+}
+details {
+  padding: 14px;
+  background: white;
+  border-radius: 10px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+  }
+  .heading {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 620px) {
+  nav {
+    gap: 14px;
+    overflow: auto;
+  }
+  nav button {
+    font-size: 13px;
+    white-space: nowrap;
+    padding: 12px 0;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metrics button {
+    padding: 10px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .heading {
+    margin: 20px 0;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .hint {
+    font-size: 12px;
+  }
+  form {
+    padding: 16px;
+  }
+  form button {
+    padding: 9px;
+  }
+  .tile {
+    padding: 16px;
+  }
+  header strong {
+    font-size: 15px;
+  }
+  header a {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a {
+    transition: none;
+  }
+  .tile:hover {
+    transform: none;
+  }
+}

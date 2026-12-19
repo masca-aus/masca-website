@@ -55,6 +55,8 @@ export default function PostcardPreview() {
   );
   useEffect(() => {
     if (new URLSearchParams(location.search).get("editor") === "communities") {
+      const code = new URLSearchParams(location.search).get("state");
+      select(Math.max(0, stateStamps.findIndex((stamp) => stamp.code === code)));
       enable(true);
       edit(true);
       flip(true);
