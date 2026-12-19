@@ -1,12 +1,12 @@
-import {Directory,DemoContacts,Wording} from "./Guides";
+import { Directory, DemoContacts, Wording } from "./Guides";
 import PostcardPreview from "./PostcardPreview";
 import type { Metadata } from "next";
 
 import Image from "next/image";
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import styles from "./care.module.css";
 import Button from "@/components/Button";
-import { getPublicCarePage } from "@/features/care/publicCarePage";
+import { getPublicCarePage, dialable } from "@/features/care/publicCarePage";
 import { getPublicCarePathways } from "@/features/care/publicCarePathways";
 import { pageMetadata } from "@/utils/seo";
 import CareHelplines from "./CareHelplines";
@@ -16,38 +16,97 @@ import StateCommunities from "./StateCommunities";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { metaDescription } = await getPublicCarePage();
-  return pageMetadata({ title: "Cares", description: metaDescription, path: "/care" });
+  return pageMetadata({
+    title: "Cares",
+    description: metaDescription,
+    path: "/care",
+  });
 }
 
 export default async function MascaCaresPage() {
-  const [pathways, page] = await Promise.all([getPublicCarePathways(), getPublicCarePage()]);
+  const [pathways, page] = await Promise.all([
+    getPublicCarePathways(),
+    getPublicCarePage(),
+  ]);
   const { hero, closing } = page;
+  const preview = process.env.VERCEL_ENV === "preview";
+  const urgent = page.helplines.filter((line) => line.urgent);
+  const contacts = (
+    <>
+      <CareHelplines
+        intro={page.helplinesIntro}
+        helplines={page.helplines}
+        offlineCard={page.offlineCard}
+      />
+      {preview && <DemoContacts />}
+    </>
+  );
 
   return (
     <main id="main" className={styles.page}>
       <section className={styles.hero}>
         <div className={`container ${styles.lead}`}>
           <div>
-            <span className="eyebrow text-yellow-500">{hero.eyebrow}</span>
+            <span className="eyebrow text-yellow-500">
+              {preview ? "MASCA Cares" : hero.eyebrow}
+            </span>
             <h1>
-              {process.env.VERCEL_ENV==="preview"?<Wording id="s0" field="title">{hero.heading}</Wording>:hero.heading}{" "}
-              <span className="font-accent font-normal text-yellow-500">{hero.headingHighlight}</span>
+              {preview ? (
+                <Wording id="s0" field="title">
+                  {hero.heading}
+                </Wording>
+              ) : (
+                hero.heading
+              )}{" "}
+              <span className="font-accent font-normal text-yellow-500">
+                {hero.headingHighlight}
+              </span>
             </h1>
-            <p>{process.env.VERCEL_ENV==="preview"?<Wording id="s0" field="description">{hero.intro}</Wording>:hero.intro}</p>
+            <p>
+              {preview ? (
+                <Wording id="s0" field="description">
+                  Find support, explore student guides and meet other Malaysians
+                  in Australia.
+                </Wording>
+              ) : (
+                hero.intro
+              )}
+            </p>
             <div className="flex flex-wrap gap-3">
-              {pathways.length > 0 && <FindNextStepButton label={hero.primaryButtonLabel} />}
-              <Button href={hero.secondaryButtonUrl} variant="outlineLight">
-                {hero.secondaryButtonLabel}
+              {(preview || pathways.length > 0) && (
+                <FindNextStepButton
+                  label={
+                    preview ? "Explore resources" : hero.primaryButtonLabel
+                  }
+                />
+              )}
+              <Button
+                href={preview ? "#helplines" : hero.secondaryButtonUrl}
+                variant="outlineLight"
+              >
+                {preview ? "View helplines" : hero.secondaryButtonLabel}
               </Button>
             </div>
           </div>
           <div className={styles.art} aria-hidden="true">
             <div>
               {[1, 2, 6].map((id) => (
-                <Image key={id} src={`/casts/Group%20${id}.svg`} alt="" width={165} height={236} unoptimized />
+                <Image
+                  key={id}
+                  src={`/casts/Group%20${id}.svg`}
+                  alt=""
+                  width={165}
+                  height={236}
+                  unoptimized
+                />
               ))}
             </div>
-            <svg viewBox="0 0 430 330" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              viewBox="0 0 430 330"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path
                 stroke="white"
                 strokeWidth="4"
@@ -62,21 +121,67 @@ export default async function MascaCaresPage() {
         </div>
       </section>
 
-      <CareHelplines intro={page.helplinesIntro} helplines={page.helplines} offlineCard={page.offlineCard} />{process.env.VERCEL_ENV==="preview"&&<DemoContacts/>}
+      {preview
+        ? urgent.length > 0 && (
+            <div className={styles.urgent}>
+              {urgent.map((line) => (
+                <a key={line.id} href={`tel:${dialable(line.phone)}`}>
+                  <Phone size={16} aria-hidden />
+                  {line.category || line.name} · Call {line.phone}
+                </a>
+              ))}
+            </div>
+          )
+        : contacts}
 
-      {process.env.VERCEL_ENV==="preview"?<Directory intro={page.pathwaysIntro}/>: <CarePathways intro={page.pathwaysIntro} pathways={pathways} />}
+      {preview ? (
+        <Directory intro={page.pathwaysIntro} />
+      ) : (
+        <CarePathways intro={page.pathwaysIntro} pathways={pathways} />
+      )}
 
-      {process.env.VERCEL_ENV === "preview" ? <PostcardPreview /> : <StateCommunities intro={page.statesIntro} />}
+      {preview ? (
+        <PostcardPreview />
+      ) : (
+        <StateCommunities intro={page.statesIntro} />
+      )}
 
-      {/* Shares the state section's background, so it only needs bottom spacing. */}
-      <section id="quick-support" aria-labelledby="quick-support-heading" className="bg-blue-50">
+      {preview && (
+        <div id="helplines" className={styles.contacts}>
+          {contacts}
+        </div>
+      )}
+      <section
+        id="quick-support"
+        aria-labelledby="quick-support-heading"
+        className="bg-blue-50"
+      >
         <div className="container pb-14">
           <div className="rounded-2xl bg-blue-600 px-6 py-10 text-center">
-            <span className="eyebrow text-yellow-500">{closing.eyebrow}</span>
-            <h2 id="quick-support-heading" className="mx-auto mt-4 max-w-3xl text-white">
-              {process.env.VERCEL_ENV==="preview"?<Wording id="s4" field="title">{closing.heading}</Wording>:closing.heading}
+            {!preview && (
+              <span className="eyebrow text-yellow-500">{closing.eyebrow}</span>
+            )}
+            <h2
+              id="quick-support-heading"
+              className="mx-auto mt-4 max-w-3xl text-white"
+            >
+              {preview ? (
+                <Wording id="s4" field="title">
+                  Need more help?
+                </Wording>
+              ) : (
+                closing.heading
+              )}
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-blue-100">{process.env.VERCEL_ENV==="preview"?<Wording id="s4" field="description">{closing.text}</Wording>:closing.text}</p>
+            <p className="mx-auto mt-5 max-w-2xl text-blue-100">
+              {preview ? (
+                <Wording id="s4" field="description">
+                  {closing.text}
+                </Wording>
+              ) : (
+                closing.text
+              )}
+            </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-5">
               <a
                 className="inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4"
@@ -85,9 +190,11 @@ export default async function MascaCaresPage() {
                 <Mail size={18} aria-hidden />
                 cares@masca.org.au
               </a>
-              <Button href={closing.buttonUrl} variant="accent">
-                {closing.buttonLabel} <span aria-hidden>&rarr;</span>
-              </Button>
+              {!preview && (
+                <Button href={closing.buttonUrl} variant="accent">
+                  {closing.buttonLabel} <span aria-hidden>&rarr;</span>
+                </Button>
+              )}
             </div>
           </div>
         </div>

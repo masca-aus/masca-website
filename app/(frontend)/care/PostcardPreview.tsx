@@ -1,11 +1,12 @@
 "use client";
-import Link from "next/link"
-import { ArrowUpRight, RotateCw, TramFront } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, X, RotateCw, TramFront } from "lucide-react";
 import { useState, useEffect, useRef, type CSSProperties } from "react";
 import { stateStamps, WhatsAppIcon, LandmarkArt } from "./StateCommunities";
 import { Wording } from "./Guides";
 import { scenes } from "./PostcardScenes";
 import "./postcard-preview.css";
+import styles from "./care.module.css";
 const notes = [
   "Coming on your own? Try asking in the group chat, “Is anyone going to the next event?”",
   "New to Brisbane? Say hello in the group chat and ask who else is settling in this week.",
@@ -41,6 +42,7 @@ export default function PostcardPreview() {
   const [editing, edit] = useState(false);
   const [sandbox, enable] = useState(false);
   const [back, flip] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   const card = useRef<HTMLButtonElement>(null);
   const s = drafts[index];
   function update(key: "note" | "instagramUrl" | "whatsappUrl", value: string) {
@@ -110,6 +112,102 @@ export default function PostcardPreview() {
     observer.observe(card.current);
     return () => observer.disconnect();
   }, [index, back]);
+  if (!editing)
+    return (
+      <section
+        id="communities"
+        className={styles.communities}
+        aria-labelledby="community-title"
+      >
+        <div className={`container ${styles.section}`}>
+          <h2 id="community-title">
+            <Wording id="s3" field="title">
+              Find your people
+            </Wording>
+          </h2>
+          <p>
+            <Wording id="s3" field="description">
+              Choose your state or territory to connect with Malaysian students
+              nearby.
+            </Wording>
+          </p>
+          {sandbox && (
+            <button
+              className="underline"
+              onClick={() => {
+                edit(true);
+                flip(true);
+              }}
+            >
+              Return to editor
+            </button>
+          )}
+          <div className={styles.stamps}>
+            {drafts.map((d, i) => (
+              <button
+                type="button"
+                key={d.code}
+                aria-haspopup="dialog"
+                aria-label={d.name + " · " + d.city}
+                style={{ "--ink": d.colour } as CSSProperties}
+                onClick={() => {
+                  select(i);
+                  dialog.current?.showModal();
+                }}
+              >
+                {scenes[i]}
+                <span>
+                  <strong>{d.code}</strong>
+                  {d.city}
+                </span>
+              </button>
+            ))}
+          </div>
+          <dialog
+            ref={dialog}
+            className={styles.post}
+            aria-labelledby="post-title"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) dialog.current?.close();
+            }}
+          >
+            <div>
+              <button
+                aria-label="Close postcard"
+                onClick={() => dialog.current?.close()}
+              >
+                <X size={20} />
+              </button>
+              {scenes[index]}
+              <h3 id="post-title">
+                {s.name} · {s.city}
+              </h3>
+              <p>{s.note}</p>
+              <div>
+                {s.instagramUrl && (
+                  <a
+                    href={s.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Instagram <ArrowUpRight size={16} />
+                  </a>
+                )}
+                {s.whatsappUrl && (
+                  <a
+                    href={s.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <WhatsAppIcon /> WhatsApp <ArrowUpRight size={16} />
+                  </a>
+                )}
+              </div>
+            </div>
+          </dialog>
+        </div>
+      </section>
+    );
   return (
     <section
       id="communities"
@@ -117,30 +215,15 @@ export default function PostcardPreview() {
       className="care-postcards bg-blue-50"
     >
       <div className="board">
-        <section className={editing ? "editor" : ""}>
-          {editing ? (
-            <>
-              <Link prefetch={false} href="/admin/collections/care-pathways?resource=communities">← Communities</Link>
-              <h2>Community postcards</h2>
-              <p>Changes apply to this browser only.</p>
-            </>
-          ) : (
-            <>
-              <small>STATE COMMUNITIES</small>
-              <h2>
-                <Wording id="s3" field="title">
-                  A little piece <br />
-                  of <i>home.</i>
-                </Wording>
-              </h2>
-              <p>
-                <Wording id="s3" field="description">
-                  Choose your state or territory to meet other Malaysian
-                  students nearby.
-                </Wording>
-              </p>
-            </>
-          )}
+        <section className="editor">
+          <Link
+            prefetch={false}
+            href="/admin/collections/care-pathways?resource=communities"
+          >
+            ← Communities
+          </Link>
+          <h2>Community postcards</h2>
+          <p>Changes apply to this browser only.</p>
           <div className="picker">
             {drafts.map((d, i) => (
               <button
@@ -151,7 +234,7 @@ export default function PostcardPreview() {
                 aria-pressed={index === i}
                 onClick={() => {
                   select(i);
-                  flip(editing);
+                  flip(true);
                 }}
               >
                 <span style={{ color: d.colour }}>
@@ -165,104 +248,63 @@ export default function PostcardPreview() {
             <h3 aria-live="polite">
               {s.name} · {s.city}
             </h3>
-            {editing ? (
-              <>
-                <label>
-                  Welcome note · {s.note.length}/110
-                  <textarea
-                    rows={4}
-                    maxLength={110}
-                    value={s.note}
-                    onFocus={() => flip(true)}
-                    onChange={(e) => update("note", e.target.value)}
-                  />
-                </label>
-                <label>
-                  Instagram
-                  <input
-                    type="url"
-                    value={s.instagramUrl}
-                    onChange={(e) =>
-                      update("instagramUrl", e.target.value.trim())
-                    }
-                  />
-                </label>
-                <label>
-                  WhatsApp group
-                  <input
-                    type="url"
-                    value={s.whatsappUrl}
-                    onChange={(e) =>
-                      update("whatsappUrl", e.target.value.trim())
-                    }
-                  />
-                </label>
-                {!valid && (
-                  <p role="alert">
-                    Each community needs a note and at least one valid Instagram
-                    or WhatsApp group link.
-                  </p>
-                )}
-                <button
-                  disabled={!valid}
-                  onClick={() => {
-                    try {
-                      localStorage.setItem(
-                        "cares-cards",
-                        JSON.stringify(
-                          drafts.map(({ note, instagramUrl, whatsappUrl }) => ({
-                            note,
-                            instagramUrl,
-                            whatsappUrl,
-                          })),
-                        ),
-                      );
-                    } catch {
-                      alert("Could not save changes.");
-                      return;
-                    }
-                    edit(false);
-                    flip(false);
-                  }}
-                >
-                  Preview on page
-                </button>
-              </>
-            ) : (
-              <>
-                <div className="links">
-                  {s.instagramUrl && (
-                    <a
-                      href={s.instagramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Instagram <ArrowUpRight size={15} />
-                    </a>
-                  )}
-                  {s.whatsappUrl && (
-                    <a
-                      href={s.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <WhatsAppIcon />
-                      WhatsApp <ArrowUpRight size={15} />
-                    </a>
-                  )}
-                </div>
-                {sandbox && (
-                  <button
-                    onClick={() => {
-                      edit(true);
-                      flip(true);
-                    }}
-                  >
-                    Return to editor
-                  </button>
-                )}
-              </>
+
+            <label>
+              Welcome note · {s.note.length}/110
+              <textarea
+                rows={4}
+                maxLength={110}
+                value={s.note}
+                onFocus={() => flip(true)}
+                onChange={(e) => update("note", e.target.value)}
+              />
+            </label>
+            <label>
+              Instagram
+              <input
+                type="url"
+                value={s.instagramUrl}
+                onChange={(e) => update("instagramUrl", e.target.value.trim())}
+              />
+            </label>
+            <label>
+              WhatsApp group
+              <input
+                type="url"
+                value={s.whatsappUrl}
+                onChange={(e) => update("whatsappUrl", e.target.value.trim())}
+              />
+            </label>
+            {!valid && (
+              <p role="alert">
+                Each community needs a note and at least one valid Instagram or
+                WhatsApp group link.
+              </p>
             )}
+            <button
+              disabled={!valid}
+              onClick={() => {
+                try {
+                  localStorage.setItem(
+                    "cares-cards",
+                    JSON.stringify(
+                      drafts.map(({ note, instagramUrl, whatsappUrl }) => ({
+                        note,
+                        instagramUrl,
+                        whatsappUrl,
+                      })),
+                    ),
+                  );
+                } catch {
+                  alert("Could not save changes.");
+                  return;
+                }
+                edit(false);
+                flip(false);
+              }}
+            >
+              Preview on page
+            </button>
           </div>
         </section>
         <figure style={{ "--ink": s.colour } as CSSProperties}>

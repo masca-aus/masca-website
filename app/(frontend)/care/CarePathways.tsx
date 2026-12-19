@@ -34,16 +34,20 @@ const icons: Record<CarePathwayIcon, LucideIcon> = {
 
 export default function CarePathways({
   intro,
-  pathways, tools,
+  pathways,
+  tools,
 }: {
   intro: PublicCarePage["pathwaysIntro"];
-  pathways: PublicCarePathway[]; tools?: React.ReactNode;
+  pathways: PublicCarePathway[];
+  tools?: React.ReactNode;
 }) {
   const [active, setActive] = useState<number | null>(null);
 
   useEffect(() => {
     function restore() {
-      const current = pathways.find((item) => location.hash === "#path-" + item.slug);
+      const current = pathways.find(
+        (item) => location.hash === "#path-" + item.slug,
+      );
       setActive(current?.id ?? null);
     }
     restore();
@@ -52,12 +56,20 @@ export default function CarePathways({
   }, [pathways]);
 
   if (!pathways.length) return null;
-  const columns = pathways.length === 5 || pathways.length === 6 ? 3 : Math.min(4, pathways.length);
+  const columns =
+    pathways.length === 5 || pathways.length === 6
+      ? 3
+      : Math.min(4, pathways.length);
   return (
-    <section id="choose-a-path" aria-labelledby="choose-a-path-heading" className={`container ${styles.section}`}>
-      <span className={styles.label}>{intro.eyebrow}</span>
+    <section
+      id="choose-a-path"
+      aria-labelledby="choose-a-path-heading"
+      className={`container ${styles.section}`}
+    >
+      {!tools && <span className={styles.label}>{intro.eyebrow}</span>}
       <h2 id="choose-a-path-heading">{intro.heading}</h2>
-      <p>{intro.intro}</p>{tools}
+      {intro.intro && <p>{intro.intro}</p>}
+      {tools}
       <div className={styles.grid} data-columns={columns}>
         {pathways.map((path) => {
           const Icon = icons[path.icon];
@@ -78,22 +90,39 @@ export default function CarePathways({
                     requestAnimationFrame(() => {
                       // Folding a taller panel above can move the new selection off screen.
                       if (button.getBoundingClientRect().top < 80)
-                        button.scrollIntoView({ block: "start", behavior: "instant" });
+                        button.scrollIntoView({
+                          block: "start",
+                          behavior: "instant",
+                        });
                     });
                   setActive(open ? null : path.id);
-                  history.replaceState(history.state, "", open ? "#choose-a-path" : "#" + id);
+                  history.replaceState(
+                    history.state,
+                    "",
+                    open ? "#choose-a-path" : "#" + id,
+                  );
                 }}
               >
                 <span className={styles.symbol} data-icon={path.icon}>
                   <Icon size={23} aria-hidden />
                 </span>
                 <span className={styles.title}>
-                  {path.header.trim() && <span className={styles.label}>{path.header}</span>}
+                  {path.header.trim() && (
+                    <span className={styles.label}>{path.header}</span>
+                  )}
                   <strong>{path.title}</strong>
                 </span>
-                <span className={styles.description}>{path.shortDescription}</span>
+                <span className={styles.description}>
+                  {path.shortDescription}
+                </span>
                 <span className={styles.count}>
-                  {count ? `${count} ${count === 1 ? "topic" : "topics"}` : "Get in touch"}
+                  {tools
+                    ? open
+                      ? "Hide topics"
+                      : "Explore"
+                    : count
+                      ? `${count} ${count === 1 ? "topic" : "topics"}`
+                      : "Get in touch"}
                 </span>
                 <ChevronDown className={styles.chevron} size={19} aria-hidden />
               </button>
@@ -107,10 +136,19 @@ export default function CarePathways({
                 >
                   {count ? (
                     path.children.map((item) => (
-                      <Link href={tools?"/care/guides/"+item.slug:carePathwayHref(path, item)} key={item.id}>
+                      <Link
+                        href={
+                          tools
+                            ? "/care/guides/" + item.slug
+                            : carePathwayHref(path, item)
+                        }
+                        key={item.id}
+                      >
                         <strong>{item.title}</strong>
                         <ArrowRight size={18} aria-hidden />
-                        {item.shortDescription && <span>{item.shortDescription}</span>}
+                        {item.shortDescription && (
+                          <span>{item.shortDescription}</span>
+                        )}
                       </Link>
                     ))
                   ) : (

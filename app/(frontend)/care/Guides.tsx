@@ -7,7 +7,6 @@ import {
   ChevronDown,
   Search,
   ArrowUp,
-  PenLine,
 } from "lucide-react";
 import {
   useLibrary,
@@ -23,10 +22,23 @@ import type { PublicCarePage } from "@/features/care/publicCarePage";
 import type { PublicCarePathway } from "@/features/care/publicCarePathways";
 import CarePathways from "./CarePathways";
 import "./guides.css";
-const cms = "/admin/collections/care-pathways";
-function SearchBox({ articles }: { articles: Entry[] }) {
+
+function SearchBox({ data }: { data: Entry[] }) {
   const [q, set] = useState("");
-  const hits = articles.filter((a) => match(a, q));
+  const query = q.trim().toLowerCase();
+  const parents = new Map(data.map((e) => [e.id, e]));
+  const hits = data.filter((a) => {
+    if (!query || a.kind !== "Article") return false;
+    const topic = parents.get(a.parent || "");
+    return (
+      match(a, query) ||
+      topic?.title.toLowerCase().includes(query) ||
+      parents
+        .get(topic?.parent || "")
+        ?.title.toLowerCase()
+        .includes(query)
+    );
+  });
   return (
     <div className="guide-search">
       <label>
@@ -34,7 +46,7 @@ function SearchBox({ articles }: { articles: Entry[] }) {
         <input
           type="search"
           aria-label="Search guides"
-          placeholder="Search guides"
+          placeholder="Search for a topic or question"
           value={q}
           onChange={(e) => set(e.target.value)}
           onKeyDown={(e) => {
@@ -80,7 +92,7 @@ export function Directory({
       title: e.title,
       id: rows.indexOf(e) + 1,
       icon: sample?.icon || "compass",
-      header: sample?.header || "",
+      header: "",
       slug:
         e.kind === "Category"
           ? slug(sample?.title || e.id)
@@ -99,14 +111,11 @@ export function Directory({
       intro={
         section?.updated
           ? { ...intro, heading: section.title, intro: section.description }
-          : intro
+          : { ...intro, heading: "What do you need help with?", intro: "" }
       }
       tools={
         <div className="directory-tools">
-          <SearchBox articles={articles} />
-          <a href={cms}>
-            <PenLine size={15} /> CMS preview
-          </a>
+          <SearchBox data={data} />
         </div>
       }
     />
@@ -146,19 +155,6 @@ export function Reader({ id }: { id: string }) {
           <ArrowLeft size={16} />
           All Cares resources
         </Link>
-        <a
-          href={
-            cms +
-            "?resource=" +
-            category.id +
-            "/" +
-            topic.id +
-            (item.kind === "Article" ? "/" + id : "")
-          }
-        >
-          <PenLine size={15} />{" "}
-          {item.kind === "Article" ? "Edit article" : "Manage topic"}
-        </a>
       </div>
       <button
         className="guide-toggle"
@@ -169,7 +165,7 @@ export function Reader({ id }: { id: string }) {
       </button>
       <div className="guide-columns">
         <aside data-open={menu}>
-          <SearchBox articles={articles} />
+          <SearchBox data={data} />
           {data
             .filter((e) => e.kind === "Category")
             .map((c) => (
@@ -229,15 +225,7 @@ export function Reader({ id }: { id: string }) {
             / <a href={path(topic.id)}>{topic.title}</a>
           </nav>
           <h1>{item.title}</h1>
-          <small>
-            MASCA Cares · Preview guide
-            {item.updated
-              ? " · Updated " +
-                new Date(item.updated).toLocaleDateString("en-AU", {
-                  dateStyle: "medium",
-                })
-              : ""}
-          </small>
+          <small>Preview guide</small>
           {item.kind === "Article" ? (
             <div
               className="guide-copy"
