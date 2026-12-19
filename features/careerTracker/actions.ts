@@ -6,7 +6,7 @@ import config from "@payload-config";
 import { z } from "zod";
 import type { PoolClient } from "pg";
 import { mayManage, type ApprovedAccount } from "../access/workspacePolicy";
-import { companyInput, roleInput } from "./model";
+import { companyInput, roleInput, statuses } from "./model";
 import { prepareCompanyLogo } from "./prepareCompanyLogo";
 import { trackerDB } from "./store";
 
@@ -65,6 +65,22 @@ async function saveProgram(db: PoolClient, form: FormData, id: string, revision:
   return result.rowCount ? "" : stale;
 }
 
+async function quickUpdate(db: PoolClient, form: FormData, id: string, revision: number) {
+  const companyId = form.get("companyId");
+  if (!id || !z.uuid().safeParse(companyId).success) return "Invalid opportunity.";
+  const draft = form.get("kind") === "unpublish";
+  const status = z.enum(statuses).or(z.literal("")).safeParse(form.get("status"));
+  if (!draft && !status.success) return "Invalid application status.";
+  const result = await db.query(
+    `UPDATE career_tracker_preview.opportunities
+     SET data = data || $1::jsonb, published = CASE WHEN $2 THEN false ELSE published END,
+         revision = revision + 1
+     WHERE id = $3 AND company_id = $4 AND revision = $5 AND (NOT published OR $6)`,
+    [draft ? { published: false } : { status: status.data }, draft, id, companyId, revision, draft || !!status.data],
+  );
+  return result.rowCount ? "" : stale;
+}
+
 export async function saveTrackerRecord(form: FormData): Promise<string> {
   const payload = await getPayload({ config });
   const { user } = await payload.auth({ headers: await headers() });
@@ -73,13 +89,15 @@ export async function saveTrackerRecord(form: FormData): Promise<string> {
   const revision = Number(form.get("revision"));
   if (id && (!z.uuid().safeParse(id).success || !Number.isInteger(revision))) return "Invalid record.";
   const kind = form.get("kind");
-  if (kind !== "company" && kind !== "role") return "Invalid record.";
+  const quick = kind === "status" || kind === "unpublish";
+  if (!quick && kind !== "company" && kind !== "role") return "Invalid record.";
   const db = await trackerDB().connect();
   try {
     await db.query("BEGIN");
     // Create both records in this transaction so a rejected program leaves no orphan company.
     const inlineCompany = kind === "role" && !id && form.get("newCompany") === "true";
-    const error = kind === "company" || inlineCompany
+    const error = quick ? await quickUpdate(db, form, id, revision)
+      : kind === "company" || inlineCompany
       ? await saveCompany(db, form, id, revision)
       : await saveProgram(db, form, id, revision);
     if (error) {

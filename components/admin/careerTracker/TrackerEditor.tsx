@@ -1,12 +1,16 @@
 "use client";
 
 import { Fragment, useId, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Building2, ChevronDown, Copy, Pencil, Plus, Search } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Copy, FileText, Pencil, Plus, Search, X } from "lucide-react";
 import { autoUpdate, flip, offset, shift, useFloating } from "@floating-ui/react-dom";
-import { applicationHref, countries, deadlineLabel, industries, programs, type Group, type Role } from "@/features/careerTracker/model";
+import { applicationHref, countries, deadlineLabel, industries, programs, statuses, type Group, type Role } from "@/features/careerTracker/model";
 import { ChoiceSelect } from "@/components/forms/ChoiceSelect";
 import { SectionToolbar } from "../SectionToolbar";
 import { TrackerRecordForm, type TrackerSelection } from "./TrackerRecordForm";
+import { useRouter } from "next/navigation";
+import { saveTrackerRecord } from "@/features/careerTracker/actions";
+import { initials } from "@/app/(frontend)/careers/CompanyMark";
+import { TrackerMenu } from "./TrackerMenu";
 import "./editor.css";
 
 function DisciplineSummary({ values }: { values: string[] }) {
@@ -32,54 +36,133 @@ function DisciplineSummary({ values }: { values: string[] }) {
   );
 }
 
-function OpportunityList({ company, canEdit, open }: {
+type QuickChange = { role: Role; status: Role["status"] | "unpublish" };
+
+function CompanyIcon({ company }: { company: Group }) {
+  const [failed, setFailed] = useState(false);
+  const tone = Array.from(company.name).reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 5;
+  return (
+    <span className="tracker-editor__companyIcon" data-tone={tone} aria-hidden>
+      {company.logoUrl && !failed ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={company.logoUrl} alt="" loading="lazy" onError={() => setFailed(true)} />
+      ) : initials(company.name) || company.name.slice(0, 1)}
+    </span>
+  );
+}
+
+function OpportunityList({ company, canEdit, open, change, busy }: {
   company: Group;
   canEdit: boolean;
   open: (record: TrackerSelection) => void;
+  change: (update: QuickChange) => void;
+  busy: boolean;
 }) {
   return (
     <div className="tracker-editor__companyBody">
       <p className="tracker-editor__mobileIndustries">{company.industries.join(", ")}</p>
-      <div className="tracker-editor__companyToolbar">
-        <h2>{company.roles.length} {company.roles.length === 1 ? "opportunity" : "opportunities"}</h2>
-        {canEdit && <div className="tracker-editor__actions">
-          <button className="tracker-editor__button" type="button" onClick={() => open({ kind: "company", group: company })}>Edit company</button>
-          <button className="tracker-editor__button tracker-editor__button--filled" type="button" onClick={() => open({ kind: "role", group: company })}><Plus size={16} aria-hidden />Add opportunity</button>
-        </div>}
-      </div>
       {!company.roles.length ? <p className="tracker-editor__empty">No opportunities yet.</p> : (
-        <ul className="tracker-editor__entries" aria-label={`Opportunities at ${company.name}`}>
-          {company.roles.map((role) => (
-            <li key={role.id}>
-              <div className="tracker-editor__entryInfo">
-                <h3>{role.title}</h3>
-                <p>{[role.program, role.country, role.state].filter(Boolean).join(" · ")}</p>
-                <DisciplineSummary values={role.disciplines} />
-              </div>
-              <dl>
-                <div><dt>Applications</dt><dd><span className="tracker-editor__badge" data-state={role.status}>{role.status || "Unspecified"}</span></dd></div>
-                <div><dt>Deadline</dt><dd>{deadlineLabel(role.deadline)}</dd></div>
-                <div><dt>Visibility</dt><dd><span className="tracker-editor__badge" data-state={role.published ? "Published" : "Draft"}>{role.published ? "Published" : "Draft"}</span></dd></div>
-              </dl>
-              <div className="tracker-editor__rowActions">
-                {applicationHref(role.link) && <a href={applicationHref(role.link)} target="_blank" rel="noreferrer"
-                  aria-label={`Application link for ${role.title}`} title="Open application link"><ArrowUpRight size={17} aria-hidden /></a>}
-                {canEdit && <>
-                  <button type="button" aria-label={`Duplicate ${role.title}`} title="Duplicate for a new intake"
-                    onClick={() => open({ kind: "role", group: company, copy: role })}><Copy size={15} aria-hidden /></button>
-                  <button type="button" aria-label={`Edit ${role.title}`} title="Edit opportunity"
-                    onClick={() => open({ kind: "role", group: company, role })}><Pencil size={15} aria-hidden /> Edit</button>
-                </>}
-              </div>
-            </li>
-          ))}
-        </ul>
+        <>
+          <div className="tracker-editor__entryHeader" aria-hidden="true">
+            <span>Program</span><div><span>Applications</span><span>Deadline</span><span>Visibility</span></div>
+          </div>
+          <ul className="tracker-editor__entries" aria-label={`Opportunities at ${company.name}`}>
+            {company.roles.map((role) => {
+              const href = applicationHref(role.link);
+              return (
+                <li key={role.id}>
+                  <div className="tracker-editor__entryInfo">
+                    <h3>{role.title}</h3>
+                    <p>{[role.program, company.countries.length > 1 && role.country, role.state].filter(Boolean).join(" · ")}</p>
+                    <DisciplineSummary values={role.disciplines} />
+                  </div>
+                  <dl>
+                    <div><dt>Applications</dt><dd>
+                      {canEdit ? (
+                        <TrackerMenu label={`Applications for ${role.title}: ${role.status || "Unspecified"}`} status={role.status} disabled={busy}>
+                          {statuses.map((status) => (
+                            <button type="button" key={status} aria-pressed={role.status === status}
+                              onClick={() => { if (role.status !== status) change({ role, status }); }}>
+                              <span data-state={status} className="tracker-editor__dot" />{status}
+                              {role.status === status && <Check size={15} aria-hidden />}
+                            </button>
+                          ))}
+                        </TrackerMenu>
+                      ) : <span className="tracker-editor__badge" data-state={role.status}>{role.status || "Unspecified"}</span>}
+                    </dd></div>
+                    <div><dt>Deadline</dt><dd>{deadlineLabel(role.deadline)}</dd></div>
+                    <div><dt>Visibility</dt><dd><span className="tracker-editor__badge" data-state={role.published ? "Published" : "Draft"}>{role.published ? "Published" : "Draft"}</span></dd></div>
+                  </dl>
+                  <div className="tracker-editor__rowActions">
+                    {canEdit && <button className="tracker-editor__edit" type="button" aria-label={`Edit ${role.title}`}
+                      onClick={() => open({ kind: "role", group: company, role })}><Pencil size={14} aria-hidden />Edit</button>}
+                    {canEdit ? (
+                      <TrackerMenu label={`More actions for ${role.title}`} disabled={busy}>
+                        {href && <a href={href} target="_blank" rel="noreferrer"><ArrowUpRight size={16} aria-hidden />View application link</a>}
+                        <button type="button" aria-label={`Duplicate ${role.title}`}
+                          onClick={() => open({ kind: "role", group: company, copy: role })}><Copy size={15} aria-hidden />Duplicate</button>
+                        {role.status !== "Closed" && <button type="button" onClick={() => change({ role, status: "Closed" })}>
+                          <X size={16} aria-hidden />Close applications</button>}
+                        {role.published && <button type="button" onClick={() => change({ role, status: "unpublish" })}>
+                          <FileText size={15} aria-hidden />Move to draft…</button>}
+                      </TrackerMenu>
+                    ) : href && <a href={href} target="_blank" rel="noreferrer" aria-label={`Application link for ${role.title}`}><ArrowUpRight size={17} /></a>}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       )}
+      {canEdit && <button type="button" className="tracker-editor__addHere" aria-label="Add opportunity"
+        onClick={() => open({ kind: "role", group: company })}><Plus size={16} aria-hidden />Add opportunity for {company.name}</button>}
     </div>
   );
 }
 
 export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: boolean }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [feedback, setFeedback] = useState<{ text: string; undo?: QuickChange }>();
+  const [confirmDraft, setConfirmDraft] = useState<Role>();
+  const dialog = useRef<HTMLDialogElement>(null);
+  async function applyChange({ role, status }: QuickChange, undo = false) {
+    if (busy) return;
+    setBusy(true);
+    setFeedback(undefined);
+    const form = new FormData();
+    const draft = status === "unpublish";
+    form.set("kind", draft ? "unpublish" : "status");
+    form.set("id", role.id);
+    form.set("companyId", role.companyId);
+    form.set("revision", String(role.revision));
+    form.set("status", status);
+    try {
+      const error = await saveTrackerRecord(form);
+      if (error) {
+        setFeedback({ text: error });
+        router.refresh();
+        return;
+      }
+      router.refresh();
+      const effect = !role.published ? "This draft is still private."
+        : status === "Closed" ? "The Apply link is hidden." : "Students can apply.";
+      setFeedback({
+        text: draft ? "Moved to draft. Hidden from students."
+          : undo ? "Previous application status restored." : `Applications now ${status.toLowerCase()}. ${effect}`,
+        undo: draft || undo ? undefined : { role: { ...role, revision: role.revision + 1 }, status: role.status },
+      });
+    } catch {
+      setFeedback({ text: "Could not confirm the update. Refresh before retrying." });
+    } finally {
+      setBusy(false);
+    }
+  }
+  function change(update: QuickChange) {
+    if (update.status !== "unpublish") return void applyChange(update);
+    setConfirmDraft(update.role);
+    dialog.current?.showModal();
+  }
   const [selection, select] = useState<TrackerSelection | null>(null);
   const [query, setQuery] = useState("");
   const [industry, setIndustry] = useState("");
@@ -108,8 +191,8 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
   const metrics = [
     { name: "Companies", count: groups.length },
     { name: "Published", count: published.length },
-    ...["Open", "Rolling", "Closed"].map((name) => ({ name, count: published.filter((role) => role.status === name).length })),
     { name: "Drafts", count: opportunities.length - published.length },
+    ...["Open", "Rolling", "Closed"].map((name) => ({ name, count: published.filter((role) => role.status === name).length })),
   ];
   const term = query.trim().toLowerCase();
   const matches = (text: string) => text.toLowerCase().includes(term);
@@ -124,7 +207,7 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
     if (!roles.length && (group.roles.length || program || scope !== "Companies" ||
       (country && !group.countries.some((value) => value === country)) ||
       (!companyMatch && !group.countries.some(matches)))) return [];
-    return [{ ...group, roles }];
+    return [{ ...group, roles, hasPublicListing: group.roles.some((role) => role.published) }];
   });
   const currentPage = Math.min(page, Math.max(1, Math.ceil(companies.length / limit)));
   const start = (currentPage - 1) * limit;
@@ -149,6 +232,7 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
     while (container && !/(auto|scroll)/.test(getComputedStyle(container).overflowY)) container = container.parentElement;
     const scroller = container ?? document.scrollingElement ?? document.documentElement;
     returnPoint.current = { top: scroller.scrollTop, left: scroller.scrollLeft, container: scroller, trigger: record.group ? `toggle-${record.group.id}` : "" };
+    setFeedback(undefined);
     setMessage("");
     select(record);
   }
@@ -165,8 +249,24 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
         }} />
       ) : (
         <>
+          <dialog className="tracker-editor__dialog" ref={dialog} aria-labelledby="tracker-draft-title">
+            <h2 id="tracker-draft-title">Move to draft?</h2>
+            <p>Students will no longer see {confirmDraft?.title}. Its application status will stay the same.</p>
+            <div className="tracker-editor__actions">
+              <button type="button" className="tracker-editor__button" onClick={() => dialog.current?.close()}>Cancel</button>
+              <button type="button" className="tracker-editor__button tracker-editor__button--filled" onClick={() => {
+                dialog.current?.close();
+                if (confirmDraft) void applyChange({ role: confirmDraft, status: "unpublish" });
+              }}>Move to draft</button>
+            </div>
+          </dialog>
+          {feedback && <div className="tracker-editor__toast" role="status">
+            <span>{feedback.text}</span>
+            {feedback.undo && <button type="button" onClick={() => feedback.undo && void applyChange(feedback.undo, true)}>Undo</button>}
+            <button type="button" aria-label="Dismiss update" onClick={() => setFeedback(undefined)}><X size={16} aria-hidden /></button>
+          </div>}
           <SectionToolbar collection="careers" actions={
-            <a className="tracker-editor__button" href="/careers/tracker" target="_blank" rel="noreferrer">
+            <a className="tracker-editor__public" href="/careers/tracker" target="_blank" rel="noreferrer">
               View public tracker <ArrowUpRight size={15} aria-hidden />
             </a>
           }>
@@ -186,7 +286,7 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
           <div className="tracker-editor__overview" role="group" aria-label="Tracker overview">
             {metrics.map(({ name, count }) => <button type="button" key={name} aria-label={`${name} ${count}`} aria-pressed={scope === name}
               onClick={() => { setScope(scope === name ? "Companies" : name); setPage(1); }}>
-              <span>{name}</span><strong>{count}</strong>
+              <span><span className="tracker-editor__dot" data-state={name} />{name}</span><strong>{count}</strong>
             </button>)}
           </div>
           {!canEdit && <p className="tracker-editor__notice">Read-only. National Careers editing access is required to make changes.</p>}
@@ -216,6 +316,7 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
           <table className="tracker-editor__companies" aria-label="Companies">
             <thead><tr>
               <th scope="col">Company</th><th scope="col" className="tracker-editor__wide">Industry</th><th scope="col">Country</th><th scope="col" className="tracker-editor__wide">Opportunities</th>
+              {canEdit && <th scope="col" aria-label="Company actions" />}
             </tr></thead>
             <tbody>
               {companies.slice(start, start + limit).map((company, index) => {
@@ -228,12 +329,7 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
                       <button type="button" id={`toggle-${company.id}`} className="tracker-editor__companyToggle"
                         aria-expanded={isOpen} aria-controls={isOpen ? `company-${company.id}` : undefined}
                         onClick={() => setExpanded(isOpen ? null : company.id)}>
-                        <span className="tracker-editor__companyIcon">
-                          {company.logoUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={company.logoUrl} alt="" loading="lazy" />
-                          ) : <Building2 size={16} aria-hidden />}
-                        </span>
+                        <CompanyIcon key={company.logoUrl} company={company} />
                         <span>{company.name}</span><ChevronDown size={15} aria-hidden />
                       </button>
                     </th>
@@ -242,9 +338,17 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
                     <td className="tracker-editor__wide">
                       {[published && `${published} published`, drafts && `${drafts} ${drafts === 1 ? "draft" : "drafts"}`].filter(Boolean).join(" · ") || "No opportunities"}
                     </td>
+                    {canEdit && <td className="tracker-editor__companyActions">
+                      <TrackerMenu label={`Company actions: ${company.name}`}>
+                        <button type="button" onClick={() => open({ kind: "company", group: company })}><Pencil size={15} aria-hidden />Edit company</button>
+                        <button type="button" aria-label={`New program at ${company.name}`} onClick={() => open({ kind: "role", group: company })}><Plus size={16} aria-hidden />Add opportunity</button>
+                        {company.hasPublicListing &&
+                          <a href={`/careers/tracker#employer-${company.id}`} target="_blank" rel="noreferrer"><ArrowUpRight size={16} aria-hidden />View public listing</a>}
+                      </TrackerMenu>
+                    </td>}
                   </tr>
-                  {isOpen && <tr id={`company-${company.id}`}><td colSpan={4} className="tracker-editor__detailCell">
-                    <OpportunityList company={company} canEdit={canEdit} open={open} />
+                  {isOpen && <tr id={`company-${company.id}`}><td colSpan={canEdit ? 5 : 4} className="tracker-editor__detailCell">
+                    <OpportunityList change={change} busy={busy} company={company} canEdit={canEdit} open={open} />
                   </td></tr>}
                 </Fragment>;
               })}

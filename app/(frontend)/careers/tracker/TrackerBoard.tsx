@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUpRight, BriefcaseBusiness, Building2, ChevronDown,
   GraduationCap, MapPin, SearchX, SlidersHorizontal, X,
@@ -42,6 +42,15 @@ function Opportunity({ role }: { role: Role }) {
 
 export function TrackerBoard({ groups }: { groups: Group[] }) {
   const [filters, setFilters] = useState(initial);
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id.startsWith("employer-")) return;
+    const company = document.getElementById(id);
+    if (company instanceof HTMLDetailsElement) {
+      company.open = true;
+      company.scrollIntoView({ block: "center" });
+    }
+  }, []);
   const matches = filterGroups(groups, filters);
   const count = matches.reduce((sum, group) => sum + group.roles.length, 0);
   const active = fields.filter(({ key }) => filters[key]);
@@ -113,7 +122,7 @@ export function TrackerBoard({ groups }: { groups: Group[] }) {
               <span>Company</span><span>Industry</span><span>Country</span><span>Matching opportunities</span>
             </div>}
             {matches.map((group) => (
-              <details className={styles.company} key={group.id}>
+              <details id={`employer-${group.id}`} className={styles.company} key={group.id}>
                 <summary>
                   <span className={styles.companyName}>
                     <CompanyMark key={group.logoUrl} name={group.name} logoUrl={group.logoUrl ?? undefined} />

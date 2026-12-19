@@ -128,4 +128,33 @@ describe.runIf(!!url)("tracker company and logo lifecycle in disposable Postgres
     expect(await saveTrackerRecord(record)).toBe("");
     expect((await loadTracker()).find((group) => group.name === "Inline employer")?.roles[0].title).toBe("First program");
   });
+
+  it("limits quick changes to the requested field and rejects stale Undo", async () => {
+    const create = new FormData();
+    for (const [key, value] of Object.entries({ kind: "role", newCompany: "true", name: "Quick employer",
+      industries: "Technology", title: "Quick program", program: "Graduate", country: "Malaysia",
+      disciplines: "Finance", deadline: "May 2027", status: "Rolling", publication: "Published", link: "example.com" })) create.set(key, value);
+    expect(await saveTrackerRecord(create)).toBe("");
+    const read = async (all = false) => (await loadTracker(all)).find((g) => g.name === "Quick employer")?.roles[0];
+    const original = (await read())!;
+    const patch = new FormData();
+    patch.set("kind", "status");
+    patch.set("companyId", original.companyId);
+    patch.set("id", original.id);
+    patch.set("revision", "1");
+    patch.set("status", "Closed");
+    patch.set("publication", "Draft");
+    expect(await saveTrackerRecord(patch)).toBe("");
+    expect(await read()).toEqual({ ...original, revision: 2, status: "Closed" });
+    patch.set("status", "Rolling");
+    expect(await saveTrackerRecord(patch)).toContain("Another editor");
+    patch.set("revision", "2");
+    expect(await saveTrackerRecord(patch)).toBe("");
+    expect(await read()).toEqual({ ...original, revision: 3 });
+    patch.set("revision", "3");
+    patch.set("kind", "unpublish");
+    expect(await saveTrackerRecord(patch)).toBe("");
+    expect(await read()).toBeUndefined();
+    expect(await read(true)).toEqual({ ...original, revision: 4, published: false });
+  });
 });

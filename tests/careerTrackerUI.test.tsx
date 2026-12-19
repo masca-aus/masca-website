@@ -87,7 +87,7 @@ function choose(label: string, value: string) {
 it("saves an opportunity as a draft and retains the form if the server rejects it", async () => {
   vi.mocked(saveTrackerRecord).mockResolvedValue("Save failed. Your entries are still here.");
   render(<TrackerEditor groups={[employer]} canEdit />);
-  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  fireEvent.click(screen.getByRole("button", { name: employer.name }));
   fireEvent.click(screen.getByRole("button", { name: "Add opportunity" }));
   fireEvent.change(screen.getByLabelText("Program name"), { target: { value: "Preview test" } });
   choose("Country", "Malaysia");
@@ -104,7 +104,7 @@ it("saves an opportunity as a draft and retains the form if the server rejects i
 it("moves a published opportunity back to draft without changing its application status", async () => {
   vi.mocked(saveTrackerRecord).mockResolvedValue("");
   render(<TrackerEditor groups={[employer]} canEdit />);
-  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  fireEvent.click(screen.getByRole("button", { name: employer.name }));
   fireEvent.click(screen.getByRole("button", { name: "Edit Finance Graduate" }));
   fireEvent.click(screen.getByRole("button", { name: "Move to draft" }));
 
@@ -118,7 +118,7 @@ it("moves a published opportunity back to draft without changing its application
 it("publishes a draft with the selected disciplines even after narrowing the picker", async () => {
   vi.mocked(saveTrackerRecord).mockResolvedValue("");
   render(<TrackerEditor groups={[employer]} canEdit />);
-  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  fireEvent.click(screen.getByRole("button", { name: employer.name }));
   fireEvent.click(screen.getByRole("button", { name: "Add opportunity" }));
   fireEvent.change(screen.getByLabelText("Program name"), { target: { value: "Preview test" } });
   choose("Country", "Australia");
@@ -167,10 +167,10 @@ it("shows directory-wide overview totals even when the directory is filtered", (
   function counts() {
     return within(screen.getByLabelText("Tracker overview")).getAllByRole("button").map((cell) => cell.querySelector("strong")?.textContent);
   }
-  expect(counts()).toEqual(["2", "1", "0", "0", "1", "1"]);
+  expect(counts()).toEqual(["2", "1", "1", "0", "0", "1"]);
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: "No matching company" } });
   expect(screen.getByText("No companies match your search or filters.")).toBeTruthy();
-  expect(counts()).toEqual(["2", "1", "0", "0", "1", "1"]);
+  expect(counts()).toEqual(["2", "1", "1", "0", "0", "1"]);
   view.rerender(<TrackerEditor groups={[]} canEdit />);
   expect(counts()).toEqual(["0", "0", "0", "0", "0", "0"]);
 });
@@ -178,10 +178,10 @@ it("shows directory-wide overview totals even when the directory is filtered", (
 it("searches by opportunity and filters the company table by industry", () => {
   render(<TrackerEditor groups={[employer]} canEdit={false} />);
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Finance Graduate" } });
-  expect(screen.getByRole("button", { name: /Example employer/ })).toBeTruthy();
+  expect(screen.getByRole("button", { name: employer.name })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Filters" }));
   choose("Industry", "Energy");
-  expect(screen.queryByRole("button", { name: /Example employer/ })).toBeNull();
+  expect(screen.queryByRole("button", { name: employer.name })).toBeNull();
   expect(screen.queryByRole("button", { name: "Add company" })).toBeNull();
 });
 
@@ -191,8 +191,8 @@ it("previews a local logo, discards invalid uploads and removes an existing logo
   const revoke = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
   try {
     render(<TrackerEditor groups={[{ ...employer, logoUrl: "/stored" }]} canEdit />);
-    fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Edit company" }));
+    fireEvent.click(screen.getByRole("button", { name: employer.name }));
+    fireEvent.click(menuFor(/Company actions:/).getByText("Edit company"));
     const picker = screen.getByLabelText("Company logo", { selector: "input" }) as HTMLInputElement;
     fireEvent.change(picker, { target: { files: [new File(["image"], "mark.png", { type: "image/png" })] } });
     expect(screen.getByAltText("Company logo preview").getAttribute("src")).toBe("blob:preview");
@@ -227,7 +227,7 @@ it("prefills the country and clears an incompatible state when changing it", asy
   render(<TrackerEditor groups={[company]} canEdit />);
   const columns = screen.getAllByRole("columnheader").map((cell) => cell.textContent);
   expect(columns.slice(0, 3)).toEqual(["Company", "Industry", "Country"]);
-  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  fireEvent.click(screen.getByRole("button", { name: employer.name }));
   fireEvent.click(screen.getByRole("button", { name: "Add opportunity" }));
   expect(screen.getByRole("combobox", { name: /Country/ }).textContent).toContain("Malaysia");
   choose("State/Territory", "Selangor");
@@ -246,7 +246,7 @@ it("loads, changes and clears an existing deadline with the CMS calendar", async
   vi.mocked(saveTrackerRecord).mockResolvedValue("Keep the form open.");
   const company = { ...employer, roles: [{ ...employer.roles[0], deadline: "2027-01-31" }] };
   render(<TrackerEditor groups={[company]} canEdit />);
-  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  fireEvent.click(screen.getByRole("button", { name: employer.name }));
   fireEvent.click(screen.getByRole("button", { name: "Edit Computer Science Internship" }));
   const trigger = screen.getByRole("button", { name: "Choose deadline" });
   expect(trigger.textContent).toContain("31 Jan 2027");
@@ -274,7 +274,7 @@ it("summarises opportunities and keeps all eligible disciplines accessible to vi
   const roles = [{ ...employer.roles[0], disciplines, state: "Victoria" }, { ...employer.roles[1], published: false }];
   render(<TrackerEditor groups={[{ ...employer, roles }]} canEdit={false} />);
   expect(screen.getByText("1 published · 1 draft")).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  fireEvent.click(screen.getByRole("button", { name: employer.name }));
   expect(screen.getByText("Internship · Australia · Victoria")).toBeTruthy();
   const trigger = screen.getByRole("button", { name: "+2 more" });
   const panel = document.getElementById(trigger.getAttribute("popovertarget")!)!;
@@ -288,7 +288,7 @@ it("filters by published status, preserves search and restores the expanded comp
   render(<TrackerEditor groups={[employer]} canEdit />);
   fireEvent.click(screen.getByRole("button", { name: "Closed 1" }));
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Finance" } });
-  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
+  fireEvent.click(screen.getByRole("button", { name: employer.name }));
   expect(screen.queryByText("Computer Science Internship")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Edit Finance Graduate" }));
   expect(screen.getByText(/without an Apply link/)).toBeTruthy();
@@ -301,8 +301,8 @@ it("filters by published status, preserves search and restores the expanded comp
 it("creates a new intake privately without inheriting a live status, deadline or record ID", async () => {
   vi.mocked(saveTrackerRecord).mockResolvedValue("");
   render(<TrackerEditor groups={[{ ...employer, roles: [{ ...employer.roles[0], deadline: "May 2027" }] }]} canEdit />);
-  fireEvent.click(screen.getByRole("button", { name: /Example employer/ }));
-  fireEvent.click(screen.getByRole("button", { name: /Duplicate Computer Science/ }));
+  fireEvent.click(screen.getByRole("button", { name: employer.name }));
+  fireEvent.click(menuFor(/More actions for Computer Science/).getByText("Duplicate"));
   fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
   await screen.findByText(/saved as a draft/);
   const form = vi.mocked(saveTrackerRecord).mock.calls[0][0];
@@ -320,4 +320,23 @@ it("lets an editor start from the directory and choose an existing company", asy
   fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
   await screen.findByText(/saved as a draft/);
   expect(vi.mocked(saveTrackerRecord).mock.calls[0][0].get("companyId")).toBe(employer.id);
+});
+
+// jsdom does not render native popovers. Resolve the panel tied to the actual trigger.
+function menuFor(name: RegExp) {
+  const trigger = screen.getByRole("button", { name });
+  fireEvent.click(trigger);
+  return within(document.getElementById(trigger.getAttribute("popovertarget")!)!);
+}
+
+it("updates just application status and uses the saved revision for Undo", async () => {
+  vi.mocked(saveTrackerRecord).mockResolvedValue("");
+  render(<TrackerEditor groups={[employer]} canEdit />);
+  fireEvent.click(screen.getByRole("button", { name: employer.name }));
+  fireEvent.click(menuFor(/Applications for Computer Science/).getByText("Closed"));
+  fireEvent.click(await screen.findByRole("button", { name: "Undo" }));
+  await screen.findByText("Previous application status restored.");
+  const [change, undo] = vi.mocked(saveTrackerRecord).mock.calls.map(([form]) => Object.fromEntries(form));
+  expect(change).toEqual({ kind: "status", id: "intern", companyId: employer.id, revision: "2", status: "Closed" });
+  expect(undo).toEqual({ ...change, revision: "3", status: "Open" });
 });
