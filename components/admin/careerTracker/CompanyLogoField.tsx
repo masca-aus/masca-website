@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CompanyIcon } from "./CompanyIcon";
 import { ImagePlus } from "lucide-react";
 import { logoInputError, logoTypes } from "@/features/careerTracker/logoInput";
 
-export function CompanyLogoField({ initial }: { initial?: string | null }) {
+export function CompanyLogoField({ initial, name }: { initial?: string | null; name: string }) {
   const input = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState("");
   const [removed, setRemoved] = useState(false);
@@ -33,7 +34,7 @@ export function CompanyLogoField({ initial }: { initial?: string | null }) {
             // The selected image can be a local object URL.
             // eslint-disable-next-line @next/next/no-img-element
             <img src={src} alt="Company logo preview" />
-          ) : <ImagePlus size={25} aria-hidden />}
+          ) : name.trim() ? <CompanyIcon company={{ name: name.trim() }} /> : <ImagePlus size={25} aria-hidden />}
         </span>
         <div>
           <div className="tracker-editor__actions">
@@ -59,9 +60,10 @@ export function CompanyLogoField({ initial }: { initial?: string | null }) {
               }}>Remove logo</button>
             )}
           </div>
-          <p id="tracker-logo-hint" className="tracker-editor__hint">PNG, JPG or WebP, up to 768 KB.</p>
+          <p id="tracker-logo-hint" className="tracker-editor__hint">PNG, JPG or WebP up to 768 KB.</p>
         </div>
       </div>
+      {!src && <p className="tracker-editor__hint">Without an upload, we use a saved website icon or the company’s initials.</p>}
       {error && <p className="masca-wizard-error" role="alert">{error}</p>}
       {removed && <input type="hidden" name="removeLogo" value="true" />}
     </fieldset>

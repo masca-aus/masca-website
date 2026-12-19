@@ -442,3 +442,53 @@
 @media (prefers-reduced-motion: reduce) {
   .tracker-editor *, .tracker-editor *::before, .tracker-editor *::after { animation: none !important; transition: none !important; }
 }
+
+/* Single-page creation and editing */
+.tracker-editor__record[data-listing="true"] { max-width: 79rem; }
+.tracker-editor__workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+.tracker-editor__record .tracker-editor__programDetails,
+.tracker-editor__record .tracker-editor__applications { min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
+.tracker-editor__record h2 { display: flex; gap: .65rem; align-items: center; letter-spacing: -.015em; }
+.tracker-editor__record h2 svg { width: 19px; height: 19px; color: var(--tracker-accent); }
+.tracker-editor__recordHeader h1 { letter-spacing: -.035em; }
+.tracker-editor__recordHeader h1:focus { outline: none; }
+.tracker-editor__logoRow { border: 1px dashed var(--tracker-border); border-radius: .8rem; background: var(--tracker-soft); padding: 1.1rem; }
+.tracker-editor__logoRow .tracker-editor__logoPreview { background: var(--tracker-panel); border-style: solid; }
+.tracker-editor__logoPreview .tracker-editor__companyIcon { width: 100%; height: 100%; font-size: 1.35rem; }
+.tracker-editor__logoPreview .tracker-editor__companyIcon img { padding: 6px; object-fit: scale-down; }
+.tracker-editor__logo .tracker-editor__hint { margin-top: .5rem; }
+.tracker-editor__record .tracker-editor__logo legend { font-size: max(14px, 1rem); }
+.tracker-editor__record .tracker-editor__pickerSummary > button { min-height: 42px; border-radius: .55rem; }
+.tracker-editor__pickerSummary > button:only-child { width: 100%; justify-content: space-between; padding-inline: .85rem; }
+.tracker-editor__record .masca-choice > button { justify-content: space-between; width: 100%; }
+.tracker-editor__record .masca-choice > button span { min-width: 0; text-align: left; overflow-wrap: anywhere; }
+.tracker-editor__record .masca-choice > button svg { flex: none; }
+.tracker-editor__duplicate { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding: .8rem; border-radius: .55rem; background: var(--tracker-highlight); }
+.tracker-editor__publish { background: var(--tracker-soft); border: 1px solid var(--tracker-border); border-radius: .8rem; padding: 1.25rem; }
+.tracker-editor__publish h2 { font-size: max(16px, 1.12rem); }
+.tracker-editor__publish p { color: var(--tracker-muted); margin-top: .55rem; line-height: 1.55; }
+.tracker-editor__publish ul { list-style: none; display: grid; padding: 0; gap: .65rem; margin: 1.2rem 0; }
+.tracker-editor__publish li { display: flex; align-items: center; gap: .6rem; }
+.tracker-editor__publish li svg { color: var(--tracker-muted); flex: none; }
+.tracker-editor__publish li[data-done="true"] svg { color: #208259; }
+.tracker-editor__checkLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tracker-editor__publish .tracker-editor__outcome { padding: .7rem .85rem; background: var(--tracker-panel); color: var(--theme-text); }
+.tracker-editor__publish .tracker-editor__reviewHint { margin-top: .9rem; }
+.tracker-editor__record .masca-wizard-footer { background: var(--tracker-panel); padding: 1rem 0; }
+@container tracker (width >= 63rem) {
+  .tracker-editor__record[data-listing="true"] .tracker-editor__workspace { grid-template-columns: minmax(0, 1fr) 21rem; gap: 2.5rem; }
+  .tracker-editor__publish { position: sticky; top: 2rem; }
+}
+@container tracker (width < 38rem) {
+  .tracker-editor__record .tracker-editor__fieldGrid { grid-template-columns: minmax(0, 1fr); }
+  .tracker-editor__record .masca-wizard-save-actions { flex-wrap: wrap; }
+  .tracker-editor__logoRow { padding: .75rem; gap: .7rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tracker-editor__publish li[data-done="true"] svg, .tracker-editor__duplicate,
+  .tracker-editor__pickerPanel:not([hidden]) { animation: tracker-enter 155ms var(--tracker-ease); }
+}
+.tracker-editor__record .tracker-editor__verify { display: inline-flex; gap: .3rem; align-items: center; color: var(--tracker-accent); font-weight: 600; margin-bottom: .5rem; }
+.tracker-editor__record .masca-wizard-secondary { border: 1px solid var(--tracker-border); }
+.tracker-editor__record .masca-wizard-badge { font-size: .9rem; padding: .35rem .8rem; }
+.tracker-editor__record .masca-wizard-badge[data-live="false"] { background: var(--tracker-highlight); color: var(--tracker-accent); }

@@ -361,3 +361,31 @@ it("uses a local employer icon, falls back to initials and prioritises CMS uploa
   board.rerender(<TrackerBoard groups={[employer]} />);
   expect(board.container.querySelector("img")).toBeNull();
 });
+
+it("offers a matching company and reuses it for the first program", () => {
+  render(<TrackerEditor groups={[employer]} canEdit />);
+  fireEvent.click(screen.getByRole("button", { name: "Add company" }));
+  fireEvent.change(screen.getByLabelText("Company name"), { target: { value: "  " + employer.name.toUpperCase() } });
+  fireEvent.click(screen.getByRole("button", { name: "Use existing company" }));
+  const data = new FormData(screen.getByRole("form") as HTMLFormElement);
+  expect(data.get("companyId")).toBe(employer.id);
+  expect(data.has("newCompany")).toBe(false);
+  expect(data.get("kind")).toBe("role");
+});
+
+it("checks publishing fields independently of draft requirements", () => {
+  render(<TrackerEditor groups={[employer]} canEdit />);
+  fireEvent.click(screen.getByRole("button", { name: employer.name }));
+  fireEvent.click(screen.getByRole("button", { name: "Add opportunity" }));
+  const checks = within(screen.getByLabelText("Publishing requirements"));
+  expect(checks.getAllByText("Missing")).toHaveLength(3);
+  choose("Status", "Rolling");
+  expect(checks.getByText(/No exact closing date/)).toBeTruthy();
+  const link = screen.getByLabelText(/Application link or email/);
+  fireEvent.change(link, { target: { value: "example.com" } });
+  expect(checks.getByRole("link").getAttribute("href")).toBe("https://example.com");
+  expect(checks.getAllByText("Complete")).toHaveLength(2);
+  fireEvent.change(link, { target: { value: "invalid" } });
+  expect(checks.queryByRole("link")).toBeNull();
+  expect(checks.getAllByText("Missing")).toHaveLength(2);
+});

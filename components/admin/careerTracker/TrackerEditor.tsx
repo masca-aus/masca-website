@@ -9,7 +9,7 @@ import { SectionToolbar } from "../SectionToolbar";
 import { TrackerRecordForm, type TrackerSelection } from "./TrackerRecordForm";
 import { useRouter } from "next/navigation";
 import { saveTrackerRecord } from "@/features/careerTracker/actions";
-import { initials } from "@/app/(frontend)/careers/CompanyMark";
+import { CompanyIcon } from "./CompanyIcon";
 import { TrackerMenu } from "./TrackerMenu";
 import "./editor.css";
 
@@ -37,19 +37,6 @@ function DisciplineSummary({ values }: { values: string[] }) {
 }
 
 type QuickChange = { role: Role; status: Role["status"] | "unpublish" };
-
-function CompanyIcon({ company }: { company: Group }) {
-  const [failed, setFailed] = useState(false);
-  const tone = Array.from(company.name).reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 5;
-  return (
-    <span className="tracker-editor__companyIcon" data-tone={tone} aria-hidden>
-      {company.logoUrl && !failed ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={company.logoUrl} alt="" loading="lazy" onError={() => setFailed(true)} />
-      ) : initials(company.name) || company.name.slice(0, 1)}
-    </span>
-  );
-}
 
 function OpportunityList({ company, canEdit, open, change, busy }: {
   company: Group;

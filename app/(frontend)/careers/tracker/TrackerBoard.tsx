@@ -8,7 +8,7 @@ import {
   statuses, type Filters, type Group, type Role,
 } from "@/features/careerTracker/model";
 import CompanyMark from "../CompanyMark";
-import logoDomains from "./logoDomains.json";
+import { trackerLogo } from "@/features/careerTracker/trackerLogo";
 import styles from "./tracker.module.css";
 
 const initial: Filters = { country: "", industry: "", program: "", discipline: "", status: "" };
@@ -43,13 +43,9 @@ function Opportunity({ role }: { role: Role }) {
   );
 }
 
-// Use only reviewed domains. A CMS upload overrides the bundled website icon.
-const employerDomains = new Map(Object.entries(logoDomains));
-
 function Employer({ group }: { group: Group }) {
   const { roles } = group;
-  const domain = employerDomains.get(group.name);
-  const logo = group.logoUrl || (domain ? `/tracker-logos/${domain}.webp` : undefined);
+  const logo = trackerLogo(group);
   const types = programs.filter((type) => roles.some((role) => role.program === type));
   return (
     <details id={`employer-${group.id}`} className={styles.company}>
