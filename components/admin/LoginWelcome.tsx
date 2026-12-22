@@ -5,11 +5,12 @@ export function LoginWelcome({
 }: {
   searchParams?: Record<string, string>;
 }) {
+  const workspace = process.env.WORKSPACE_AUTH_ENABLED === "true";
   return (
     <div className="masca-login-welcome">
-      <h1>Sign in to MASCA</h1>
-      <p>Your committee workspace.</p>
-      {process.env.WORKSPACE_AUTH_ENABLED === "true" && (
+      <h1>Committee sign-in</h1>
+      <p>{workspace ? "Use your @masca.org.au account." : "Enter your email and password to access the CMS."}</p>
+      {workspace && (
         <>
           {searchParams?.googleError && (
             <p role="alert">
@@ -20,7 +21,7 @@ export function LoginWelcome({
           {/* OAuth starts with a full navigation; prefetching must not create a login transaction. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a
-            className="masca-google-signin masca-action masca-action--primary"
+            className="masca-google-signin"
             href="/api/auth/google/start"
           >
             Continue with Google

@@ -416,32 +416,84 @@ html[data-theme="dark"] .masca-admin-logo { color: #d9dcff; }
 html[data-theme="dark"] .login__wrap { border-top-color: #7775cc; box-shadow: 0 18px 50px #0005; }
 html[data-theme="dark"] .nav { border-right-color: var(--theme-elevation-200); background: var(--theme-bg); }
 
-/* Keep the native authentication form, with one compact visual rhythm. */
+/* Scope to sign-in so password recovery and first-user setup keep their own layout. */
 .template-minimal:has(.masca-login-welcome) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  position: relative;
   min-height: 100dvh;
+  padding: 48px 24px clamp(84px, 12vw, 170px);
   background: var(--theme-bg);
-  padding: 40px 20px;
+}
+.template-minimal:has(.masca-login-welcome)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: min(16.25vw, 17vh);
+  background: url('/illustrations/australia-landmarks.svg') center bottom / contain no-repeat;
+  pointer-events: none;
+  opacity: .18;
+}
+html[data-theme="dark"] .template-minimal:has(.masca-login-welcome)::after {
+  filter: brightness(2);
 }
 .template-minimal__wrap:has(.masca-login-welcome) {
-  width: min(100%, 360px);
-  box-sizing: border-box;
+  width: 100%;
+  max-width: 382px;
+  margin: 0;
   padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  animation: masca-login-enter 240ms ease-out;
 }
 .template-minimal__wrap:has(.masca-login-welcome) .login__brand {
   display: flex;
-  justify-content: center;
-  margin: 0 0 18px;
+  justify-content: flex-start;
+  margin: 0 0 26px;
 }
-.template-minimal__wrap:has(.masca-login-welcome) .masca-admin-logo { margin: 0; gap: 0; }
-.template-minimal__wrap:has(.masca-login-welcome) .masca-admin-logo img { width: 40px; height: auto; margin: 0; }
-.template-minimal__wrap:has(.masca-login-welcome) .masca-admin-logo span { display: none; }
-.masca-login-welcome { text-align: center; margin: 0 0 28px; }
-.masca-login-welcome h1 { font-size: 1.65rem; font-weight: 600; letter-spacing: -.035em; margin: 0 0 8px; line-height: 1.2; }
-.masca-login-welcome p { color: var(--theme-elevation-650); font-size: .85rem; line-height: 1.5; margin: 0; }
+.login__brand:has(+ .masca-login-welcome) .masca-admin-logo { margin: 0; }
+.login__brand:has(+ .masca-login-welcome) .masca-admin-logo img { width: 46px; height: auto; margin: 0; }
+.login__brand:has(+ .masca-login-welcome) .masca-admin-logo span { display: none; }
+.masca-login-welcome { margin-bottom: 24px; }
+.masca-login-welcome h1 {
+  color: var(--theme-text);
+  font-size: clamp(29px, 7vw, 36px);
+  font-weight: 650;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+.masca-login-welcome p, .masca-login-help {
+  color: var(--theme-elevation-700);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0;
+}
+.masca-login-welcome [role="alert"] {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--theme-error-100);
+  color: var(--theme-error-800);
+}
+.masca-google-signin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 26px;
+  padding: 12px;
+  color: white;
+  background: var(--masca-blue);
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+html[data-theme="dark"] .masca-google-signin { background: #3738a8; }
+.login .masca-google-signin:hover { background: #22238c; color: white; }
+.masca-google-signin:focus-visible, .masca-login-help a:focus-visible {
+  outline: 3px solid #777be0;
+  outline-offset: 4px;
+}
 .template-minimal__wrap:has(.masca-login-welcome) .login__form { margin: 0; }
 .template-minimal__wrap:has(.masca-login-welcome) .login__form__inputWrap { display: grid; gap: 18px; margin: 0 0 12px; }
 .template-minimal__wrap:has(.masca-login-welcome) .login__form__inputWrap .field-type { margin: 0; padding: 0; }
@@ -450,37 +502,15 @@ html[data-theme="dark"] .nav { border-right-color: var(--theme-elevation-200); b
 .template-minimal__wrap:has(.masca-login-welcome) .login__form > a { display: block; text-align: right; font-size: .8rem; text-decoration: none; color: var(--theme-elevation-650); }
 .template-minimal__wrap:has(.masca-login-welcome) .login__form > a:hover { text-decoration: underline; }
 .template-minimal__wrap:has(.masca-login-welcome) button[type="submit"] { display: block; width: 100%; min-height: 44px; border-radius: 9px; margin: 20px 0 0; }
-.masca-login-help { margin: 24px 0 0; padding: 0; border: 0; text-align: center; font-size: .75rem; line-height: 1.5; color: var(--theme-elevation-650); }
-.masca-login-help p { margin: 0 0 10px; }
-.masca-login-help a { color: var(--theme-elevation-650); text-decoration: none; }
-.masca-login-help a:hover { color: var(--theme-text); text-decoration: underline; }
-@keyframes masca-login-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .template-minimal__wrap:has(.masca-login-welcome) { animation: none; } }
-
-.masca-google-signin { display: flex; justify-content: center; padding: 14px 20px; margin-top: 26px; border-radius: 10px; text-decoration: none; background: var(--masca-blue); color: white; font-size: .9rem; }
-/* A quiet national skyline, kept away from the sign-in controls. */
-.template-minimal:has(.masca-login-welcome) {
-  position: relative;
-  isolation: isolate;
-  padding-bottom: clamp(110px, 16vw, 210px);
-}
-.template-minimal:has(.masca-login-welcome)::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 12px;
-  height: clamp(90px, 16.25vw, 240px);
-  background: url('/illustrations/australia-landmarks.svg') center bottom / 100% auto no-repeat;
-  opacity: .13;
-  pointer-events: none;
-  z-index: -1;
-}
-html[data-theme="dark"] .template-minimal:has(.masca-login-welcome)::before {
-  filter: brightness(2.7) saturate(.5);
-  opacity: .16;
-}
-@media (max-width: 600px) {
-  .template-minimal:has(.masca-login-welcome) { padding-bottom: 85px; }
-  .template-minimal:has(.masca-login-welcome)::before { bottom: 16px; }
+.masca-login-help { font-size: 14px; }
+.masca-login-help p { margin: 0 0 26px; }
+.masca-login-help a { color: var(--theme-text); font-weight: 500; text-decoration: none; }
+.masca-login-help a:hover { text-decoration: underline; }
+@keyframes masca-login-enter { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .template-minimal__wrap:has(.masca-login-welcome) { animation: masca-login-enter 240ms ease-out; }
+  .masca-google-signin { transition: background-color 160ms ease, transform 160ms ease; }
+  .masca-google-signin:active { transform: scale(.99); }
 }
 
 @media (min-width: 1025px) {
