@@ -451,6 +451,9 @@ html[data-theme="dark"] .template-minimal:has(.masca-login-welcome)::after {
 }
 .login__brand:has(+ .masca-login-welcome) .masca-admin-logo { margin: 0; }
 .login__brand:has(+ .masca-login-welcome) .masca-admin-logo img { width: 46px; height: auto; margin: 0; }
+html[data-theme="dark"] .login__brand:has(+ .masca-login-welcome) .masca-admin-logo img {
+  content: url('/logo/logo_white.webp');
+}
 .login__brand:has(+ .masca-login-welcome) .masca-admin-logo span { display: none; }
 .masca-login-welcome { margin-bottom: 24px; }
 .masca-login-welcome h1 {
