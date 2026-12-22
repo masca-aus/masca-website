@@ -18,13 +18,9 @@ const EventReportPanel = dynamic(() => import('./EventReportPanel').then(module 
 export function EventListTools() {
   const { user } = useAuth();
   const params = useSearchParams();
-  const router = useRouter();
-  const navigation = useAdminNavigation();
-  const { view, status, branch } = eventListSelection(params);
+  const { view } = eventListSelection(params);
   const [reports, setReports] = useState(false);
   const [reportsLoaded, setReportsLoaded] = useState(false);
-  const navigate = (href: string) => navigation ? navigation.navigate(href, { scroll: false }) : router.push(href, { scroll: false });
-  const branchOptions = [{value:'all',label:'All branches'}, ...(branch === 'custom' ? [{value:'custom',label:'Selected branches'}] : []), ...ownershipScopes.map(value => ({value,label: STATES.find(state => state.code === value)?.name ?? ({ACT:'Australian Capital Territory',NT:'Northern Territory'} as Record<string,string>)[value] ?? value}))];
   return (
     <div className="masca-event-tools masca-section-shell">
       <EnsureStatusColumn />
@@ -59,11 +55,6 @@ export function EventListTools() {
         </nav>
       </SectionToolbar>
 
-      <div className="masca-event-filters" aria-label="Event filters">
-        <ReportSelect label="Branch" value={branch} options={branchOptions} onChange={value => navigate(eventListHref(params, { branch: value }))} />
-        {view !== 'review' && <ReportSelect label="Status" value={status} options={[{value:'all',label:'All statuses'},{value:'draft',label:'Drafts'},{value:'published',label:'Published'}]} onChange={value => navigate(eventListHref(params, { status: value as 'all' | 'draft' | 'published' }))} />}
-        <Link href={eventListHref(params, { clear: true })} className="masca-action masca-action--secondary">Clear search &amp; filters</Link>
-      </div>
       {view === "archived" && (
         <p>
           Archived events are kept for your records and reports. Restore an
@@ -82,5 +73,24 @@ export function EventListTools() {
         </div>
       </div>
     </div>
+  );
+}
+
+export function EventListFilters() {
+  const params = useSearchParams();
+  const router = useRouter();
+  const navigation = useAdminNavigation();
+  const { view, status, branch } = eventListSelection(params);
+  const navigate = (href: string) => navigation ? navigation.navigate(href, { scroll: false }) : router.push(href, { scroll: false });
+  const branchOptions = [{value:'all',label:'All branches'}, ...(branch === 'custom' ? [{value:'custom',label:'Selected branches'}] : []), ...ownershipScopes.map(value => ({value,label: STATES.find(state => state.code === value)?.name ?? ({ACT:'Australian Capital Territory',NT:'Northern Territory'} as Record<string,string>)[value] ?? value}))];
+  const filtered = branch !== 'all' || Boolean(params.get('search')) ||
+    [...params.keys()].some(key => key.startsWith('where[') &&
+      !(view === 'review' && ['where[submittedForReview][equals]', 'where[_status][equals]'].includes(key)));
+  return (
+      <div className="masca-event-filters" aria-label="Event filters">
+        <ReportSelect label="Branch" value={branch} options={branchOptions} onChange={value => navigate(eventListHref(params, { branch: value }))} />
+        {view !== 'review' && <ReportSelect label="Status" value={status} options={[{value:'all',label:'All statuses'},{value:'draft',label:'Drafts'},{value:'published',label:'Published'}]} onChange={value => navigate(eventListHref(params, { status: value as 'all' | 'draft' | 'published' }))} />}
+        {filtered && <Link href={eventListHref(params, { clear: true, branch: "all" })} className="masca-action masca-action--secondary">Clear search &amp; filters</Link>}
+      </div>
   );
 }

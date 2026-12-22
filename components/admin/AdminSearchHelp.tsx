@@ -2,9 +2,9 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 const hints: Record<string,string> = {
- events:'Search events, organisations, descriptions or locations',
+ events:'Search events, organisers or venues',
  careers:'Search jobs, companies, locations, industries or tags',
- committee:'Search names, roles, departments or universities',
+ committee:'Search members, roles or departments',
  sponsors:'Search sponsor names',
 };
 export function AdminSearchHelp() {

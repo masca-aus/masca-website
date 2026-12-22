@@ -1,5 +1,6 @@
 @import "../../components/admin/contentForms.css";
 @import "../../components/admin/adminMotion.css";
+@import "../../components/admin/collectionLists.css";
 /* MASCA's public brand, adapted conservatively to Payload's admin tokens. */
 :root {
   --masca-blue: #010066;

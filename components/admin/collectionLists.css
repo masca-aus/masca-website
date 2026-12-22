@@ -1,0 +1,68 @@
+/* Match the tracker without replacing Payload's list, selection or permission controls. */
+.collection-list:is(.collection-list--events, .collection-list--committee, .collection-list--sponsors):has(> .masca-section-shell) {
+  --list-muted: var(--theme-elevation-650);
+  --list-border: color-mix(in srgb, var(--theme-elevation-200) 60%, var(--theme-elevation-0));
+  --list-soft: color-mix(in srgb, #8390ba 6%, var(--theme-elevation-0));
+  --list-highlight: color-mix(in srgb, #6174dc 9%, var(--theme-elevation-0));
+
+  & > .masca-section-shell { margin-block: 1rem 1.5rem; }
+  & .masca-section-toolbar__back { text-decoration: none; }
+  & .masca-section-toolbar__back:hover { text-decoration: underline; }
+  & .masca-tutorial-actions .masca-action {
+    min-height: 2.8rem;
+    padding: .55rem .9rem;
+    border-color: var(--list-border);
+    font-weight: 500;
+  }
+  & .list-header__content { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+  & .list-header__title-and-actions { flex: 1 1 100%; align-items: center; justify-content: space-between; gap: .75rem; }
+  & .list-header__title { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; font-weight: 600; letter-spacing: -.032em; }
+  & .list-header__title-actions { margin: 0; }
+  & .list-header__actions:empty { display: none; }
+  & .list-create-new-doc__create-new-button {
+    background: var(--masca-blue);
+    color: white;
+    min-height: 2.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .55rem .9rem;
+    border-radius: .6rem;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  & .list-create-new-doc__create-new-button::before { content: ""; width: 1rem; height: 1rem; background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat; }
+  html[data-theme="dark"] & .list-create-new-doc__create-new-button { background: #393a9e; }
+  & .list-create-new-doc__create-new-button:hover { background: #252689; }
+  & .collection-list__sub-header { color: var(--list-muted); padding-top: .55rem; }
+  & .search-bar { background: var(--list-soft); border-radius: .75rem; }
+  & .search-bar:focus-within { outline: 2px solid #777be0; }
+  & .search-filter__input::placeholder { color: var(--list-muted); }
+  & .search-bar__actions .pill { min-height: 2.4rem; padding-inline: .75rem; border-radius: .5rem; }
+  & .masca-event-filters {
+    gap: .75rem;
+    margin-block: 0 1.2rem;
+    & .masca-report-select-trigger { min-height: 2.8rem; padding: .55rem .8rem; border-color: var(--list-border); }
+    & .masca-action { border: none; background: transparent; font-weight: 500; text-decoration: underline; min-height: 2.8rem; }
+  }
+  & .table table :is(th,td) { padding: .8rem; vertical-align: middle; }
+  & .table table th, & .sort-column__label { color: var(--list-muted); font-size: .9rem; font-weight: 550; white-space: nowrap; }
+  & .table table tbody tr:nth-child(odd) td { background-color: var(--list-soft); }
+  & .table table tbody tr:is(:hover,:focus-within,:has(input:checked)) td { background-color: var(--list-highlight); }
+  & .table table :is(.cell-title,.cell-name) > a { -webkit-line-clamp: unset; overflow-wrap: anywhere; font-weight: 600; text-decoration: none; line-height: 1.5; }
+  & .table :is(.cell-title,.cell-name) a:hover { text-decoration: underline; }
+  & .table :is(.cell-year,.cell-date,.cell-startDate) { white-space: nowrap; }
+  & .masca-status-action__control { border-color: transparent; }
+  & .masca-status-action__control[data-tone="review"] { --status-ink: #815100; --status-fill: #fff1cf; }
+  & .masca-status-action__control[data-tone="changes"] { --status-ink: #963849; --status-fill: #ffe9ed; }
+  @media (prefers-reduced-motion: no-preference) {
+    & .table td, & .list-create-new-doc__create-new-button { transition: background-color 150ms ease; }
+  }
+  @media (max-width: 650px) {
+    & .masca-section-toolbar__navigation { flex-wrap: wrap; gap: .5rem; }
+    & .masca-section-toolbar nav { gap: .25rem; }
+    & .masca-section-toolbar nav a { padding-inline: .45rem; }
+    & .masca-event-filters .masca-report-field { min-width: 0; flex: 1 1 9rem; }
+    & .table :is(.cell-title,.cell-name) { min-width: 12rem; }
+  }
+}

@@ -313,6 +313,7 @@ function workspaceCollections(): import("payload").CollectionConfig[] { return [
     },
     {
       slug: "committee",
+      labels: { singular: "Committee member", plural: "Committee members" },
       versions: { drafts: true, maxPerDoc: 0 },
       admin: {
         useAsTitle: "name",
@@ -502,6 +503,7 @@ function workspaceCollections(): import("payload").CollectionConfig[] { return [
           name: "date",
           type: "date",
           admin: {
+            date: { displayFormat: "d MMM yyyy" },
             description: "Optional. Add the partnership start date if known.",
           },
         },

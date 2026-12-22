@@ -70,6 +70,7 @@ export const Events: CollectionConfig = {
     components: {
       afterListTable: ["/components/admin/LifecycleEmptyState#LifecycleEmptyState"],
       beforeList: ["/components/admin/EventListTools#EventListTools"],
+      beforeListTable: ["/components/admin/EventListTools#EventListFilters"],
       edit: {
         beforeDocumentControls: ["/components/admin/DocumentBackLink#DocumentBackLink"],
         SaveDraftButton: "/components/admin/EventSaveController#EventSaveController",
@@ -149,7 +150,7 @@ export const Events: CollectionConfig = {
       name: "startDate",
       type: "date",
       required: true,
-      admin: { components: { Field: "/components/admin/EventDateRangeField#EventDateRangeField" }, date: { pickerAppearance: "dayAndTime" } },
+      admin: { components: { Field: "/components/admin/EventDateRangeField#EventDateRangeField" }, date: { pickerAppearance: "dayAndTime", displayFormat: "d MMM yyyy, h:mm a" } },
     },
     {
       name: "endDate",
