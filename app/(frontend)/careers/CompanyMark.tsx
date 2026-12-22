@@ -21,9 +21,11 @@ export default function CompanyMark({
   name,
   logoUrl,
   size = "sm",
+  loading = "lazy",
 }: {
   name: string
   logoUrl?: string
+  loading?: "lazy" | "eager"
   size?: "sm" | "lg"
 }) {
   const [failed, setFailed] = useState(false)
@@ -42,7 +44,7 @@ export default function CompanyMark({
         <img
           src={logoUrl}
           alt=""
-          loading="lazy"
+          loading={loading}
           decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}

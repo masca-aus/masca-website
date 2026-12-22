@@ -10,6 +10,7 @@ import {
 } from "@/features/careerTracker/model";
 import CompanyMark from "../CompanyMark";
 import { trackerLogo } from "@/features/careerTracker/trackerLogo";
+import { TrackerSkyline } from "./TrackerSkyline";
 import styles from "./tracker.module.css";
 
 const initial: Filters = { country: "", industry: "", program: "", discipline: "", status: "" };
@@ -44,7 +45,7 @@ function Opportunity({ role }: { role: Role }) {
   );
 }
 
-const Employer = memo(function Employer({ group }: { group: Group }) {
+const Employer = memo(function Employer({ group, eager }: { group: Group; eager: boolean }) {
   const { roles } = group;
   const logo = trackerLogo(group);
   const types = programs.filter((type) => roles.some((role) => role.program === type));
@@ -53,7 +54,7 @@ const Employer = memo(function Employer({ group }: { group: Group }) {
       <summary>
         <ChevronDown size={17} aria-hidden className={styles.chevron} />
         <span className={styles.employer}>
-          <span className={styles.logo} data-tone={Array.from(group.name).reduce((sum, char) => sum + char.charCodeAt(0), 0) % 4}><CompanyMark key={logo} name={group.name} logoUrl={logo} /></span>
+          <span className={styles.logo} data-tone={Array.from(group.name).reduce((sum, char) => sum + char.charCodeAt(0), 0) % 4}><CompanyMark key={logo} name={group.name} logoUrl={logo} loading={eager ? "eager" : "lazy"} /></span>
           <span><strong>{group.name}</strong><small>{group.industries.join(", ")}</small></span>
         </span>
         <span className={styles.types}>{roles.length} {roles.length === 1 ? "role" : "roles"} · {types.join(", ")}</span>
@@ -135,6 +136,7 @@ export function TrackerBoard({ groups }: { groups: Group[] }) {
           <h1>Find your <span className="font-accent font-normal text-yellow-500">next role</span></h1>
           <p>Explore internships and graduate programs in Malaysia and Australia.</p>
         </div>
+        <TrackerSkyline />
       </header>
 
       <section aria-label="Filter opportunities">
@@ -187,7 +189,7 @@ export function TrackerBoard({ groups }: { groups: Group[] }) {
               </button>
               <span>Opportunities</span><span>Country</span><span>Applications</span>
             </div>
-            {visible.map((group) => <Employer group={group} key={group.id} />)}
+            {visible.map((group, index) => <Employer eager={index < 4} group={group} key={group.id} />)}
             {matches.length > pageSize && <nav aria-label="Employer pages" className={styles.pagination}>
               <button type="button" disabled={!current} onClick={() => changePage(current - 1)}>Previous</button>
               <span>Page {current + 1} of {Math.ceil(matches.length / pageSize)}</span>

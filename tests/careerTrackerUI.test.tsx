@@ -218,6 +218,16 @@ it("previews a local logo, discards invalid uploads and removes an existing logo
   }
 });
 
+it("includes the skyline in the initial markup and prioritises only the first logos", () => {
+  const groups = Array.from({ length: 5 }, (_, i) => ({
+    ...employer, id: String(i), logoUrl: `/logos/${i}`,
+  }));
+  const { container } = render(<TrackerBoard groups={groups} />);
+  expect(container.querySelector('header svg[viewBox="0 0 560 232"]')).toBeTruthy();
+  expect(container.querySelectorAll('summary img[loading="eager"]')).toHaveLength(4);
+  expect(container.querySelectorAll('summary img[loading="lazy"]')).toHaveLength(1);
+});
+
 it("uses the saved company logo in both directories", () => {
   const group = { ...employer, logoUrl: "/api/career-tracker/logos/demo?v=2" };
   const board = render(<TrackerBoard groups={[group]} />);

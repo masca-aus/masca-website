@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 
@@ -61,10 +61,26 @@ const LAYERS: Layer[] = [
 export default function WalkingCrowd({ peeps }: { peeps: Peep[] }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
+  const [nearby, setNearby] = useState(false);
+
+  // Reserve the banner's space, but wait to load the artwork and create the
+  // walkers until the visitor is within roughly one screen of the footer.
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      setNearby(true);
+    }, { rootMargin: '800px 0px' });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
   useGSAP(
     () => {
       const container = containerRef.current;
-      if (!container || peeps.length === 0) return;
+      if (!nearby || !container || peeps.length === 0) return;
 
       const reduceMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
@@ -228,7 +244,10 @@ export default function WalkingCrowd({ peeps }: { peeps: Peep[] }) {
       });
       container.appendChild(frag);
 
-      if (reduceMotion) return;
+      if (reduceMotion) return () => {
+        ro.disconnect();
+        container.replaceChildren();
+      };
 
       // Ongoing respawn — gated by `running` so nothing spawns while paused.
       LAYERS.forEach((_, layerIdx) => {
@@ -257,9 +276,10 @@ export default function WalkingCrowd({ peeps }: { peeps: Peep[] }) {
         document.removeEventListener('visibilitychange', sync);
         active.forEach((t) => t.kill()); // kill any in-flight tweens on unmount
         active.clear();
+        container.replaceChildren();
       };
     },
-    { scope: containerRef }
+    { scope: containerRef, dependencies: [nearby, peeps], revertOnUpdate: true }
   );
 
   return (
