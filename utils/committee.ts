@@ -42,6 +42,7 @@ export async function getCommittee(year?: string): Promise<CommitteeMember[]> {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: "committee",
+    overrideAccess: false, // Apply the same chapter restriction as the public API.
     where: {
       and: [
         { _status: { equals: "published" } },
