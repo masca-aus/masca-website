@@ -1,4 +1,4 @@
-import { contentAreas, ownershipScopes, permissionsFor, mayManage, mayManageSharedContent, mayView, type ApprovedAccount, type ContentArea, type OwnershipScope, type PermissionArea } from '../access/workspacePolicy.ts';
+import { contentAreas, nationalCommitteeOnly, ownershipScopes, permissionsFor, mayManage, mayManageSharedContent, mayView, type ApprovedAccount, type ContentArea, type OwnershipScope, type PermissionArea } from '../access/workspacePolicy.ts';
 import { COMMITTEE_DEPARTMENTS } from '../../utils/committeeDepartments.js';
 import type { Where } from 'payload';
 
@@ -8,7 +8,7 @@ const priorities: Record<string, PermissionArea[]> = {
   treasury: ['sponsors'], secretariat: ['committee', 'organisations'],
 };
 export function dashboardContext(account?: ApprovedAccount, requestedBranch?: unknown) {
-  const branches = ownershipScopes.filter(scope => !account || contentAreas.some(area => mayManage(account, area, scope)));
+  const branches = ownershipScopes.filter(scope => !account || contentAreas.some(area => areaScopes(account, area, scope).length > 0));
   const branch: 'all' | OwnershipScope = typeof requestedBranch === 'string' && branches.includes(requestedBranch as OwnershipScope)
     ? requestedBranch as OwnershipScope : 'all';
   const departments = [...new Set(account?.departments ?? [])].flatMap(value => {
@@ -19,7 +19,8 @@ export function dashboardContext(account?: ApprovedAccount, requestedBranch?: un
 }
 export type DashboardContext = ReturnType<typeof dashboardContext>;
 export function areaScopes(account: ApprovedAccount | undefined, area: ContentArea, branch: 'all' | OwnershipScope): OwnershipScope[] {
-  return ownershipScopes.filter(scope => (branch === 'all' || branch === scope) && (!account || mayManage(account, area, scope)));
+  const scopes = area === 'committee' && nationalCommitteeOnly ? (['National'] as const) : ownershipScopes;
+  return scopes.filter(scope => (branch === 'all' || branch === scope) && (!account || mayManage(account, area, scope)));
 }
 export function orderedAreas(account?: ApprovedAccount): PermissionArea[] {
   const departments = account?.departments ?? [];

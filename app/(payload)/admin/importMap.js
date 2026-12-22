@@ -41,6 +41,7 @@ import { EventReviewStatusCell as EventReviewStatusCell_332664cf88e7bd66848f8853
 import { EventReviewField as EventReviewField_5a421c0e67930f3c32456aa664ce8801 } from '../../../components/admin/EventReviewField'
 import { EventEditorFooter as EventEditorFooter_cc3f89cc91de38306fe76806fb36c1a8 } from '../../../components/admin/EventEditorFields'
 import { EventPublicationStatusCell as EventPublicationStatusCell_332664cf88e7bd66848f8853819758ec } from '../../../components/admin/EventStatusCell'
+import { CommitteeList as CommitteeList_45567486d4c4de111cd11759bc9159b5 } from '../../../components/admin/CommitteeList'
 import { EventListTools as EventListTools_4ba022488e422c6519ecbc907b2586d7 } from '../../../components/admin/EventListTools'
 import { EventPublishControl as EventPublishControl_29871d852b17835450d67512a99716cc } from '../../../components/admin/EventEditorView'
 import { EventSaveController as EventSaveController_7d433fad30eaf863695897f10da698e4 } from '../../../components/admin/EventSaveController'
@@ -105,6 +106,7 @@ export const importMap = {
   "/components/admin/EventReviewField#EventReviewField": EventReviewField_5a421c0e67930f3c32456aa664ce8801,
   "/components/admin/EventEditorFields#EventEditorFooter": EventEditorFooter_cc3f89cc91de38306fe76806fb36c1a8,
   "/components/admin/EventStatusCell#EventPublicationStatusCell": EventPublicationStatusCell_332664cf88e7bd66848f8853819758ec,
+  "/components/admin/CommitteeList#CommitteeList": CommitteeList_45567486d4c4de111cd11759bc9159b5,
   "/components/admin/EventListTools#EventListTools": EventListTools_4ba022488e422c6519ecbc907b2586d7,
   "/components/admin/EventEditorView#EventPublishControl": EventPublishControl_29871d852b17835450d67512a99716cc,
   "/components/admin/EventSaveController#EventSaveController": EventSaveController_7d433fad30eaf863695897f10da698e4,

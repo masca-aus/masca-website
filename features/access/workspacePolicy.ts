@@ -6,6 +6,8 @@ export const contentAreas = [
   "committee",
   "sponsors",
 ] as const;
+// Keep chapter data intact while only the National roster is in use.
+export const nationalCommitteeOnly = true;
 export const ownershipScopes = [
   "National",
   "QLD",

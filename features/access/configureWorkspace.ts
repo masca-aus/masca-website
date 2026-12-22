@@ -14,6 +14,7 @@ import {
   contentAreas,
   mayView, mayEditArea, permissionsFor, validPermissions,
   ownershipScopes,
+  nationalCommitteeOnly,
   mayManage,
   mayManagePeople,
   mayManageSharedContent,
@@ -223,18 +224,26 @@ export function configureWorkspace(
     if (contentAreas.includes(collection.slug as ContentArea)) {
       const area = collection.slug as ContentArea;
       const read = collection.access?.read;
-      const scoped: Access = ({ req }) => scopeFilter(req.user, area);
-      const create: Access = ({ req }) => scopeFilter(req.user, area) !== false;
+      const nationalOnly = area === "committee" && nationalCommitteeOnly;
+      const national: Where = { owningScope: { equals: "National" } };
+      const scoped: Access = ({ req }) => nationalOnly
+        ? mayManage(accountOf(req.user), area, "National") && national
+        : scopeFilter(req.user, area);
+      const create: Access = (args) => scoped(args) !== false;
       return {
         ...collection,
         access: {
           ...collection.access,
-          read: (args) =>
-            args.req.user ? mayView(accountOf(args.req.user), area) : read ? read(args) : true,
+          read: async (args) => {
+            const allowed = args.req.user ? mayView(accountOf(args.req.user), area) : read ? await read(args) : true;
+            if (!nationalOnly || !allowed) return allowed;
+            return allowed === true ? national : { and: [national, allowed] };
+          },
           create,
           update: scoped,
           delete: scoped,
-          readVersions: ({ req }) => mayView(accountOf(req.user), area),
+          readVersions: ({ req }) => mayView(accountOf(req.user), area) &&
+            (nationalOnly ? { "version.owningScope": { equals: "National" } } : true),
           unlock: scoped,
         },
         fields: [
@@ -243,7 +252,7 @@ export function configureWorkspace(
             label: "Managed by",
             type: "select",
             required: true,
-            defaultValue: ({ user, req }) => defaultCreationScope(accountOf(user), area, req?.query?.branch),
+            defaultValue: ({ user, req }) => nationalOnly ? "National" : defaultCreationScope(accountOf(user), area, req?.query?.branch),
             options: [...ownershipScopes],
             admin: {
               hidden: true,
@@ -258,6 +267,9 @@ export function configureWorkspace(
           beforeChange: [
             ...(collection.hooks?.beforeChange ?? []),
             ({ data, originalDoc, req, context, operation }) => {
+              if (nationalOnly && [originalDoc?.owningScope, data.owningScope].some(
+                (scope) => scope !== undefined && scope !== "National",
+              )) throw new APIError("Only MASCA National committee profiles can be managed.", 403);
               if (area === "careers" && operation === "create" && context.publicCareerSubmission === publicCareerSubmission && data._status === "draft" && data.submittedForReview === true && data.owningScope === "National") return data;
               if (area === "events" && operation === "create" && context.publicEventSubmission === publicEventSubmission && data._status === "draft" && data.reviewStatus === "pending" && data.owningScope === "National") return data;
               if (
