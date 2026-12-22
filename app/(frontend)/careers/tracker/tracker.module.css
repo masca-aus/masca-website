@@ -1,3 +1,10 @@
+@import "./tracker-fonts.css";
+
+/* Keep the shared navigation and board on the same metrics during loading. */
+body:has(.page), .page {
+  font-family: TrackerMontserrat, var(--font-montserrat, system-ui), sans-serif;
+}
+
 .page {
   --ink: #17213c;
   --muted: #56627a;
@@ -5,7 +12,6 @@
   --line: #e0e4ee;
   --light: #f5f6fb;
   color: var(--ink);
-  font-family: var(--font-montserrat, system-ui), sans-serif;
   width: min(100% - 3rem, 74rem);
   margin-inline: auto;
   padding: 4.75rem 0 5rem;
@@ -25,12 +31,11 @@
   box-shadow: 0 0 0 100vmax var(--navy);
   clip-path: inset(0 -100vmax);
 }
-.heading::after {
-  content: "";
+.skyline {
   flex: none;
   width: 46%;
   aspect-ratio: 560 / 232;
-  background: url("/illustrations/tracker-skyline.svg") center / contain no-repeat;
+  height: auto;
 }
 .heading h1 {
   font-size: clamp(2.25rem, 4.6vw, 3.75rem);
@@ -39,7 +44,7 @@
   line-height: 1.08;
   font-weight: 700;
 }
-.heading h1 span { white-space: nowrap; }
+.heading h1 span { font-family: TrackerBrusher, var(--font-brusher), cursive; white-space: nowrap; }
 .heading p { margin-top: 1.125rem; max-width: 29rem; color: #e5e5f0cc; font-size: 1.125rem; }
 .tabs { display: flex; gap: 1.7rem; border-bottom: 1px solid var(--line); margin-top: 1rem; }
 .tabs button {
@@ -138,7 +143,7 @@
 }
 @media (max-width: 47rem) {
   .heading { display: block; padding: 2rem 0 .75rem; }
-  .heading::after { display: block; width: min(72%, 290px); margin: .375rem 0 0 auto; }
+  .skyline { display: block; width: min(72%, 290px); margin: .375rem 0 0 auto; }
   .heading h1 { font-size: clamp(1.8rem, 9.2vw, 2.5rem); }
   .heading p { margin-top: .625rem; font-size: .95rem; }
   .page { width: calc(100% - 2rem); padding-top: 3.75rem; }
@@ -161,6 +166,15 @@
   .apply { order: 1; align-self: stretch; justify-content: center; min-height: 44px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .skyline circle { animation: sunrise .85s ease-out; }
+  .plane { animation: fly 1.4s ease-out both; }
+  @keyframes sunrise { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes fly {
+    from { opacity: 0; transform: translate(-199px, 49px); }
+    20% { opacity: 1; }
+    50% { transform: translate(-82px, -17px); }
+    to { transform: translate(0, 0); }
+  }
   .tabs button::after, .chevron, .apply svg { transition: transform 200ms cubic-bezier(.22,.75,.24,1); }
   .page :is(button, summary, a) { transition: color 160ms, background-color 160ms; }
   .apply:hover svg { transform: translate(2px, -2px); }
