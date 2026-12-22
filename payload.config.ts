@@ -140,7 +140,7 @@ export default buildConfig({
   admin: {
     user: "users",
     meta: {
-      titleSuffix: "— MASCA CMS",
+      titleSuffix: "— MASCA Nadi",
       icons: [
         { rel: "icon", type: "image/x-icon", url: "/logo/favicon.ico" },
       ],

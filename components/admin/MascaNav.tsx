@@ -79,7 +79,7 @@ export function MascaNav({ visibleEntities }: { visibleEntities: { collections: 
             <Link href="/admin/logout" onClick={() => {try {clearCalendarRecovery(localStorage);} catch { /* Storage denial must not block sign-out. */ }}} prefetch={false} className="masca-nav__link"><LogOut size={19} />Log out</Link>
           </div>
         </nav>
-        <p className="masca-nav__version" aria-label={`MASCA CMS version ${version}`}>MASCA CMS <span>v{version}</span></p>
+        <p className="masca-nav__version" aria-label={`MASCA Nadi version ${version}`}>MASCA Nadi <span>v{version}</span></p>
       </div>
     </aside>
     </>

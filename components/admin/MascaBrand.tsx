@@ -2,7 +2,7 @@
 
 export function MascaLogo() {
   return (
-    <div className="masca-admin-logo" aria-label="MASCA CMS">
+    <div className="masca-admin-logo" aria-label="MASCA Nadi">
       <img src="/logo/logo.webp" alt="MASCA" />
       <span>Content Management</span>
     </div>

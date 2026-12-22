@@ -47,9 +47,9 @@ describe("payload config", () => {
     expect(config.admin.user).toBe("users");
   });
 
-  it("brands the admin panel as the MASCA CMS", async () => {
+  it("brands the admin panel as MASCA Nadi", async () => {
     const config = await configPromise;
-    expect(config.admin.meta.titleSuffix).toBe("— MASCA CMS");
+    expect(config.admin.meta.titleSuffix).toBe("— MASCA Nadi");
     expect(config.admin.meta.icons).toEqual([
       { rel: "icon", type: "image/x-icon", url: "/logo/favicon.ico" },
     ]);
