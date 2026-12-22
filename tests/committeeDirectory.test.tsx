@@ -94,22 +94,37 @@ it('prefills the selected department and saves drafts with a name and role', asy
     vi.unstubAllGlobals();
   }
 });
-it('sends only the inline field and draft status for a published member', async () => {
+it('opens one profile card for all fields, keeping status and delete independent', async () => {
+  Object.assign(HTMLDialogElement.prototype, { showModal: vi.fn(), close: vi.fn() });
   const api = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ doc: { id: 1 } }) });
   vi.stubGlobal('fetch', api);
   try {
-    render(<CommitteeDirectory members={[profile]} editable={['National']} />);
-    fireEvent.click(screen.getByLabelText('Edit role for Amy'));
-    fireEvent.change(screen.getByLabelText('Role for Amy'), { target: { value: 'Chair' } });
-    fireEvent.click(screen.getByLabelText('Save role'));
-    await screen.findByText(/Role saved as a draft/);
-    expect(api.mock.calls[0][0]).toContain('/committee/1?');
-    expect(api.mock.calls[0][0]).toContain('draft=true');
-    expect(JSON.parse(api.mock.calls[0][1].body)).toEqual({ role: 'Chair', _status: 'draft' });
-    fireEvent.change(screen.getByLabelText('Department for Amy'), { target: { value: 'unites' } });
-    await screen.findByText(/Department saved as a draft/);
-    expect(JSON.parse(api.mock.calls[1][1].body)).toEqual({ department: 'unites', _status: 'draft' });
+    render(<CommitteeDirectory members={[profile]} editable={['National']} trash />);
+    expect(screen.queryByLabelText('Edit role for Amy')).toBeNull();
+    fireEvent.click(screen.getByText('Publish Amy'));
+    expect(screen.queryByLabelText('Full name')).toBeNull();
+    fireEvent.click(screen.getByLabelText('Delete profile for Amy'));
+    expect(screen.getByText('Delete profile?')).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Close'));
+    expect(api).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('Director'));
+    fireEvent.change(screen.getByLabelText('Role'), { target: { value: 'Chair' } });
+    fireEvent.change(screen.getByLabelText('Department'), { target: { value: 'unites' } });
+    fireEvent.click(screen.getByText('Save draft'));
+    await screen.findByText('Amy saved as a draft.');
+    expect(api).toHaveBeenCalledTimes(1);
+    const url = new URL(api.mock.calls[0][0], 'https://example.test');
+    expect(url.pathname).toBe('/api/committee/1');
+    expect(url.searchParams.get('draft')).toBe('true');
+    expect(JSON.parse(api.mock.calls[0][1].body)).toMatchObject({
+      role: 'Chair',
+      department: 'unites',
+      _status: 'draft',
+    });
   } finally {
+    cleanup();
+    Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal');
+    Reflect.deleteProperty(HTMLDialogElement.prototype, 'close');
     vi.unstubAllGlobals();
   }
 });

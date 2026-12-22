@@ -8,9 +8,9 @@ import type { CommitteePublicationStatus } from '@/features/committee/committeeS
 import { EventActionMenu } from './EventActionMenu'
 import './eventStatusCell.css'
 
-type Props = { cellData?: CommitteePublicationStatus; rowData?: { id?: number | string; name?: string; owningScope?: OwnershipScope } }
+type Props = { onEdit?: () => void; cellData?: CommitteePublicationStatus; rowData?: { id?: number | string; name?: string; owningScope?: OwnershipScope } }
 
-export function CommitteeStatusCell({ cellData, rowData }: Props) {
+export function CommitteeStatusCell({ cellData, rowData, onEdit }: Props) {
   const { config } = useConfig()
   const { user } = useAuth()
   const account = user as unknown as ApprovedAccount | undefined
@@ -56,6 +56,6 @@ export function CommitteeStatusCell({ cellData, rowData }: Props) {
       options={options} disabled={busy || refreshing || id == null} busy={busy || refreshing} onChoose={value => void change(value)} />
     {cellData.hasChanges && <small className="masca-status-action__feedback">Unpublished changes</small>}
     {(busy || refreshing) && <small className="masca-status-action__announcement" role="status">Saving…</small>}
-    {error && <div className="masca-status-action__error" role="alert">{error} <a href={`${config.routes.admin}/collections/committee/${id}`}>Edit member</a></div>}
+    {error && <div className="masca-status-action__error" role="alert">{error} {onEdit ? <button type="button" className="cd-link" onClick={onEdit}>Edit profile</button> : <a href={`${config.routes.admin}/collections/committee/${id}`}>Edit member</a>}</div>}
   </div>
 }

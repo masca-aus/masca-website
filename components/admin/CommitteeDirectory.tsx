@@ -3,8 +3,6 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { CommitteePanel, type Panel, saveProfile } from './CommitteePanel';
-import { RosterFields } from './RosterFields';
-import { EventActionMenu } from './EventActionMenu';
 import {
   BriefcaseBusiness,
   FileText,
@@ -20,8 +18,6 @@ import {
   Search,
   Table2,
   Landmark,
-  LayoutGrid,
-  MapPin,
   Trash2,
 } from 'lucide-react';
 import { chapterName, groupMembers, termLabel, type Member } from '@/features/committee/directory';
@@ -84,15 +80,14 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
   const groups = groupMembers(roster, year, '', '');
   const count = groups.reduce((n, g) => n + g.count, 0);
   const chapters = [
-    { value: '', label: 'All chapters', count, Icon: LayoutGrid },
+    { value: '', label: 'All chapters', count },
     ...groups.map((g) => ({
       value: g.scope,
       label: chapterName(g.scope),
       count: g.count,
-      Icon: g.scope === 'National' ? Landmark : MapPin,
     })),
     ...(trash && deleted.length
-      ? [{ value: 'trash', label: 'Recently deleted', count: deleted.length, Icon: Trash2 }]
+      ? [{ value: 'trash', label: 'Recently deleted', count: deleted.length }]
       : []),
   ];
   const inTrash = scope === 'trash' && !!deleted.length;
@@ -144,40 +139,29 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
       collapsed[teamKey(g.scope, t.value)] ? [] : t.entries.filter((m) => editable.includes(m.chapter)),
     ),
   );
+  const showUniversity = roster.some((m) => m.year === year && m.university);
   function profile(m: Member) {
     const canEdit = editable.includes(m.chapter);
+    const open = () => setPanel({ kind: 'edit', member: m });
     const info = (
       <>
         <Portrait member={m} />
-        <span>
-          <strong>{m.name}</strong>
-          <small>{m.role}</small>
-        </span>
+        <strong>{m.name}</strong>
+        <span className="cd-role">{m.role}</span>
+        {showUniversity && <span className="cd-university">{m.university}</span>}
       </>
     );
     return (
       <li className="cd-member" key={m.id}>
         {canEdit ? (
-          <RosterFields
-            member={m}
-            portrait={<Portrait member={m} />}
-            open={(photo) => setPanel({ kind: 'edit', member: m, photo })}
-            saved={(field, value) => {
-              if (field === 'department') {
-                const key = teamKey(m.chapter, value);
-                setCollapsed((prev) => ({ ...prev, [key]: false }));
-              }
-              setNotice({
-                text:
-                  m.name +
-                  ' · ' +
-                  (field === 'role' ? 'Role' : 'Department') +
-                  ' saved as a draft.' +
-                  (m.publication.status === 'published' ? ' Publish changes to update the public page.' : ''),
-              });
-              refresh();
-            }}
-          />
+          <button
+            type="button"
+            className="cd-person"
+            aria-label={'Edit profile for ' + m.name}
+            onClick={open}
+          >
+            {info}
+          </button>
         ) : (
           <AdminLink className="cd-person" href={base + '/' + m.id}>
             {info}
@@ -187,25 +171,24 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
           <CommitteeStatusCell
             cellData={m.publication}
             rowData={{ id: m.id, name: m.name, owningScope: m.chapter }}
+            onEdit={open}
           />
         ) : (
-          <small>
+          <small className="cd-readonly">
             {m.publication.status === 'published' ? 'Published' : 'Draft'}
             {m.publication.hasChanges ? ' · Unpublished changes' : ''}
           </small>
         )}
-        {canEdit && (
-          <div className="cd-more">
-            <EventActionMenu
-              label={'Actions for ' + m.name}
-              text="•••"
-              options={[
-                { value: 'edit', label: 'Edit profile' },
-                ...(trash ? [{ value: 'remove', label: 'Delete profile…' }] : []),
-              ]}
-              onChoose={(action) => setPanel({ kind: action === 'remove' ? 'remove' : 'edit', member: m })}
-            />
-          </div>
+        {canEdit && trash && (
+          <button
+            className="cd-delete"
+            type="button"
+            aria-label={'Delete profile for ' + m.name}
+            title="Delete profile"
+            onClick={() => setPanel({ kind: 'remove', member: m })}
+          >
+            <Trash2 size={16} />
+          </button>
         )}
       </li>
     );
@@ -258,10 +241,9 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
       </div>
       <div className="cd-layout">
         <nav aria-label="Committee chapters">
-          <strong>Chapters</strong>
-          {chapters.map(({ value, label, count, Icon }) => (
+          {chapters.map(({ value, label, count }) => (
             <button key={value} aria-pressed={selected === value} onClick={() => choose(value)}>
-              <Icon size={16} />
+              {value === 'trash' && <Trash2 size={15} />}
               {label}
               <span>{count}</span>
             </button>
@@ -271,7 +253,12 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
             Table &amp; bulk actions
           </AdminLink>
         </nav>
-        <div className="cd-content" aria-busy={refreshing}>
+        <div
+          className="cd-content"
+          data-university={showUniversity}
+          data-trash={!!trash}
+          aria-busy={refreshing}
+        >
           <div className="cd-mobile">
             <select aria-label="Chapter" value={selected} onChange={(e) => choose(e.target.value)}>
               {chapters.map((c) => (
@@ -381,6 +368,15 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
                             {team.label}
                             <small>{team.entries.length}</small>
                             <ChevronDown size={16} />
+                            {folded && (
+                              <span className="cd-summary" aria-hidden="true">
+                                {team.entries
+                                  .slice(0, 3)
+                                  .map((m) => m.name)
+                                  .join(', ')}
+                                {team.entries.length > 3 && ' +' + (team.entries.length - 3)}
+                              </span>
+                            )}
                           </button>
                         </h3>
                         {editable.includes(g.scope) && (
@@ -420,7 +416,7 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
           editable={editable}
           close={() => setPanel(undefined)}
           saved={(text, undo, term, chapter, department) => {
-            if (panel.kind !== 'edit' || term !== year || (selected && selected !== chapter))
+            if (panel.kind === 'add' || term !== year || (chapter && selected && selected !== chapter))
               choose(chapter ?? selected);
             setYear(term);
             setNotice({ text, undo });

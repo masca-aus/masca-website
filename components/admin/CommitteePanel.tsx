@@ -19,7 +19,7 @@ import { uploadCommitteePhoto } from '@/utils/uploadCommitteePhoto';
 
 export type Panel =
   | { kind: 'add'; chapter: OwnershipScope; department: string; year: string }
-  | { kind: 'edit' | 'remove'; member: Member; photo?: boolean };
+  | { kind: 'edit' | 'remove'; member: Member };
 
 export async function saveProfile(
   id: number | undefined,
@@ -102,9 +102,8 @@ export function CommitteePanel({
   useEffect(() => {
     const el = dialog.current!;
     el.showModal();
-    if (panel.kind === 'edit' && panel.photo && canUpload) fileInput.current?.click();
     return () => el.close();
-  }, [canUpload, panel]);
+  }, []);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
