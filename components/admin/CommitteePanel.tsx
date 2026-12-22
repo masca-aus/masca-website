@@ -1,15 +1,25 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { X } from 'lucide-react';
+import {
+  Camera,
+  ChevronLeft,
+  ChevronRight,
+  GraduationCap,
+  BookOpen,
+  Link2,
+  CalendarDays,
+  X,
+} from 'lucide-react';
 import { COMMITTEE_DEPARTMENT_GROUPS } from '@/utils/committeeDepartments';
 import { chapterName, type Member } from '@/features/committee/directory';
 import type { OwnershipScope } from '@/features/access/workspacePolicy';
-import { AdminLink } from './AdminNavigationContext';
+import { useAuth } from '@payloadcms/ui';
+import { uploadCommitteePhoto } from '@/utils/uploadCommitteePhoto';
 
 export type Panel =
   | { kind: 'add'; chapter: OwnershipScope; department: string; year: string }
-  | { kind: 'edit' | 'remove'; member: Member };
+  | { kind: 'edit' | 'remove'; member: Member; photo?: boolean };
 
 export async function saveProfile(
   id: number | undefined,
@@ -32,11 +42,15 @@ export async function saveProfile(
 
 export function CommitteePanel({
   panel,
+  roster,
+  navigate,
   editable,
   close,
   saved,
 }: {
   panel: Panel;
+  roster: Member[];
+  navigate: (m: Member) => void;
   editable: OwnershipScope[];
   close: () => void;
   saved: (
@@ -50,6 +64,37 @@ export function CommitteePanel({
   const member = panel.kind === 'add' ? undefined : panel.member;
   const initial = panel.kind === 'add' ? panel : panel.member;
   const deleting = panel.kind === 'remove';
+  const { permissions } = useAuth();
+  const canUpload = permissions?.collections?.media?.create === true;
+  const index = roster.findIndex((m) => m.id === member?.id);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [picture, setPictureFile] = useState<File | null | undefined>();
+  const [preview, setPreview] = useState('');
+  const [dirty, setDirty] = useState(false);
+  const [displayName, setDisplayName] = useState(member?.name || '');
+  const initials = displayName
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((s) => s[0])
+    .join('')
+    .toUpperCase();
+  const source = picture === undefined ? member?.portrait : preview;
+  function setPicture(file: File | null | undefined) {
+    setPictureFile(file);
+    setPreview(file ? URL.createObjectURL(file) : '');
+  }
+  useEffect(
+    () => () => {
+      if (preview) URL.revokeObjectURL(preview);
+    },
+    [preview],
+  );
+  function leave(next?: Member) {
+    if (busy || (dirty && !window.confirm('Discard unsaved profile changes?'))) return;
+    if (next) navigate(next);
+    else close();
+  }
   const dialog = useRef<HTMLDialogElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -57,8 +102,9 @@ export function CommitteePanel({
   useEffect(() => {
     const el = dialog.current!;
     el.showModal();
+    if (panel.kind === 'edit' && panel.photo && canUpload) fileInput.current?.click();
     return () => el.close();
-  }, []);
+  }, [canUpload, panel]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
@@ -82,6 +128,9 @@ export function CommitteePanel({
         role = value('role'),
         year = value('year');
       if (!name || !role) throw Error('Enter a name and role.');
+      const portrait = picture
+        ? (await uploadCommitteePhoto(picture, '/api', undefined, setNotice)).id
+        : picture;
       await saveProfile(
         member?.id,
         {
@@ -93,6 +142,8 @@ export function CommitteePanel({
           university: value('university'),
           course: value('course'),
           linkedin_url: value('linkedin'),
+          bio: value('bio'),
+          portrait,
           _status: 'draft',
         },
         'draft',
@@ -107,9 +158,13 @@ export function CommitteePanel({
       form.querySelectorAll<HTMLInputElement>('input:not([name="year"])').forEach((el) => {
         el.value = '';
       });
-      form.querySelector('details')!.open = false;
+      form.querySelector('textarea')!.value = '';
+      setDirty(false);
+      setPicture(undefined);
+      setDisplayName('');
       form.querySelector<HTMLInputElement>('[name="name"]')!.focus();
     } catch (e) {
+      setNotice('');
       setError((e as Error).message);
     } finally {
       setBusy(false);
@@ -122,18 +177,43 @@ export function CommitteePanel({
       aria-labelledby="cd-panel-title"
       onCancel={(e) => {
         e.preventDefault();
-        if (!busy) close();
+        leave();
       }}
     >
-      <form onSubmit={submit}>
-        <div className="cd-title">
-          <h2 id="cd-panel-title">{deleting ? 'Delete profile?' : member ? 'Edit member' : 'Add member'}</h2>
-          <button type="button" aria-label="Close" disabled={busy} onClick={close}>
-            <X size={20} />
+      <form onSubmit={submit} onChange={() => setDirty(true)}>
+        <div className="cd-card-top">
+          <h2 id="cd-panel-title">
+            {deleting ? 'Delete profile?' : member ? 'Member profile' : 'Add member'}
+          </h2>
+          {!deleting && member && index >= 0 && roster.length > 1 && (
+            <div className="cd-switch">
+              <button
+                type="button"
+                aria-label="Previous member"
+                disabled={busy || !index}
+                onClick={() => leave(roster[index - 1])}
+              >
+                <ChevronLeft size={17} />
+              </button>
+              <span>
+                {index + 1} of {roster.length}
+              </span>
+              <button
+                type="button"
+                aria-label="Next member"
+                disabled={busy || index === roster.length - 1}
+                onClick={() => leave(roster[index + 1])}
+              >
+                <ChevronRight size={17} />
+              </button>
+            </div>
+          )}
+          <button type="button" aria-label="Close" disabled={busy} onClick={() => leave()}>
+            <X size={19} />
           </button>
         </div>
         {deleting && member ? (
-          <>
+          <div className="cd-warning">
             <p>
               <strong>{member.name}</strong> · {chapterName(member.chapter)} · {member.year}
             </p>
@@ -144,91 +224,154 @@ export function CommitteePanel({
               You can restore it as a draft from Recently deleted. Other terms and sign-in access stay
               unchanged.
             </p>
-          </>
+          </div>
         ) : (
-          <>
-            <p>
-              {member?.publication.status === 'published'
-                ? 'Your changes stay private until you publish them.'
-                : 'Drafts are hidden from students.'}
-            </p>
-            <label>
-              Full name
-              <input name="name" required defaultValue={member?.name} autoComplete="off" autoFocus />
-            </label>
-            <label>
-              Role
-              <input name="role" required placeholder="e.g. Director" defaultValue={member?.role} />
-            </label>
-            <div className="cd-pair">
+          <fieldset disabled={busy}>
+            <div className="cd-card-identity">
+              <div className="cd-photo-area">
+                <input
+                  hidden
+                  type="file"
+                  accept="image/*"
+                  aria-label="Choose portrait"
+                  ref={fileInput}
+                  onChange={(e) => {
+                    const file = e.currentTarget.files?.[0];
+                    if (file) setPicture(file);
+                    e.currentTarget.value = '';
+                  }}
+                />
+                <button
+                  type="button"
+                  className="cd-photo"
+                  disabled={!canUpload}
+                  aria-label={source ? 'Replace portrait' : 'Add portrait'}
+                  onClick={() => fileInput.current?.click()}
+                >
+                  {source ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={source} alt="Member portrait" />
+                  ) : (
+                    initials || <Camera size={26} />
+                  )}
+                  {canUpload && (
+                    <span>
+                      <Camera size={15} />
+                    </span>
+                  )}
+                </button>
+                {source && (
+                  <button
+                    type="button"
+                    className="cd-remove-photo"
+                    onClick={() => {
+                      setPicture(null);
+                      setDirty(true);
+                    }}
+                  >
+                    Remove
+                  </button>
+                )}
+              </div>
+              <div>
+                <input
+                  aria-label="Full name"
+                  name="name"
+                  className="cd-card-name"
+                  autoFocus={!member}
+                  placeholder="Full name"
+                  required
+                  autoComplete="off"
+                  defaultValue={member?.name}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                />
+                <input
+                  aria-label="Role"
+                  name="role"
+                  className="cd-card-role"
+                  placeholder="Position or role"
+                  required
+                  defaultValue={member?.role}
+                />
+                <div className="cd-card-org">
+                  <select name="department" aria-label="Department" defaultValue={initial.department}>
+                    {COMMITTEE_DEPARTMENT_GROUPS.map((t) => (
+                      <option key={t.value} value={t.value}>
+                        {t.value === 'unassigned' ? 'Unassigned' : t.label}
+                      </option>
+                    ))}
+                  </select>
+                  <select name="chapter" aria-label="Chapter" defaultValue={initial.chapter}>
+                    {editable.map((s) => (
+                      <option key={s} value={s}>
+                        {chapterName(s)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div className="cd-properties">
               <label>
-                Chapter
-                <select name="chapter" defaultValue={initial.chapter}>
-                  {editable.map((s) => (
-                    <option key={s} value={s}>
-                      {chapterName(s)}
-                    </option>
-                  ))}
-                </select>
+                <CalendarDays size={17} />
+                Committee term
+                <input
+                  name="year"
+                  required
+                  pattern="[0-9]{4}/[0-9]{4}"
+                  placeholder="2026/2027"
+                  defaultValue={initial.year}
+                />
               </label>
               <label>
-                Department
-                <select name="department" defaultValue={initial.department}>
-                  {COMMITTEE_DEPARTMENT_GROUPS.map((t) => (
-                    <option key={t.value} value={t.value}>
-                      {t.label}
-                    </option>
-                  ))}
-                </select>
+                <GraduationCap size={17} />
+                University
+                <input name="university" placeholder="Add university" defaultValue={member?.university} />
+              </label>
+              <label>
+                <BookOpen size={17} />
+                Course
+                <input name="course" placeholder="Add course" defaultValue={member?.course} />
+              </label>
+              <label>
+                <Link2 size={17} />
+                LinkedIn
+                <input
+                  name="linkedin"
+                  type="url"
+                  placeholder="Required to publish"
+                  defaultValue={member?.linkedin}
+                />
               </label>
             </div>
-            <label>
-              Committee term
-              <input
-                name="year"
-                required
-                pattern="[0-9]{4}/[0-9]{4}"
-                placeholder="2026/2027"
-                defaultValue={initial.year}
-              />
+            <label className="cd-about">
+              About
+              <textarea rows={2} name="bio" placeholder="Add a short biography" defaultValue={member?.bio} />
             </label>
-            <details>
-              <summary>Profile details</summary>
-              <label>
-                University
-                <input name="university" defaultValue={member?.university} />
-              </label>
-              <label>
-                Course
-                <input name="course" defaultValue={member?.course} />
-              </label>
-              <label>
-                LinkedIn · required to publish
-                <input name="linkedin" type="url" defaultValue={member?.linkedin} />
-              </label>
-            </details>
-            {member && (
-              <AdminLink className="cd-link" href={'/admin/collections/committee/' + member.id}>
-                Full editor · Portrait and bio
-              </AdminLink>
-            )}
-          </>
+          </fieldset>
         )}
-        <div role="status">{notice}</div>
-        {error && <p role="alert">{error}</p>}
         <div className="cd-save">
-          <button type="submit" disabled={busy} className="cd-add">
+          {error && <p role="alert">{error}</p>}
+          {notice && <p role="status">{notice}</p>}
+          {!deleting && (
+            <span className="cd-card-state" data-live={member?.publication.status === 'published'}>
+              {member?.publication.status === 'published'
+                ? 'Published · Edits save as a draft'
+                : 'Draft · Hidden from students'}
+            </span>
+          )}
+          <button className="cd-add" type="submit" disabled={busy}>
             {busy ? 'Saving…' : deleting ? 'Delete profile' : 'Save draft'}
           </button>
           {panel.kind === 'add' ? (
-            <button type="submit" value="again" disabled={busy}>
+            <button className="cd-another" type="submit" value="again" disabled={busy}>
               Save &amp; add another
             </button>
-          ) : (
-            <button disabled={busy} type="button" onClick={close}>
+          ) : deleting ? (
+            <button type="button" disabled={busy} onClick={() => leave()}>
               Cancel
             </button>
-          )}
+          ) : null}
         </div>
       </form>
     </dialog>

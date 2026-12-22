@@ -4,6 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { CommitteeDirectory } from '@/components/admin/CommitteeDirectory';
 import { groupMembers, type Member } from '@/features/committee/directory';
 
+vi.mock('@payloadcms/ui', () => ({ useAuth: () => ({ permissions: {} }) }));
 vi.mock('@/components/admin/CommitteeStatusCell', () => ({
   CommitteeStatusCell: ({ rowData }: { rowData: Member }) => <button>Publish {rowData.name}</button>,
 }));
@@ -90,6 +91,25 @@ it('prefills the selected department and saves drafts with a name and role', asy
     cleanup();
     Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal');
     Reflect.deleteProperty(HTMLDialogElement.prototype, 'close');
+    vi.unstubAllGlobals();
+  }
+});
+it('sends only the inline field and draft status for a published member', async () => {
+  const api = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ doc: { id: 1 } }) });
+  vi.stubGlobal('fetch', api);
+  try {
+    render(<CommitteeDirectory members={[profile]} editable={['National']} />);
+    fireEvent.click(screen.getByLabelText('Edit role for Amy'));
+    fireEvent.change(screen.getByLabelText('Role for Amy'), { target: { value: 'Chair' } });
+    fireEvent.click(screen.getByLabelText('Save role'));
+    await screen.findByText(/Role saved as a draft/);
+    expect(api.mock.calls[0][0]).toContain('/committee/1?');
+    expect(api.mock.calls[0][0]).toContain('draft=true');
+    expect(JSON.parse(api.mock.calls[0][1].body)).toEqual({ role: 'Chair', _status: 'draft' });
+    fireEvent.change(screen.getByLabelText('Department for Amy'), { target: { value: 'unites' } });
+    await screen.findByText(/Department saved as a draft/);
+    expect(JSON.parse(api.mock.calls[1][1].body)).toEqual({ department: 'unites', _status: 'draft' });
+  } finally {
     vi.unstubAllGlobals();
   }
 });

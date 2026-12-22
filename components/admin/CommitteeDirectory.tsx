@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { CommitteePanel, type Panel, saveProfile } from './CommitteePanel';
+import { RosterFields } from './RosterFields';
 import { EventActionMenu } from './EventActionMenu';
 import {
   BriefcaseBusiness,
@@ -138,6 +139,11 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
   function add(chapter: OwnershipScope, department = 'unassigned') {
     setPanel({ kind: 'add', chapter, department, year });
   }
+  const visibleMembers = shown.flatMap((g) =>
+    g.teams.flatMap((t) =>
+      collapsed[teamKey(g.scope, t.value)] ? [] : t.entries.filter((m) => editable.includes(m.chapter)),
+    ),
+  );
   function profile(m: Member) {
     const canEdit = editable.includes(m.chapter);
     const info = (
@@ -152,9 +158,26 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
     return (
       <li className="cd-member" key={m.id}>
         {canEdit ? (
-          <button className="cd-person" onClick={() => setPanel({ kind: 'edit', member: m })}>
-            {info}
-          </button>
+          <RosterFields
+            member={m}
+            portrait={<Portrait member={m} />}
+            open={(photo) => setPanel({ kind: 'edit', member: m, photo })}
+            saved={(field, value) => {
+              if (field === 'department') {
+                const key = teamKey(m.chapter, value);
+                setCollapsed((prev) => ({ ...prev, [key]: false }));
+              }
+              setNotice({
+                text:
+                  m.name +
+                  ' · ' +
+                  (field === 'role' ? 'Role' : 'Department') +
+                  ' saved as a draft.' +
+                  (m.publication.status === 'published' ? ' Publish changes to update the public page.' : ''),
+              });
+              refresh();
+            }}
+          />
         ) : (
           <AdminLink className="cd-person" href={base + '/' + m.id}>
             {info}
@@ -390,11 +413,15 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
       </div>
       {panel && (
         <CommitteePanel
+          key={panel.kind === 'add' ? 'add' : panel.member.id}
           panel={panel}
+          roster={visibleMembers}
+          navigate={(member) => setPanel({ kind: 'edit', member })}
           editable={editable}
           close={() => setPanel(undefined)}
           saved={(text, undo, term, chapter, department) => {
-            choose(chapter ?? selected);
+            if (panel.kind !== 'edit' || term !== year || (selected && selected !== chapter))
+              choose(chapter ?? selected);
             setYear(term);
             setNotice({ text, undo });
             if (chapter && department)
