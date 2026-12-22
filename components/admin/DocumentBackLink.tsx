@@ -61,6 +61,14 @@ export function CollectionBackLink() {
   const pathname = usePathname();
   if (adminBackTarget(pathname)?.href !== "/admin") return null;
   const slug = pathname.split('/')[3];
+  if (slug === 'committee' || slug === 'sponsors') {
+    const committee = slug === 'committee';
+    return <div className="masca-section-shell">
+      <SectionToolbar collection={slug} actions={<a className="nadi-public" href={committee ? '/committee' : '/'} target="_blank" rel="noopener noreferrer">
+        {committee ? 'View committee' : 'View homepage'} ↗
+      </a>}>{null}</SectionToolbar>
+    </div>;
+  }
   const label = { careers: 'Careers', organisations: 'Organisations', committee: 'Committee', media: 'Media', sponsors: 'Sponsors', users: 'CMS access', events: 'Events' }[slug] || 'Manage';
   return <div className="masca-section-shell"><SectionToolbar collection={slug}><span className="masca-section-toolbar__current">{label}</span></SectionToolbar></div>;
 }

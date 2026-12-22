@@ -312,6 +312,7 @@ function workspaceCollections(): import("payload").CollectionConfig[] { return [
       },
     },
     {
+      forceSelect: { portrait: true },
       slug: "committee",
       labels: { singular: "Committee member", plural: "Committee members" },
       versions: { drafts: true, maxPerDoc: 0 },
@@ -323,6 +324,7 @@ function workspaceCollections(): import("payload").CollectionConfig[] { return [
         description:
           "Create committee profiles as drafts, then publish them when they are ready to appear on the website.",
         components: {
+          beforeListTable: ["/components/admin/DirectoryList#DirectoryTools"],
           beforeList: ["/components/admin/DocumentBackLink#CollectionBackLink", "/components/admin/AdminSearchHelp#AdminSearchHelp"],
           edit: {
             beforeDocumentControls: ["/components/admin/DocumentBackLink#DocumentBackLink"],
@@ -353,6 +355,7 @@ function workspaceCollections(): import("payload").CollectionConfig[] { return [
           description: "Introduce the member as they should appear in the public directory.",
         }),
         {
+          admin: { components: { Cell: "/components/admin/DirectoryList#DirectoryCell" } },
           name: "name",
           type: "text",
           required: true,
@@ -460,6 +463,7 @@ function workspaceCollections(): import("payload").CollectionConfig[] { return [
       },
     },
     {
+      forceSelect: { logo: true },
       slug: "sponsors",
       admin: {
         useAsTitle: "name",
@@ -468,6 +472,7 @@ function workspaceCollections(): import("payload").CollectionConfig[] { return [
         defaultColumns: ["name", "date"],
         description: "Add sponsor details, choose a logo and review before saving. Changes appear on the homepage when saved.",
         components: {
+          beforeListTable: ["/components/admin/DirectoryList#DirectoryTools"],
           beforeList: ["/components/admin/DocumentBackLink#CollectionBackLink", "/components/admin/AdminSearchHelp#AdminSearchHelp"],
           views: { edit: { default: { Component: "/components/admin/SponsorEditor#SponsorEditorView" } } },
           edit: {
@@ -496,6 +501,7 @@ function workspaceCollections(): import("payload").CollectionConfig[] { return [
           type: "text",
           required: true,
           admin: {
+            components: { Cell: "/components/admin/DirectoryList#DirectoryCell" },
             description: "Sponsor name — doubles as the logo's alt text.",
           },
         },

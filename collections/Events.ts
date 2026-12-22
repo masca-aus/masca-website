@@ -132,6 +132,7 @@ export const Events: CollectionConfig = {
     }),
     {
       name: "title",
+      admin: { components: { Cell: "/components/admin/DirectoryList#DirectoryCell" } },
       type: "text",
       required: true,
     },

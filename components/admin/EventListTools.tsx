@@ -35,24 +35,10 @@ export function EventListTools() {
             onClick={() => { setReportsLoaded(true); setReports(!reports); }}
           >
             Reports
-          </button></div>
+          </button><a className="nadi-public" href="/events" target="_blank" rel="noopener noreferrer">View events ↗</a></div>
         }
       >
-        <nav aria-label="Event lists">
-          {[
-            ["current", "Current"],
-            ["archived", "Archived"],
-          ].map(([key, label]) => (
-            <Link
-              key={key}
-              href={eventListHref(params, { view: key as 'current' | 'archived' })}
-              data-tutorial={key === "archived" ? "archived" : undefined} aria-current={view === key ? "page" : undefined}
-            >
-              {label}
-            </Link>
-          ))}
-          <Link data-tutorial="review-queue" href={eventListHref(params, { view: 'review' })} aria-current={view === 'review' ? "page" : undefined}>To be reviewed</Link>
-        </nav>
+        {null}
       </SectionToolbar>
 
       {view === "archived" && (
@@ -88,6 +74,21 @@ export function EventListFilters() {
       !(view === 'review' && ['where[submittedForReview][equals]', 'where[_status][equals]'].includes(key)));
   return (
       <div className="masca-event-filters" aria-label="Event filters">
+        <nav aria-label="Event lists">
+          {[
+            ["current", "Current"],
+            ["archived", "Archived"],
+          ].map(([key, label]) => (
+            <Link
+              key={key}
+              href={eventListHref(params, { view: key as 'current' | 'archived' })}
+              data-tutorial={key === "archived" ? "archived" : undefined} aria-current={view === key ? "page" : undefined}
+            >
+              {label}
+            </Link>
+          ))}
+          <Link data-tutorial="review-queue" href={eventListHref(params, { view: 'review' })} aria-current={view === 'review' ? "page" : undefined}>To be reviewed</Link>
+        </nav>
         <ReportSelect label="Branch" value={branch} options={branchOptions} onChange={value => navigate(eventListHref(params, { branch: value }))} />
         {view !== 'review' && <ReportSelect label="Status" value={status} options={[{value:'all',label:'All statuses'},{value:'draft',label:'Drafts'},{value:'published',label:'Published'}]} onChange={value => navigate(eventListHref(params, { status: value as 'all' | 'draft' | 'published' }))} />}
         {filtered && <Link href={eventListHref(params, { clear: true, branch: "all" })} className="masca-action masca-action--secondary">Clear search &amp; filters</Link>}
