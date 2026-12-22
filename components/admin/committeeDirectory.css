@@ -126,12 +126,27 @@
 .cd-layout nav a {
   margin-left: auto;
 }
+.committee-directory .cd-layout nav select.cd-states {
+  border: 0;
+  border-radius: 0;
+  padding-inline: 0.65rem;
+  background-color: transparent;
+  color: var(--cd-muted);
+  font-size: 0.96rem;
+  min-height: 3rem;
+  cursor: pointer;
+}
+.cd-states option {
+  color: var(--theme-text);
+  background: var(--theme-bg);
+}
+.committee-directory .cd-layout nav select.cd-states[data-selected='true'],
 .committee-directory .cd-layout nav button[aria-pressed='true'] {
   color: var(--cd-blue);
   box-shadow: inset 0 -2px var(--cd-blue);
   font-weight: 600;
 }
-.cd-layout nav :is(button, a):hover,
+.cd-layout nav :is(button, a, select):hover,
 .cd-member:hover,
 .cd-team button:hover,
 .cd-panel button:not(.cd-add):hover {
@@ -560,12 +575,6 @@
   font-size: 0.92rem;
   gap: 0.18rem;
   font-variant-numeric: tabular-nums;
-  padding: 0.08rem 0.42rem;
-  border-radius: 0.4rem;
-  background: var(--cd-soft);
-}
-.committee-directory .cd-layout nav button[aria-pressed='true'] span {
-  background: var(--cd-tint);
 }
 .cd-panel button:disabled {
   cursor: default;

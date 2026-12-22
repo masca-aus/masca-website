@@ -61,7 +61,7 @@ it('scopes edits to the permitted chapter and keeps folds independent while sear
   expect(team.getAttribute('aria-expanded')).toBe('true');
   fireEvent.change(input, { target: { value: '' } });
   expect(team.getAttribute('aria-expanded')).toBe('false');
-  fireEvent.click(screen.getByRole('button', { name: /^MASCA QLD/ }));
+  fireEvent.change(screen.getByLabelText('State or territory'), { target: { value: 'QLD' } });
   expect(screen.queryByText('Amy')).toBeNull();
   fireEvent.change(screen.getByLabelText('Committee term'), { target: { value: '2025/2026' } });
   expect(screen.getByText('Sue')).toBeTruthy();
@@ -126,5 +126,33 @@ it('opens one profile card for all fields, keeping status and delete independent
     Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal');
     Reflect.deleteProperty(HTMLDialogElement.prototype, 'close');
     vi.unstubAllGlobals();
+  }
+});
+
+it('keeps all eight states and territories in one picker and prefills even an empty chapter', () => {
+  Object.assign(HTMLDialogElement.prototype, { showModal: vi.fn(), close: vi.fn() });
+  try {
+    render(
+      <CommitteeDirectory
+        members={members}
+        editable={['National', 'QLD', 'VIC', 'NSW', 'SA', 'TAS', 'WA', 'ACT', 'NT']}
+      />,
+    );
+    const picker = screen.getByLabelText('State or territory') as HTMLSelectElement;
+    expect(picker.options).toHaveLength(9);
+    expect(picker.textContent).toContain('MASCA QLD (1)');
+    expect(picker.textContent).toContain('MASCA NT (0)');
+    fireEvent.change(picker, { target: { value: 'NT' } });
+    expect(screen.queryByText('Amy')).toBeNull();
+    fireEvent.click(screen.getByText('Add member'));
+    expect((document.querySelector('dialog select[name=chapter]') as HTMLSelectElement).value).toBe('NT');
+    fireEvent.click(screen.getByLabelText('Close'));
+    fireEvent.click(screen.getByRole('button', { name: /^MASCA National/ }));
+    expect(screen.getByText('Amy')).toBeTruthy();
+    expect(picker.value).toBe('');
+  } finally {
+    cleanup();
+    Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal');
+    Reflect.deleteProperty(HTMLDialogElement.prototype, 'close');
   }
 });

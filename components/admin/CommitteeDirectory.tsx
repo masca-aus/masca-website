@@ -21,7 +21,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { chapterName, groupMembers, termLabel, type Member } from '@/features/committee/directory';
-import type { OwnershipScope } from '@/features/access/workspacePolicy';
+import { ownershipScopes, type OwnershipScope } from '@/features/access/workspacePolicy';
 import { AdminLink } from './AdminNavigationContext';
 import { CommitteeStatusCell } from './CommitteeStatusCell';
 import { SectionToolbar } from './SectionToolbar';
@@ -79,24 +79,29 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
   const deleted = members.filter((m) => m.deleted && editable.includes(m.chapter));
   const groups = groupMembers(roster, year, '', '');
   const count = groups.reduce((n, g) => n + g.count, 0);
-  const chapters = [
+  const available = ownershipScopes
+    .map((value) => ({
+      value,
+      label: chapterName(value),
+      count: groups.find((g) => g.scope === value)?.count ?? 0,
+    }))
+    .filter((c) => c.count || editable.includes(c.value));
+  const states = available.filter((c) => c.value !== 'National');
+  const top = [
     { value: '', label: 'All chapters', count },
-    ...groups.map((g) => ({
-      value: g.scope,
-      label: chapterName(g.scope),
-      count: g.count,
-    })),
-    ...(trash && deleted.length
-      ? [{ value: 'trash', label: 'Recently deleted', count: deleted.length }]
-      : []),
+    ...available.filter((c) => c.value === 'National'),
   ];
-  const inTrash = scope === 'trash' && !!deleted.length;
+  const bin =
+    trash && deleted.length ? { value: 'trash', label: 'Recently deleted', count: deleted.length } : null;
+  const chapters = [...top, ...states, ...(bin ? [bin] : [])];
   const selected = chapters.some((c) => c.value === scope) ? scope : '';
+  const selectedState = states.find((c) => c.value === selected);
+  const inTrash = selected === 'trash';
   const filtering = Boolean(query.trim() || visibility);
   const shown = groupMembers(roster, year, query, visibility).filter(
     (g) => !selected || selected === g.scope,
   );
-  const selectedScope = editable.find((s) => s === selected) ?? editable[0];
+  const selectedScope = selected && !inTrash ? editable.find((s) => s === selected) : editable[0];
   const collapsed = filtering ? matches : folds;
   const setCollapsed = filtering ? setMatches : setFolds;
   const teamKey = (chapter: string, team: string) => ['cd', year, chapter, team].join('-');
@@ -241,13 +246,37 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
       </div>
       <div className="cd-layout">
         <nav aria-label="Committee chapters">
-          {chapters.map(({ value, label, count }) => (
+          {top.map(({ value, label, count }) => (
             <button key={value} aria-pressed={selected === value} onClick={() => choose(value)}>
-              {value === 'trash' && <Trash2 size={15} />}
               {label}
               <span>{count}</span>
             </button>
           ))}
+          {!!states.length && (
+            <select
+              className="cd-states"
+              aria-label="State or territory"
+              data-selected={!!selectedState}
+              value={selectedState?.value ?? ''}
+              onChange={(e) => choose(e.target.value)}
+            >
+              <option value="" disabled>
+                State chapters
+              </option>
+              {states.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {c.label} ({c.count})
+                </option>
+              ))}
+            </select>
+          )}
+          {bin && (
+            <button aria-pressed={inTrash} onClick={() => choose(bin.value)}>
+              <Trash2 size={15} />
+              {bin.label}
+              <span>{bin.count}</span>
+            </button>
+          )}
           <AdminLink href={base + '?mode=table'}>
             <Table2 size={15} />
             Table &amp; bulk actions
@@ -399,7 +428,11 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
           )}
           {!inTrash && !shown.length && (
             <p>
-              {filtering ? 'No matching members.' : 'No members here yet.'}{' '}
+              {filtering
+                ? 'No matching members.'
+                : selected
+                  ? 'No members in MASCA ' + selected + ' for this term yet.'
+                  : 'No members here yet.'}{' '}
               <button className="cd-link" onClick={() => choose('')}>
                 Show all members
               </button>
