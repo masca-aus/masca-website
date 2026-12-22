@@ -41,6 +41,10 @@ it('separates departments by chapter and term while retaining unexpected departm
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 it('scopes edits to the permitted chapter and keeps folds independent while searching', () => {
   render(<CommitteeDirectory members={members} editable={['QLD']} trash />);
+  expect(screen.getByLabelText('Chapter overview')).toBeTruthy();
+  expect(screen.queryByLabelText('Add chapter')).toBeNull();
+  const input = screen.getByRole('searchbox');
+  fireEvent.change(input, { target: { value: 'cares' } });
   expect(screen.queryByText('Publish Amy')).toBeNull();
   expect(screen.queryByLabelText('More actions for Amy')).toBeNull();
   expect(screen.getByText('Publish John')).toBeTruthy();
@@ -57,14 +61,14 @@ it('scopes edits to the permitted chapter and keeps folds independent while sear
   ).toBe(true);
   fireEvent.click(screen.getByText('Expand all'));
   fireEvent.click(team);
-  const input = screen.getByRole('searchbox');
   fireEvent.change(input, { target: { value: 'amy' } });
   expect(team.getAttribute('aria-expanded')).toBe('true');
   fireEvent.change(input, { target: { value: '' } });
-  expect(team.getAttribute('aria-expanded')).toBe('false');
-  fireEvent.change(screen.getByLabelText('State or territory'), { target: { value: 'QLD' } });
+  expect(screen.getByLabelText('Chapter overview')).toBeTruthy();
+  fireEvent.change(screen.getByLabelText('Chapter'), { target: { value: 'QLD' } });
   expect(screen.queryByText('Amy')).toBeNull();
   fireEvent.change(screen.getByLabelText('Committee term'), { target: { value: '2025/2026' } });
+  fireEvent.click(screen.getByRole('button', { name: /^MASCA National,/ }));
   expect(screen.getByText('Sue')).toBeTruthy();
 });
 it('prefills the selected department and saves drafts with a name and role', async () => {
@@ -73,6 +77,12 @@ it('prefills the selected department and saves drafts with a name and role', asy
   vi.stubGlobal('fetch', api);
   try {
     render(<CommitteeDirectory members={members} editable={['National', 'QLD']} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Add member' }));
+    const select = screen.getByLabelText('Member chapter') as HTMLSelectElement;
+    expect(select.value).toBe('');
+    expect(select.required).toBe(true);
+    fireEvent.click(screen.getByLabelText('Close'));
+    fireEvent.click(screen.getByRole('button', { name: /^MASCA QLD,/ }));
     fireEvent.click(screen.getByLabelText('Add member to MASCA QLD Cares'));
     fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Test Name' } });
     fireEvent.change(screen.getByLabelText('Role'), { target: { value: 'Chair' } });
@@ -101,6 +111,7 @@ it('opens one profile card for all fields, keeping status and delete independent
   vi.stubGlobal('fetch', api);
   try {
     render(<CommitteeDirectory members={[profile]} editable={['National']} trash />);
+    fireEvent.click(screen.getByRole('button', { name: /^MASCA National,/ }));
     expect(screen.queryByLabelText('Edit role for Amy')).toBeNull();
     fireEvent.click(screen.getByText('Publish Amy'));
     expect(screen.queryByLabelText('Full name')).toBeNull();
@@ -137,7 +148,7 @@ it('opens one profile card for all fields, keeping status and delete independent
   }
 });
 
-it('keeps all eight states and territories in one picker and prefills even an empty chapter', () => {
+it('offers only empty permitted chapters for setup and prefills the first member', () => {
   Object.assign(HTMLDialogElement.prototype, { showModal: vi.fn(), close: vi.fn() });
   try {
     render(
@@ -146,18 +157,19 @@ it('keeps all eight states and territories in one picker and prefills even an em
         editable={['National', 'QLD', 'VIC', 'NSW', 'SA', 'TAS', 'WA', 'ACT', 'NT']}
       />,
     );
-    const picker = screen.getByLabelText('State or territory') as HTMLSelectElement;
-    expect(picker.options).toHaveLength(9);
-    expect(picker.textContent).toContain('MASCA QLD (1)');
-    expect(picker.textContent).toContain('MASCA NT (0)');
+    const picker = screen.getByLabelText('Add chapter') as HTMLSelectElement;
+    expect(picker.options).toHaveLength(8);
+    expect(picker.textContent).not.toContain('MASCA QLD');
+    expect(picker.textContent).toContain('MASCA NT');
     fireEvent.change(picker, { target: { value: 'NT' } });
     expect(screen.queryByText('Amy')).toBeNull();
     fireEvent.click(screen.getByText('Add first member'));
     expect((document.querySelector('dialog select[name=chapter]') as HTMLSelectElement).value).toBe('NT');
     fireEvent.click(screen.getByLabelText('Close'));
-    fireEvent.click(screen.getByRole('button', { name: /^MASCA National/ }));
+    fireEvent.click(screen.getByRole('button', { name: /All chapters/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^MASCA National,/ }));
     expect(screen.getByText('Amy')).toBeTruthy();
-    expect(picker.value).toBe('');
+    expect((screen.getByLabelText('Chapter') as HTMLSelectElement).value).toBe('National');
   } finally {
     cleanup();
     Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal');
@@ -183,6 +195,6 @@ it('keeps a full committee compact and lets search bypass both levels', () => {
   fireEvent.click(team);
   expect(team.getAttribute('aria-expanded')).toBe('true');
   fireEvent.click(screen.getByRole('button', { name: /All chapters/ }));
-  fireEvent.click(screen.getByText('Show all members'));
+  fireEvent.change(screen.getByLabelText('Visibility'), { target: { value: 'draft' } });
   expect(screen.getByLabelText('Edit profile for John')).toBeTruthy();
 });

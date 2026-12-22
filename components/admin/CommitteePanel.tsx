@@ -18,7 +18,7 @@ import { useAuth } from '@payloadcms/ui';
 import { uploadCommitteePhoto } from '@/utils/uploadCommitteePhoto';
 
 export type Panel =
-  | { kind: 'add'; chapter: OwnershipScope; department: string; year: string }
+  | { kind: 'add'; chapter?: OwnershipScope; department: string; year: string }
   | { kind: 'edit' | 'remove'; member: Member };
 
 export async function saveProfile(
@@ -126,6 +126,7 @@ export function CommitteePanel({
       const name = value('name'),
         role = value('role'),
         year = value('year');
+      if (!editable.includes(chapter)) throw Error('Choose a chapter.');
       if (!name || !role) throw Error('Enter a name and role.');
       const portrait = picture
         ? (await uploadCommitteePhoto(picture, '/api', undefined, setNotice)).id
@@ -300,7 +301,17 @@ export function CommitteePanel({
                       </option>
                     ))}
                   </select>
-                  <select name="chapter" aria-label="Chapter" defaultValue={initial.chapter}>
+                  <select
+                    name="chapter"
+                    aria-label="Member chapter"
+                    defaultValue={initial.chapter ?? ''}
+                    required
+                  >
+                    {!initial.chapter && (
+                      <option value="" disabled>
+                        Choose chapter
+                      </option>
+                    )}
                     {editable.map((s) => (
                       <option key={s} value={s}>
                         {chapterName(s)}

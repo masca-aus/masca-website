@@ -29,7 +29,6 @@ import { CommitteeStatusCell } from './CommitteeStatusCell';
 import { SectionToolbar } from './SectionToolbar';
 import './committeeDirectory.css';
 
-const compactAt = 24;
 const base = '/admin/collections/committee';
 
 const teamIcons: Record<string, LucideIcon> = {
@@ -70,7 +69,6 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
   const terms = [...new Set(members.map((m) => m.year))].sort().reverse();
   const [year, setYear] = useState(terms[0] ?? '');
   const [scope, setScope] = useState<string>('');
-  const [overviewChoice, setOverviewChoice] = useState<boolean>();
   const [query, setQuery] = useState('');
   const [visibility, setVisibility] = useState('');
   const [folds, setFolds] = useState<Record<string, boolean>>({});
@@ -90,53 +88,28 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
       count: groups.find((g) => g.scope === value)?.count ?? 0,
     }))
     .filter((c) => c.count || editable.includes(c.value));
-  const states = available.filter((c) => c.value !== 'National');
-  const stateOptions = [
-    { label: 'Current rosters', items: states.filter((c) => c.count > 0) },
-    { label: 'Start a roster', items: states.filter((c) => !c.count) },
-  ].map(
-    ({ label, items }) =>
-      items.length > 0 && (
-        <optgroup key={label} label={label}>
-          {items.map((c) => (
-            <option key={c.value} value={c.value}>
-              {c.label} ({c.count})
-            </option>
-          ))}
-        </optgroup>
-      ),
-  );
-  const top = [
-    { value: '', label: 'All chapters', count },
-    ...available.filter((c) => c.value === 'National'),
-  ];
-  const bin =
-    trash && deleted.length ? { value: 'trash', label: 'Recently deleted', count: deleted.length } : null;
-  const chapters = [...top, ...states, ...(bin ? [bin] : [])];
-  const selected = chapters.some((c) => c.value === scope) ? scope : '';
-  const selectedState = states.find((c) => c.value === selected);
-  const inTrash = selected === 'trash';
+  const inactive = available.filter((c) => !c.count);
+  const active = available.find((c) => c.value === scope);
+  const inTrash = scope === 'trash' && !!trash && !!deleted.length;
+  const selected = active?.value ?? (inTrash ? 'trash' : '');
   const filtering = Boolean(query.trim() || visibility);
-  const canShowOverview = !selected && !filtering && groups.length > 1;
-  const overview = canShowOverview && (overviewChoice ?? count >= compactAt);
+  const overview = !selected && !filtering && groups.length > 0;
+  const current = groups.find((g) => g.scope === selected);
   const shown = (filtering ? groupMembers(roster, year, query, visibility) : groups).filter(
     (g) => !selected || selected === g.scope,
   );
   const selectedScope = selected && !inTrash ? editable.find((s) => s === selected) : editable[0];
   const collapsed = filtering ? matches : folds;
-  const startFolded =
-    !filtering && shown.length === 1 && shown[0].count >= compactAt && shown[0].teams.length > 1;
-  const isFolded = (key: string) => collapsed[key] ?? startFolded;
   const setCollapsed = filtering ? setMatches : setFolds;
   const teamKey = (chapter: string, team: string) => ['cd', year, chapter, team].join('-');
   const visibleKeys = shown.flatMap((g) => g.teams.map((t) => teamKey(g.scope, t.value)));
+  const isFolded = (key: string) => collapsed[key] ?? (!filtering && visibleKeys.length > 1);
   const allClosed = visibleKeys.every(isFolded);
   function toggleAll() {
     setCollapsed((prev) => ({ ...prev, ...Object.fromEntries(visibleKeys.map((key) => [key, !allClosed])) }));
   }
   function choose(next: string) {
     setScope(next);
-    setOverviewChoice(undefined);
     setQuery('');
     setVisibility('');
     setMatches({});
@@ -151,8 +124,9 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
     setError('');
     try {
       await saveProfile(m.id, { deletedAt: null, _status: 'draft' }, 'restore');
-      choose('');
+      choose(m.chapter);
       setYear(m.year);
+      setFolds((prev) => ({ ...prev, [['cd', m.year, m.chapter, m.department].join('-')]: false }));
       setNotice({ text: m.name + ' restored as a draft.' });
       refresh();
     } catch (e) {
@@ -161,7 +135,7 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
       setRestoring(false);
     }
   }
-  function add(chapter: OwnershipScope, department = 'unassigned') {
+  function add(chapter: OwnershipScope | undefined, department = 'unassigned') {
     setPanel({ kind: 'add', chapter, department, year });
   }
   const visibleMembers = shown.flatMap((g) =>
@@ -169,7 +143,7 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
       isFolded(teamKey(g.scope, t.value)) ? [] : t.entries.filter((m) => editable.includes(m.chapter)),
     ),
   );
-  const showUniversity = roster.some((m) => m.year === year && m.university);
+  const showUniversity = shown.some((g) => g.teams.some((t) => t.entries.some((m) => m.university)));
   function profile(m: Member) {
     const canEdit = editable.includes(m.chapter);
     const open = () => setPanel({ kind: 'edit', member: m });
@@ -231,211 +205,206 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
           </a>
         }
       >
-        <strong>Committee</strong>
+        {selected ? (
+          <button className="cd-link" onClick={() => choose('')}>
+            All chapters
+          </button>
+        ) : (
+          <strong>Committee</strong>
+        )}
       </SectionToolbar>
       <div className="cd-heading">
         <div>
-          <h1>Committee members</h1>
+          <h1>{inTrash ? 'Recently deleted' : (active?.label ?? 'Committee members')}</h1>
           <p>
-            {count} {count === 1 ? 'member' : 'members'} · {groups.length}{' '}
-            {groups.length === 1 ? 'chapter' : 'chapters'}
+            {inTrash ? (
+              'All terms · Restore a profile as a draft.'
+            ) : active ? (
+              <>
+                {active.count} {active.count === 1 ? 'member' : 'members'} · {current?.teams.length ?? 0}{' '}
+                {current?.teams.length === 1 ? 'department' : 'departments'} · {current?.drafts ?? 0}{' '}
+                {current?.drafts === 1 ? 'draft' : 'drafts'}
+              </>
+            ) : (
+              <>
+                {count} {count === 1 ? 'member' : 'members'} across {groups.length}{' '}
+                {groups.length === 1 ? 'chapter' : 'chapters'}
+              </>
+            )}
           </p>
         </div>
-        <div className="cd-actions">
-          {!!terms.length && (
-            <select
-              aria-label="Committee term"
-              value={year}
-              onChange={(e) => {
-                choose('');
-                setYear(e.target.value);
-              }}
-            >
-              {!terms.includes(year) && <option value={year}>{termLabel(year)}</option>}
-              {terms.map((t) => (
-                <option key={t} value={t}>
-                  {termLabel(t)}
-                </option>
-              ))}
-            </select>
-          )}
-          {selectedScope && (
-            <button className="cd-add" onClick={() => add(selectedScope)}>
-              <Plus size={17} />
-              Add member
-            </button>
-          )}
-        </div>
-      </div>
-      <div className="cd-layout">
-        <nav aria-label="Committee chapters">
-          {top.map(({ value, label, count }) => (
-            <button key={value} aria-pressed={selected === value} onClick={() => choose(value)}>
-              {label}
-              <span>{count}</span>
-            </button>
-          ))}
-          {!!states.length && (
-            <select
-              className="cd-states"
-              aria-label="State or territory"
-              data-selected={!!selectedState}
-              value={selectedState?.value ?? ''}
-              onChange={(e) => choose(e.target.value)}
-            >
-              <option value="" disabled>
-                State chapters
-              </option>
-              {stateOptions}
-            </select>
-          )}
-          {bin && (
-            <button aria-pressed={inTrash} onClick={() => choose(bin.value)}>
-              <Trash2 size={15} />
-              {bin.label}
-              <span>{bin.count}</span>
-            </button>
-          )}
-          <AdminLink href={base + '?mode=table'}>
-            <Table2 size={15} />
-            Table &amp; bulk actions
-          </AdminLink>
-        </nav>
-        <div
-          className="cd-content"
-          data-university={showUniversity}
-          data-trash={!!trash}
-          aria-busy={refreshing}
-        >
-          <div className="cd-mobile">
-            <select aria-label="Chapter" value={selected} onChange={(e) => choose(e.target.value)}>
-              {top.map((c) => (
-                <option key={c.value} value={c.value}>
-                  {c.label} ({c.count})
-                </option>
-              ))}
-              {stateOptions}
-              {bin && (
-                <option value={bin.value}>
-                  {bin.label} ({bin.count})
-                </option>
-              )}
-            </select>
-            <AdminLink href={base + '?mode=table'}>Table view</AdminLink>
-          </div>
-          {!inTrash && (
-            <div className="cd-controls">
-              <label>
-                <Search size={18} />
-                <input
-                  type="search"
-                  aria-label="Search committee"
-                  placeholder="Search members"
-                  value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setMatches({});
-                  }}
-                />
-              </label>
+        {!inTrash && (
+          <div className="cd-actions">
+            {!selected && inactive.length > 0 && (
               <select
-                aria-label="Visibility"
-                value={visibility}
+                className="cd-start"
+                aria-label="Add chapter"
+                value=""
+                onChange={(e) => choose(e.target.value)}
+              >
+                <option value="" disabled>
+                  ＋ Add chapter
+                </option>
+                {inactive.map((c) => (
+                  <option key={c.value} value={c.value}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+            )}
+            {!!terms.length && (
+              <select
+                aria-label="Committee term"
+                value={year}
                 onChange={(e) => {
-                  setVisibility(e.target.value);
-                  setMatches({});
+                  choose('');
+                  setYear(e.target.value);
                 }}
               >
-                <option value="">All statuses</option>
-                <option value="published">Published</option>
-                <option value="draft">Drafts</option>
+                {!terms.includes(year) && <option value={year}>{termLabel(year)}</option>}
+                {terms.map((t) => (
+                  <option key={t} value={t}>
+                    {termLabel(t)}
+                  </option>
+                ))}
               </select>
-              {canShowOverview && (
-                <button className="cd-all" onClick={() => setOverviewChoice(!overview)}>
-                  {overview ? 'Show all members' : 'Chapter overview'}
-                </button>
-              )}
-              {!overview && visibleKeys.length > 1 && (
-                <button className="cd-all" onClick={toggleAll}>
-                  {allClosed ? 'Expand all' : 'Collapse all'}
-                </button>
-              )}
-            </div>
-          )}
-          {notice && (
-            <p role="status">
-              {notice.text}{' '}
-              {notice.undo && (
+            )}
+            {selectedScope && (!active || active.count > 0) && (
+              <button
+                className="cd-add"
+                onClick={() => add(!active && editable.length > 1 ? undefined : selectedScope)}
+              >
+                <Plus size={17} />
+                Add member
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+      <div
+        className="cd-content"
+        data-university={showUniversity}
+        data-trash={!!trash}
+        aria-busy={refreshing}
+      >
+        {!inTrash && (!active || active.count > 0) && (
+          <div className="cd-controls">
+            <label>
+              <Search size={18} />
+              <input
+                type="search"
+                aria-label="Search committee"
+                placeholder={
+                  active ? 'Search within ' + active.label : 'Search members, roles or departments'
+                }
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setMatches({});
+                }}
+              />
+            </label>
+            <select aria-label="Chapter" value={selected} onChange={(e) => choose(e.target.value)}>
+              <option value="">All chapters</option>
+              {groups.map((g) => (
+                <option key={g.scope} value={g.scope}>
+                  {chapterName(g.scope)}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label="Visibility"
+              value={visibility}
+              onChange={(e) => {
+                setVisibility(e.target.value);
+                setMatches({});
+              }}
+            >
+              <option value="">All statuses</option>
+              <option value="published">Published</option>
+              <option value="draft">Drafts</option>
+            </select>
+            {!overview && visibleKeys.length > 1 && (
+              <button className="cd-all" onClick={toggleAll}>
+                {allClosed ? 'Expand all' : 'Collapse all'}
+              </button>
+            )}
+          </div>
+        )}
+        {notice && (
+          <p role="status">
+            {notice.text}{' '}
+            {notice.undo && (
+              <button
+                className="cd-link"
+                disabled={restoring || refreshing}
+                onClick={() => void restore(notice.undo!)}
+              >
+                Undo
+              </button>
+            )}
+          </p>
+        )}
+        {error && <p role="alert">{error}</p>}
+        {inTrash ? (
+          <section>
+            {deleted.map((m) => (
+              <div className="cd-member" key={m.id}>
+                <span>
+                  <strong>{m.name}</strong>
+                  <small>
+                    {chapterName(m.chapter)} · {m.year} · {m.role}
+                  </small>
+                </span>
                 <button
                   className="cd-link"
                   disabled={restoring || refreshing}
-                  onClick={() => void restore(notice.undo!)}
+                  onClick={() => void restore(m)}
                 >
-                  Undo
+                  Restore draft
                 </button>
-              )}
-            </p>
-          )}
-          {error && <p role="alert">{error}</p>}
-          {inTrash ? (
-            <section>
-              <h2>Recently deleted · All terms</h2>
-              {deleted.map((m) => (
-                <div className="cd-member" key={m.id}>
-                  <span>
-                    <strong>{m.name}</strong>
-                    <small>
-                      {chapterName(m.chapter)} · {m.year} · {m.role}
-                    </small>
-                  </span>
-                  <button
-                    className="cd-link"
-                    disabled={restoring || refreshing}
-                    onClick={() => void restore(m)}
-                  >
-                    Restore draft
-                  </button>
-                </div>
-              ))}
-            </section>
-          ) : overview ? (
-            <section aria-label="Chapter overview" className="cd-overview">
-              <div aria-hidden="true">
-                <span>Chapter</span>
-                <span>Departments</span>
-                <span>Members</span>
-                <span>Published</span>
-                <span>Drafts</span>
               </div>
-              {groups.map((g) => (
-                <button
-                  key={g.scope}
-                  onClick={() => choose(g.scope)}
-                  aria-label={
-                    chapterName(g.scope) +
-                    ', ' +
-                    g.teams.length +
-                    ' departments, ' +
-                    g.count +
-                    ' members, ' +
-                    (g.count - g.drafts) +
-                    ' published, ' +
-                    g.drafts +
-                    ' drafts'
-                  }
-                >
-                  <strong>{chapterName(g.scope)}</strong>
-                  <span>{g.teams.length}</span>
-                  <span>{g.count}</span>
-                  <span>{g.count - g.drafts}</span>
-                  <span className={g.drafts ? 'cd-draft-count' : undefined}>{g.drafts}</span>
-                  <ChevronRight size={16} />
-                </button>
-              ))}
-            </section>
-          ) : (
-            shown.map((g) => (
-              <section className="cd-chapter" key={g.scope}>
+            ))}
+          </section>
+        ) : overview ? (
+          <section aria-label="Chapter overview" className="cd-overview">
+            <div aria-hidden="true">
+              <span>Chapter</span>
+              <span>Departments</span>
+              <span>Members</span>
+              <span>Published</span>
+              <span>Drafts</span>
+            </div>
+            {groups.map((g) => (
+              <button
+                key={g.scope}
+                onClick={() => choose(g.scope)}
+                aria-label={
+                  chapterName(g.scope) +
+                  ', ' +
+                  g.teams.length +
+                  ' departments, ' +
+                  g.count +
+                  ' members, ' +
+                  (g.count - g.drafts) +
+                  ' published, ' +
+                  g.drafts +
+                  ' drafts'
+                }
+              >
+                <strong>{chapterName(g.scope)}</strong>
+                <span>{g.teams.length}</span>
+                <span>{g.count}</span>
+                <span>{g.count - g.drafts}</span>
+                <span className={g.drafts ? 'cd-draft-count' : undefined}>{g.drafts}</span>
+                <ChevronRight size={16} />
+              </button>
+            ))}
+          </section>
+        ) : (
+          shown.map((g) => (
+            <section className="cd-chapter" key={g.scope}>
+              {!selected && (
                 <div className="cd-title">
                   <h2>{chapterName(g.scope)}</h2>
                   <small>
@@ -443,73 +412,90 @@ export function CommitteeDirectory({ members, editable, trash }: Props) {
                     {g.drafts === 1 ? 'draft' : 'drafts'}
                   </small>
                 </div>
-                {g.teams.map((team) => {
-                  const id = teamKey(g.scope, team.value);
-                  const folded = isFolded(id);
-                  const TeamIcon = teamIcons[team.value] ?? PanelTop;
-                  return (
-                    <section key={id} className="cd-unit">
-                      <div className="cd-team">
-                        <h3>
-                          <button
-                            aria-expanded={!folded}
-                            aria-controls={id}
-                            onClick={() => setCollapsed({ ...collapsed, [id]: !folded })}
-                          >
-                            <span className="cd-team-icon" data-dept={team.value} aria-hidden="true">
-                              <TeamIcon size={16} />
+              )}
+              {g.teams.map((team) => {
+                const id = teamKey(g.scope, team.value);
+                const folded = isFolded(id);
+                const TeamIcon = teamIcons[team.value] ?? PanelTop;
+                return (
+                  <section key={id} className="cd-unit">
+                    <div className="cd-team">
+                      <h3>
+                        <button
+                          aria-expanded={!folded}
+                          aria-controls={id}
+                          onClick={() => setCollapsed({ ...collapsed, [id]: !folded })}
+                        >
+                          <span className="cd-team-icon" data-dept={team.value} aria-hidden="true">
+                            <TeamIcon size={16} />
+                          </span>
+                          {team.label}
+                          <small>{team.entries.length}</small>
+                          <ChevronDown size={16} />
+                          {folded && (
+                            <span className="cd-summary" aria-hidden="true">
+                              {team.entries
+                                .slice(0, 3)
+                                .map((m) => m.name)
+                                .join(', ')}
+                              {team.entries.length > 3 && ' +' + (team.entries.length - 3)}
                             </span>
-                            {team.label}
-                            <small>{team.entries.length}</small>
-                            <ChevronDown size={16} />
-                            {folded && (
-                              <span className="cd-summary" aria-hidden="true">
-                                {team.entries
-                                  .slice(0, 3)
-                                  .map((m) => m.name)
-                                  .join(', ')}
-                                {team.entries.length > 3 && ' +' + (team.entries.length - 3)}
-                              </span>
-                            )}
-                          </button>
-                        </h3>
-                        {editable.includes(g.scope) && (
-                          <button
-                            aria-label={'Add member to ' + chapterName(g.scope) + ' ' + team.label}
-                            onClick={() => add(g.scope, team.value)}
-                          >
-                            <Plus size={17} />
-                          </button>
-                        )}
-                      </div>
-                      <div id={id} className="cd-fold" inert={folded}>
-                        <ul>{team.entries.map(profile)}</ul>
-                      </div>
-                    </section>
-                  );
-                })}
-              </section>
-            ))
-          )}
-          {!inTrash &&
-            !shown.length &&
-            (!filtering && selected && selectedScope ? (
-              <section className="cd-empty">
-                <h2>{chapterName(selectedScope)}</h2>
-                <p>Save the first member as a draft to start this term’s roster.</p>
-                <button className="cd-link" onClick={() => add(selectedScope)}>
-                  Add first member
-                </button>
-              </section>
-            ) : (
+                          )}
+                        </button>
+                      </h3>
+                      {editable.includes(g.scope) && (
+                        <button
+                          aria-label={'Add member to ' + chapterName(g.scope) + ' ' + team.label}
+                          onClick={() => add(g.scope, team.value)}
+                        >
+                          <Plus size={17} />
+                        </button>
+                      )}
+                    </div>
+                    <div id={id} className="cd-fold" inert={folded}>
+                      <ul>{team.entries.map(profile)}</ul>
+                    </div>
+                  </section>
+                );
+              })}
+            </section>
+          ))
+        )}
+        {!inTrash &&
+          !shown.length &&
+          (!filtering && selected && selectedScope ? (
+            <section className="cd-empty">
+              <h2>Start this chapter</h2>
               <p>
-                {filtering ? 'No matching members.' : 'No members here yet.'}{' '}
-                <button className="cd-link" onClick={() => choose('')}>
-                  Show all members
-                </button>
+                Save the first member as a draft to add {chapterName(selectedScope)} to this term’s roster.
               </p>
-            ))}
-        </div>
+              <button className="cd-add" onClick={() => add(selectedScope)}>
+                Add first member
+              </button>
+            </section>
+          ) : (
+            <p>
+              {filtering ? 'No matching members.' : 'No members here yet.'}{' '}
+              {filtering && (
+                <button className="cd-link" onClick={() => choose(selected)}>
+                  Clear filters
+                </button>
+              )}
+            </p>
+          ))}
+        {!inTrash && (
+          <footer className="cd-tools">
+            <AdminLink href={base + '?mode=table'}>
+              <Table2 size={15} />
+              Bulk actions
+            </AdminLink>
+            {trash && deleted.length > 0 && (
+              <button onClick={() => choose('trash')}>
+                <Trash2 size={15} /> Recently deleted ({deleted.length})
+              </button>
+            )}
+          </footer>
+        )}
       </div>
       {panel && (
         <CommitteePanel
