@@ -1,9 +1,9 @@
+import { trackerSchema } from "@/features/careerTracker/schema";
 import "server-only";
 import pg from "pg";
 import type { Company, Role, Group } from "./model";
 const globals = globalThis as typeof globalThis & { trackerPool?: pg.Pool };
 export function trackerDB() {
-  if (process.env.VERCEL_ENV === "production") throw Error("Preview only.");
   return (globals.trackerPool ??= new pg.Pool({
     connectionString: process.env.DATABASE_URI,
     max: 3,
@@ -19,10 +19,19 @@ export async function loadTracker(includeDrafts = false): Promise<Group[]> {
       CASE WHEN c.logo IS NOT NULL THEN '/api/career-tracker/logos/' || c.id || '?v=' || c.revision END AS "logoUrl",
       COALESCE(jsonb_agg(r.data || jsonb_build_object('id',r.id,'companyId',c.id,'revision',r.revision,'published',r.published)
       ORDER BY r.data->>'title', r.id) FILTER (WHERE r.id IS NOT NULL),'[]') AS roles
-    FROM career_tracker_preview.companies c LEFT JOIN career_tracker_preview.opportunities r
+    FROM ${trackerSchema}.companies c LEFT JOIN ${trackerSchema}.opportunities r
     ON r.company_id=c.id AND ($1 OR r.published)
     GROUP BY c.id HAVING $1 OR count(r.id)>0 ORDER BY lower(c.name),c.id`,
     [includeDrafts],
   );
   return result.rows;
+}
+
+export async function trackerTotals() {
+  const { rows } = await trackerDB().query<{ published: number; drafts: number }>(
+    `SELECT count(*) FILTER (WHERE published)::int AS published,
+            count(*) FILTER (WHERE NOT published)::int AS drafts
+     FROM ${trackerSchema}.opportunities`,
+  );
+  return rows[0];
 }

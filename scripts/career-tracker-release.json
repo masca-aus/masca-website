@@ -3149,7 +3149,7 @@
     ],
     "roles": [
       {
-        "title": "Vehicle Care Business Intern\n",
+        "title": "Vehicle Care Business Intern",
         "program": "Internship",
         "disciplines": [
           "Petroleum Engineering",
@@ -4787,6 +4787,1020 @@
         "status": "Closed",
         "deadline": "",
         "link": "https://www.maxis.com.my/en/about-maxis/career/maxis-graduate-programme/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Khazanah Nasional Berhad",
+    "industries": [
+      "Banking and Finance",
+      "Public Sector"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Khazanah Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://career.khazanah.com.my/",
+        "published": true
+      },
+      {
+        "title": "Khazanah Graduate Trainee Programme (KGTP)",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "31/12/2026",
+        "link": "https://www.khazanah.com.my/for-malaysia-and-its-people/careers/kgtp/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Permodalan Nasional Berhad (PNB)",
+    "industries": [
+      "Banking and Finance",
+      "Public Sector"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "PNB Industrial Training",
+        "program": "Internship",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Economics",
+          "Actuarial Studies",
+          "Business",
+          "Law",
+          "Information Technology",
+          "Data Science",
+          "Property and Real Estate"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.pnb.com.my/en/our-people-en",
+        "published": true
+      },
+      {
+        "title": "PNB Graduate Executive Trainee (PNB GET); MySTEP",
+        "program": "Graduate",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Economics",
+          "Actuarial Studies",
+          "Business",
+          "Law",
+          "Information Technology",
+          "Data Science",
+          "Property and Real Estate"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.pnb.com.my/en/our-people-en",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Employees Provident Fund (EPF / KWSP)",
+    "industries": [
+      "Banking and Finance",
+      "Public Sector"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "EPF / KWSP Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Actuarial Studies",
+          "Business",
+          "Economics",
+          "Law",
+          "Information Technology",
+          "Computer Science",
+          "Data Science",
+          "Cybersecurity"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://careers.kwsp.gov.my/content/internship/?locale=en_GB",
+        "published": true
+      },
+      {
+        "title": "PROTÉGÉ KWSP Programme; EPF Graduate Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/epf-malaysia/jobs-internships/protege-program",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Kumpulan Wang Persaraan (Diperbadankan) (KWAP)",
+    "industries": [
+      "Banking and Finance",
+      "Public Sector"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "KWAP Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Business",
+          "Economics",
+          "Human Resources",
+          "Marketing",
+          "Law",
+          "Property and Real Estate",
+          "Quantity Surveying",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://career.kwap.my/lp/Internship/1669ce1c7f8bca9c/?locale=en_GB",
+        "published": true
+      },
+      {
+        "title": "KWAP Katalyst",
+        "program": "Graduate",
+        "disciplines": [
+          "Accounting",
+          "Finance",
+          "Actuarial Studies",
+          "Economics",
+          "Business",
+          "Data Science",
+          "Artificial Intelligence",
+          "Mechanical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Communications",
+          "Media"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://career.kwap.my/lp/KWAP%20Katalyst/c4466663f55f510d/?locale=en_GB",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Lembaga Tabung Haji (TH)",
+    "industries": [
+      "Banking and Finance",
+      "Public Sector"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Tabung Haji Latihan Industri / Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Business",
+          "Economics",
+          "Information Technology",
+          "Computer Science",
+          "Law",
+          "Communications",
+          "Hospitality and Tourism"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "Website down",
+        "link": "https://www.tabunghaji.gov.my/peluang-kerjaya",
+        "published": true
+      },
+      {
+        "title": "Tabung Haji Graduate Trainee / PROTÉGÉ Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Business",
+          "Economics",
+          "Information Technology",
+          "Computer Science",
+          "Law",
+          "Communications"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "Website down",
+        "link": "https://www.tabunghaji.gov.my/peluang-kerjaya",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Lembaga Tabung Angkatan Tentera (LTAT)",
+    "industries": [
+      "Banking and Finance",
+      "Public Sector"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "LTAT Industrial Training / Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Economics",
+          "Business",
+          "Information Technology",
+          "Law",
+          "Human Resources"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "talent@ltat.gov.my",
+        "published": true
+      },
+      {
+        "title": "LTAT Young Talent Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Economics",
+          "Business",
+          "Information Technology",
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "talent@ltat.gov.my",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Bank Negara Malaysia (BNM)",
+    "industries": [
+      "Banking and Finance",
+      "Public Sector"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "BNM Structured Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "1/2/2027",
+        "link": "https://www.bnm.gov.my/careers/internship/",
+        "published": true
+      },
+      {
+        "title": "Kijang Graduate Programme (KGP)",
+        "program": "Graduate",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "",
+        "link": "https://forms.cloud.microsoft/pages/responsepage.aspx?id=zQDHqiHHUUaY3beFRMlP1u2P_XUO_zFJhXisZkEXolhUM1hINDFBMkk1V0JNV1UxRjIwU1JOUDlLMiQlQCNjPTEu&route=shorturl",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Securities Commission Malaysia (SC)",
+    "industries": [
+      "Banking and Finance",
+      "Public Sector"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Internship@SC",
+        "program": "Internship",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Economics",
+          "Law",
+          "Actuarial Studies",
+          "Data Science",
+          "Statistics",
+          "Information Technology",
+          "Cybersecurity"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.sc.com.my/about/careers/students-and-graduates",
+        "published": true
+      },
+      {
+        "title": "The SC Graduate Management Executive Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Economics",
+          "Law",
+          "Actuarial Studies",
+          "Data Science",
+          "Statistics",
+          "Information Technology",
+          "Cybersecurity",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.sc.com.my/about/careers/students-and-graduates",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Telekom Malaysia (TM)",
+    "industries": [
+      "Telecommunications",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "TM Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Electrical Engineering",
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Cybersecurity",
+          "Data Science",
+          "Artificial Intelligence",
+          "Business",
+          "Marketing"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://tmcareer.tm.com.my/students-graduate/internship",
+        "published": true
+      },
+      {
+        "title": "TM Graduate Program",
+        "program": "Graduate",
+        "disciplines": [
+          "Electrical Engineering",
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Cybersecurity",
+          "Data Science",
+          "Artificial Intelligence",
+          "Business",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://tmcareer.tm.com.my/students-graduate",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Axiata Group Berhad",
+    "industries": [
+      "Telecommunications",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Axiata Internship Programme (AIP)",
+        "program": "Internship",
+        "disciplines": [
+          "All Disciplines"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.axiata.com/axiata-career",
+        "published": true
+      },
+      {
+        "title": "Axiata Graduate Programme (AGP)",
+        "program": "Graduate",
+        "disciplines": [
+          "Business",
+          "Finance",
+          "Economics",
+          "Computer Science",
+          "Data Science",
+          "Artificial Intelligence",
+          "Electrical Engineering",
+          "Law",
+          "Communications",
+          "Media"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.axiata.com/axiata-career",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "CelcomDigi Berhad",
+    "industries": [
+      "Telecommunications",
+      "Technology"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "CelcomDigi Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Data Science",
+          "Artificial Intelligence",
+          "Cybersecurity",
+          "Electrical Engineering",
+          "Business",
+          "Marketing",
+          "Design"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://celcomdigi.jobs.hr.cloud.sap/",
+        "published": true
+      },
+      {
+        "title": "CelcomDigi Young Talent Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Data Science",
+          "Artificial Intelligence",
+          "Cybersecurity",
+          "Electrical Engineering",
+          "Business",
+          "Marketing",
+          "Design"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://corporate.celcomdigi.com/company/young-talent-programme",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Sime Darby Berhad (Sime)",
+    "industries": [
+      "Manufacturing",
+      "Retail"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Sime Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Accounting",
+          "Finance",
+          "Economics",
+          "Business",
+          "Information Technology",
+          "Supply Chain and Logistics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.sime.com/career/new-entrants/",
+        "published": true
+      },
+      {
+        "title": "Sime PROTÉGÉ Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Industrial and Manufacturing Engineering",
+          "Accounting",
+          "Finance",
+          "Economics",
+          "Business",
+          "Information Technology",
+          "Supply Chain and Logistics"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.sime.com/career/new-entrants/",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "UEM Sunrise Berhad",
+    "industries": [
+      "Construction"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "UEM Sunrise Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Property and Real Estate",
+          "Architecture",
+          "Quantity Surveying",
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Finance",
+          "Marketing",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.uemsunrise.com/careers",
+        "published": true
+      },
+      {
+        "title": "UEM Sunrise Graduate Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Property and Real Estate",
+          "Architecture",
+          "Quantity Surveying",
+          "Civil Engineering",
+          "Finance",
+          "Marketing",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.uemsunrise.com/careers",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "UEM Edgenta Berhad",
+    "industries": [
+      "Engineering",
+      "Healthcare"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "UEM Edgenta Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Biomedical Engineering",
+          "Environmental Science",
+          "Information Technology",
+          "Computer Science",
+          "Business",
+          "Human Resources"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "Website down",
+        "link": "https://www.uemedgenta.com/careers",
+        "published": true
+      },
+      {
+        "title": "UEM Edgenta Tech Graduate Trainee Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Computer Science",
+          "Software Engineering",
+          "Information Technology",
+          "Data Science",
+          "Artificial Intelligence",
+          "Cybersecurity",
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Business",
+          "Human Resources"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/uem-edgenta-berhad/jobs-internships?start=0",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "PLUS Malaysia Berhad",
+    "industries": [
+      "Construction",
+      "Engineering"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "PLUS Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Civil Engineering",
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Information Technology",
+          "Cybersecurity",
+          "Data Science",
+          "Finance",
+          "Accounting",
+          "Human Resources",
+          "Communications"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.plus.com.my/career-at-plus/",
+        "published": true
+      },
+      {
+        "title": "Graduate Trainee - Project Chanel - PMB",
+        "program": "Graduate",
+        "disciplines": [
+          "Computer Science",
+          "Software Engineering"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Open",
+        "deadline": "",
+        "link": "https://ennq.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/jobs/preview/1168",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "MISC Berhad",
+    "industries": [
+      "Logistics",
+      "Energy"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "MISC Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Chemical Engineering",
+          "Petroleum Engineering",
+          "Supply Chain and Logistics",
+          "Finance",
+          "Accounting",
+          "Information Technology",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.miscgroup.com/careers",
+        "published": true
+      },
+      {
+        "title": "MISC Executive Graduate Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Mechanical Engineering",
+          "Electrical Engineering",
+          "Chemical Engineering",
+          "Petroleum Engineering",
+          "Supply Chain and Logistics",
+          "Finance",
+          "Accounting",
+          "Information Technology",
+          "Business"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.miscgroup.com/careers",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Malaysia Building Society Berhad (MBSB Bank)",
+    "industries": [
+      "Banking and Finance"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "MBSB Bank Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Business",
+          "Economics",
+          "Information Technology",
+          "Law",
+          "Human Resources"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.mbsb.com/mbsbbank/corporate/our-people",
+        "published": true
+      },
+      {
+        "title": "MBSB Management Trainee Programme; PROTÉGÉ Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Business",
+          "Economics",
+          "Information Technology",
+          "Data Science",
+          "Law"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://www.mbsb.com/mbsbbank/corporate/our-people",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Bank Pembangunan Malaysia Berhad (BPMB)",
+    "industries": [
+      "Banking and Finance",
+      "Public Sector"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "BPMB Industrial Training / Internship",
+        "program": "Internship",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Economics",
+          "Business",
+          "Law",
+          "Information Technology",
+          "Computer Science",
+          "Data Science"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://bpmb.wd3.myworkdayjobs.com/en-US/BPMB_External_Career_Site/details/Industrial-Trainee_-8",
+        "published": true
+      },
+      {
+        "title": "BPMB MySTEP / Graduate Trainee Programme",
+        "program": "Graduate",
+        "disciplines": [
+          "Finance",
+          "Accounting",
+          "Economics",
+          "Business",
+          "Law",
+          "Information Technology",
+          "Computer Science",
+          "Data Science",
+          "Human Resources"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://my.prosple.com/graduate-employers/bank-pembangunan-malaysia-berhad",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "KPJ Healthcare Berhad",
+    "industries": [
+      "Healthcare"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "KPJ Healthcare Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Nursing",
+          "Pharmacy",
+          "Biomedical Science",
+          "Physiotherapy",
+          "Business",
+          "Accounting",
+          "Finance",
+          "Marketing",
+          "Information Technology"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://jcorp.wd102.myworkdayjobs.com/en-GB/KPJ/job/INTERNSHIP_JR000000244",
+        "published": true
+      },
+      {
+        "title": "KPJ Graduate Management Trainee; Nursing & Allied Health Graduate Roles",
+        "program": "Graduate",
+        "disciplines": [
+          "Nursing",
+          "Pharmacy",
+          "Medicine",
+          "Biomedical Science",
+          "Physiotherapy",
+          "Business",
+          "Management",
+          "Accounting",
+          "Finance"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Closed",
+        "deadline": "",
+        "link": "https://kpjhealth.com.my/career",
+        "published": true
+      }
+    ]
+  },
+  {
+    "name": "Pos Malaysia Berhad",
+    "industries": [
+      "Logistics"
+    ],
+    "countries": [
+      "Malaysia"
+    ],
+    "roles": [
+      {
+        "title": "Pos Malaysia Internship Programme",
+        "program": "Internship",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Business",
+          "Marketing",
+          "Information Technology",
+          "Data Science",
+          "Accounting",
+          "Human Resources"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.pos.com.my/careers",
+        "published": true
+      },
+      {
+        "title": "Pos Malaysia Sales Accelerator Graduate Programme; PROTÉGÉ Trainee",
+        "program": "Graduate",
+        "disciplines": [
+          "Supply Chain and Logistics",
+          "Business",
+          "Marketing",
+          "Information Technology",
+          "Data Science",
+          "Industrial and Manufacturing Engineering"
+        ],
+        "country": "Malaysia",
+        "state": "",
+        "status": "Rolling",
+        "deadline": "",
+        "link": "https://www.pos.com.my/careers",
         "published": true
       }
     ]

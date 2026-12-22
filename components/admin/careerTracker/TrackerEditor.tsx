@@ -293,7 +293,7 @@ export function TrackerEditor({ groups, canEdit }: { groups: Group[]; canEdit: b
           </SectionToolbar>
           <header className="tracker-editor__header">
             <div className="tracker-editor__titleLine">
-              <h1 ref={listHeading} tabIndex={-1}>New career tracker</h1>
+              <h1 ref={listHeading} tabIndex={-1}>Career Tracker</h1>
               {canEdit && <div className="tracker-editor__actions">
                 <button className="tracker-editor__button" type="button" onClick={() => open({ kind: "company" })}>Add company</button>
                 <button className="tracker-editor__button tracker-editor__button--filled" type="button"

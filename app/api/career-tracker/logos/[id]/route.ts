@@ -1,3 +1,4 @@
+import { trackerSchema } from "@/features/careerTracker/schema";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { z } from "zod";
@@ -10,12 +11,12 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
   const { id } = await context.params;
   const headers = { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" };
   const missing = () => new Response(null, { status: 404, headers });
-  if (process.env.VERCEL_ENV === "production" || !z.uuid().safeParse(id).success) return missing();
+  if (!z.uuid().safeParse(id).success) return missing();
 
   const { rows } = await trackerDB().query<{ logo: Buffer; published: boolean }>(
-    `SELECT c.logo, EXISTS(SELECT 1 FROM career_tracker_preview.opportunities r
+    `SELECT c.logo, EXISTS(SELECT 1 FROM ${trackerSchema}.opportunities r
        WHERE r.company_id=c.id AND r.published) AS published
-     FROM career_tracker_preview.companies c WHERE c.id=$1 AND c.logo IS NOT NULL`,
+     FROM ${trackerSchema}.companies c WHERE c.id=$1 AND c.logo IS NOT NULL`,
     [id],
   );
   const company = rows[0];

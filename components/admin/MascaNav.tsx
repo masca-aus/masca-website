@@ -17,8 +17,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const groups: { label: string; items: { slug: string; label: string; icon: LucideIcon; color: string; href?: string }[] }[] = [
   { label: "Content", items: [
-    { slug: "careers", label: "Careers", icon: BriefcaseBusiness, color: "#ffcc00" },
-    { slug: "tracker", label: "New career tracker", icon: BriefcaseBusiness, color: "#ffcc00", href: "/admin/new-career-tracker" },
+    { slug: "tracker", label: "Career Tracker", icon: BriefcaseBusiness, color: "#ffcc00", href: "/admin/new-career-tracker" },
     { slug: "events", label: "Events", icon: CalendarDays, color: "#ef476f" },
     { slug: "media-calendar", label: "Media calendar", icon: CalendarDays, color: "#b7b1eb", href: "/admin/media-calendar" },
     { slug: "committee", label: "Committee", icon: Users, color: "#9bdd9b" },

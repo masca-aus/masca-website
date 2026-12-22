@@ -1,4 +1,5 @@
 "use server";
+import { trackerSchema } from "@/features/careerTracker/schema";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { getPayload } from "payload";
@@ -28,7 +29,7 @@ async function saveCompany(db: PoolClient, form: FormData, id: string, revision:
   }
   if (!id) {
     const created = await db.query<{ id: string }>(
-      "INSERT INTO career_tracker_preview.companies(name,industries,logo) VALUES ($1,$2,$3) RETURNING id",
+      `INSERT INTO ${trackerSchema}.companies(name,industries,logo) VALUES ($1,$2,$3) RETURNING id`,
       [name, industries, logo],
     );
     if (form.get("kind") === "role") {
@@ -39,7 +40,7 @@ async function saveCompany(db: PoolClient, form: FormData, id: string, revision:
   }
 
   const result = await db.query(
-    `UPDATE career_tracker_preview.companies SET name=$1, industries=$2, revision=revision+1,
+    `UPDATE ${trackerSchema}.companies SET name=$1, industries=$2, revision=revision+1,
      logo=CASE WHEN $3 THEN $4::bytea ELSE logo END WHERE id=$5 AND revision=$6`,
     [name, industries, hasUpload || form.get("removeLogo") === "true", logo, id, revision],
   );
@@ -56,10 +57,10 @@ async function saveProgram(db: PoolClient, form: FormData, id: string, revision:
   if (!parsed.success) return parsed.error.issues[0].message;
   const data = parsed.data;
   const result = id ? await db.query(
-    "UPDATE career_tracker_preview.opportunities SET data=$1,published=$2,revision=revision+1 WHERE id=$3 AND revision=$4 AND company_id=$5",
+    `UPDATE ${trackerSchema}.opportunities SET data=$1,published=$2,revision=revision+1 WHERE id=$3 AND revision=$4 AND company_id=$5`,
     [data, data.published, id, revision, companyId],
   ) : await db.query(
-    "INSERT INTO career_tracker_preview.opportunities(data,published,company_id) VALUES ($1,$2,$3)",
+    `INSERT INTO ${trackerSchema}.opportunities(data,published,company_id) VALUES ($1,$2,$3)`,
     [data, data.published, companyId],
   );
   return result.rowCount ? "" : stale;
@@ -72,7 +73,7 @@ async function quickUpdate(db: PoolClient, form: FormData, id: string, revision:
   const status = z.enum(statuses).or(z.literal("")).safeParse(form.get("status"));
   if (!draft && !status.success) return "Invalid application status.";
   const result = await db.query(
-    `UPDATE career_tracker_preview.opportunities
+    `UPDATE ${trackerSchema}.opportunities
      SET data = data || $1::jsonb, published = CASE WHEN $2 THEN false ELSE published END,
          revision = revision + 1
      WHERE id = $3 AND company_id = $4 AND revision = $5 AND (NOT published OR $6)`,
@@ -114,5 +115,6 @@ export async function saveTrackerRecord(form: FormData): Promise<string> {
   }
   revalidatePath("/admin/new-career-tracker");
   revalidatePath("/careers/tracker");
+  revalidatePath("/");
   return "";
 }
