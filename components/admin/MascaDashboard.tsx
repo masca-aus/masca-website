@@ -18,7 +18,7 @@ import { DashboardContentMetrics } from './DashboardContentMetrics';
 import './dashboard.css';
 
 const tools = {
-  careers: { name: 'Careers', Icon: Briefcase, description: 'Opportunities and applications', action: 'Add opportunity' },
+  careers: { name: 'Career Tracker', Icon: Briefcase, description: 'Opportunities and applications', action: 'Add opportunity' },
   events: { name: 'Events', Icon: CalendarDays, description: 'Events and public submissions', action: 'Create event' },
   committee: { name: 'Committee', Icon: Users, description: 'Members, roles and portraits', action: 'Add member' },
   sponsors: { name: 'Sponsors', Icon: Handshake, description: 'Partners and sponsorships', action: 'Add sponsor' },
@@ -35,8 +35,19 @@ export async function MascaDashboard({ initPageResult, searchParams }: {
   if (account && (account.status !== 'active' || !isWorkspaceEmail(account.email))) return null;
   const view = (searchParams?.view ?? req.query?.view) === 'metrics' ? 'metrics' : 'workspace';
   const context = dashboardContext(account, searchParams?.branch ?? req.query?.branch);
-  const tasks = loadDashboardTasks(req, account, context, { summaryOnly: true });
-  const content = loadDashboardContent(req, account, context);
+  const trackerHref = '/admin/new-career-tracker';
+  const totals = orderedAreas(account).includes('careers')
+    ? import('@/features/careerTracker/store').then(({ trackerTotals }) => trackerTotals()).catch(() => undefined)
+    : Promise.resolve(undefined);
+  // The tracker is national. The review queue still receives public submissions.
+  const tasks = Promise.all([loadDashboardTasks(req, account, context, { summaryOnly: true }), totals])
+    .then(([rows, counts]) => rows.map(row => row.area === 'careers'
+      ? { ...row, drafts: counts?.drafts, draftHref: trackerHref }
+      : row));
+  const content = Promise.all([loadDashboardContent(req, account, context), totals])
+    .then(([rows, counts]) => rows.map(row => row.area === 'careers'
+      ? { ...row, status: counts ? 'ready' as const : 'unavailable' as const, count: counts?.published, href: trackerHref }
+      : row));
   return <DashboardContent account={account} context={context} view={view}
     summary={<Suspense fallback={<DashboardSummaryLoading account={account} context={context} />}><StreamedSummary account={account} context={context} tasks={tasks} content={content} /></Suspense>}
     contentMetrics={<Suspense fallback={<p role="status">Loading published content…</p>}><StreamedContentMetrics account={account} context={context} content={content} /></Suspense>}
@@ -58,7 +69,7 @@ function SummaryCard({ title, caption, rows, kind }: { title: string; caption: s
     <p>{complete ? caption : 'Some counts are unavailable.'}</p>
     <div className="masca-dashboard__stat-links">
       {rows.map(row => <Link key={row.area} href={row.href}>
-        <span className="masca-dashboard__stat-area">{tools[row.area].name}</span>
+        <span className="masca-dashboard__stat-area">{row.area === 'careers' && kind === 'review' ? 'Career submissions' : tools[row.area].name}</span>
         <span className="masca-dashboard__stat-count">{row.count ?? '—'}</span>
         <ArrowRight size={13} aria-hidden="true" />
       </Link>)}
@@ -69,9 +80,9 @@ function ContentRow({ area, account, context }: { area: PermissionArea; account?
   const { name, Icon, description, action } = tools[area];
   const scoped = contentAreas.includes(area as ContentArea);
   const editable = !account || (scoped ? areaScopes(account, area as ContentArea, context.branch).length > 0 : mayEditArea(account, area));
-  const href = collectionLink(area, scoped && context.branch !== 'all' ? { owningScope: { equals: context.branch } } : undefined);
+  const href = area === 'careers' ? '/admin/new-career-tracker' : collectionLink(area, scoped && context.branch !== 'all' ? { owningScope: { equals: context.branch } } : undefined);
   const createHref = `/admin/collections/${area}/create${scoped && context.branch !== 'all' ? `?branch=${context.branch}` : ''}`;
-  return <div className="masca-dashboard__content-row"><span className="masca-dashboard__content-icon" data-area={area}><Icon size={21} aria-hidden="true" /></span><div className="masca-dashboard__content-label"><h3><Link href={href}>{name}</Link></h3><p>{description}</p></div><div className="masca-dashboard__row-actions"><Link className="masca-dashboard__manage" href={href}>{editable ? 'Manage' : 'Browse'}</Link>{editable && <Link className="masca-dashboard__add" href={createHref}>{action}</Link>}</div></div>;
+  return <div className="masca-dashboard__content-row"><span className="masca-dashboard__content-icon" data-area={area}><Icon size={21} aria-hidden="true" /></span><div className="masca-dashboard__content-label"><h3><Link href={href}>{name}</Link></h3><p>{description}</p></div><div className="masca-dashboard__row-actions"><Link className="masca-dashboard__manage" href={href}>{editable ? 'Manage' : 'Browse'}</Link>{editable && area !== 'careers' && <Link className="masca-dashboard__add" href={createHref}>{action}</Link>}</div></div>;
 }
 
 export function DashboardContent({ account, context = dashboardContext(account), tasks = [], content = [], view = 'workspace', websiteInsights, summary, contentMetrics }: {

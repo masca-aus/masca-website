@@ -1,4 +1,5 @@
 import {createChangeToken,submitChangeRequest} from '../features/submissions/listingChanges.ts';
+import { melbourneToday } from '../utils/careers.ts';
 import assert from 'node:assert/strict';
 import type { Payload } from 'payload';
 import { publicCareerSubmission, publicEventSubmission } from '../features/access/publicSubmissionContext.ts';
@@ -11,7 +12,7 @@ export async function verifyPublicSubmissions(payload:Payload) {
   for(const old of leftovers.docs)await payload.delete({collection,id:old.id,req,overrideAccess:true});
   let id:number|undefined;
   try {
-   const data=collection==='careers'?{title:'Submission verification',company:'Test only',type:'internship',country:'Australia',state:'QLD',city:'Brisbane',workMode:'onsite',international:'yes',studyLevels:['any'],description:'Temporary submission to verify moderation.',applyUrl:'https://example.org/apply',added:'2026-10-01'}:{title:'Submission verification',organisation:'MASCA',description:'Temporary submission to verify moderation.',venue:'Brisbane',state:'QLD',startDate:'2027-10-01T08:00:00.000Z',reviewStatus:'pending'};
+   const data=collection==='careers'?{title:'Submission verification',company:'Test only',type:'internship',country:'Australia',state:'QLD',city:'Brisbane',workMode:'onsite',international:'yes',studyLevels:['any'],description:'Temporary submission to verify moderation.',applyUrl:'https://example.org/apply',added:melbourneToday()}:{title:'Submission verification',organisation:'MASCA',description:'Temporary submission to verify moderation.',venue:'Brisbane',state:'QLD',startDate:new Date(Date.now() + 30 * 86_400_000).toISOString(),reviewStatus:'pending'};
    const doc=await payload.create({collection,draft:true,overrideAccess:true,context:collection==='careers'?{publicCareerSubmission}:{publicEventSubmission},data:{...data,owningScope:'National',_status:'draft',submittedForReview:true,contactName:'Test',contactEmail:'test@example.org'} as never});id=doc.id;
    const saved=await payload.findByID({collection,id,draft:true,overrideAccess:false,req});
    assert.equal(saved.submittedForReview,true);

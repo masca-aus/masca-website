@@ -2,19 +2,20 @@ import Link from "next/link"
 
 import Button from "@/components/Button"
 import CompanyMark from "@/app/(frontend)/careers/CompanyMark"
-import { ClosingChip, WorkingRightsBadge } from "@/app/(frontend)/careers/JobBadges"
-import type { Job } from "@/utils/careers"
-import { getCMSCareerBoard } from "@/features/careers/publicCareers"
+import { loadTracker } from "@/features/careerTracker/store"
+import { trackerLogo } from "@/features/careerTracker/trackerLogo"
 
-// Home-page spotlight for the /careers board. It uses the same published CMS
-// records as the public board, and rows deep-link into it via ?job=.
-
-const PREVIEW_COUNT = 3
+type SpotlightRole = { id: string; companyId: string; company: string; logoUrl?: string; location: string; title: string; status: string }
 
 export default async function CareerSpotlightSection() {
-  const board = await getCMSCareerBoard()
-  const jobs = board.status === "ok" ? board.jobs : []
-  const preview = jobs.slice(0, PREVIEW_COUNT)
+  const groups = await loadTracker().catch((error) => {
+    console.error("Career spotlight unavailable", error)
+    return []
+  })
+  const jobs = groups.flatMap(group => group.roles
+    .filter(role => role.status === "Open" || role.status === "Rolling")
+    .map(role => ({ ...role, company: group.name, logoUrl: trackerLogo(group), location: role.country })))
+  const preview = jobs.slice(0, 3)
 
   return (
     <section className="bg-blue-600">
@@ -30,11 +31,11 @@ export default async function CareerSpotlightSection() {
           </header>
 
           <p className="text-gray-300">
-            Browse internships, graduate roles and part-time jobs in Australia and Malaysia.
+            Browse internships and graduate programs in Australia and Malaysia.
           </p>
 
           <p className="border-t border-white/15 pt-6 text-gray-300">
-            Check each listing for location, closing dates and working rights.
+            Check each listing for location, disciplines and closing dates.
           </p>
 
           <div className="mt-2 flex flex-wrap gap-4">
@@ -57,7 +58,7 @@ export default async function CareerSpotlightSection() {
   )
 }
 
-function BoardPeek({ jobs, total }: { jobs: Job[]; total: number }) {
+function BoardPeek({ jobs, total }: { jobs: SpotlightRole[]; total: number }) {
   return (
     <div className="flex w-full max-w-xl flex-col gap-4 rounded-xl bg-white p-5 shadow-brand md:p-6">
       <div className="flex items-center justify-between gap-4">
@@ -81,7 +82,7 @@ function BoardPeek({ jobs, total }: { jobs: Job[]; total: number }) {
           {jobs.map((job) => (
             <li key={job.id}>
               <Link
-                href={`/careers?job=${encodeURIComponent(job.id)}`}
+                href={`/careers/tracker#employer-${job.companyId}`}
                 className="flex gap-3 rounded-2xl border-2 border-transparent bg-white p-4 shadow-md transition-[transform,box-shadow,border-color] hover:-translate-y-0.5 hover:border-blue-600 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
                 <CompanyMark name={job.company} logoUrl={job.logoUrl} />
@@ -90,17 +91,12 @@ function BoardPeek({ jobs, total }: { jobs: Job[]; total: number }) {
                     <span className="line-clamp-2 min-w-0 flex-1 basis-40 text-body font-bold leading-tight text-blue-600">
                       {job.title}
                     </span>
-                    <ClosingChip job={job} />
+                    <span className="text-body-sm">{job.status}</span>
                   </div>
                   <p className="truncate text-body-sm text-gray-700">
                     {job.company}
                     {job.location && <span className="text-gray-700/80"> · {job.location}</span>}
                   </p>
-                  {job.country?.key !== "malaysia" && (
-                    <div className="flex flex-wrap gap-1.5">
-                      <WorkingRightsBadge value={job.international} compact />
-                    </div>
-                  )}
                 </div>
               </Link>
             </li>

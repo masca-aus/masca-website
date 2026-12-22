@@ -14,6 +14,9 @@ if [ "${VERCEL_ENV:-}" != "production" ] && [ "${MEDIA_CALENDAR_ENABLED:-}" = "t
     *) echo "Calendar preview requires its isolated settings; refusing the default migration step." >&2; exit 1 ;;
   esac
 fi
+if [ "${VERCEL_ENV:-}" = "preview" ] || [ "${VERCEL_ENV:-}" = "production" ]; then
+  node --experimental-strip-types scripts/init-career-tracker.mts
+fi
 if [ "${MEDIA_CALENDAR_ENABLED:-}" = "true" ] && [ "${VERCEL_ENV:-}" != "production" ]; then
   node --experimental-strip-types scripts/init-calendar-preview.mts
   npm run build

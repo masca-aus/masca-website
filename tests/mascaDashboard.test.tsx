@@ -12,7 +12,7 @@ describe('original workspace with summary cards', () => {
     const html = renderToStaticMarkup(<DashboardContent account={account} context={dashboardContext(account, 'QLD')} tasks={[task]} content={[{ area: 'careers', status: 'ready', count: 4, href: '/admin/collections/careers?live=QLD' }, { area: 'events', status: 'ready', count: 3, href: '/admin/collections/events?live=QLD' }]} />);
     expect(html).toContain('Your workspace'); expect(html).toContain('name="branch" value="QLD"');
     expect(html).toContain('href="/admin/collections/careers?live=QLD"'); expect(html).toContain('href="/admin/collections/careers?review=QLD"');
-    expect(html).toContain('href="/admin/collections/careers/create?branch=QLD"'); expect(html).toContain('Opportunities and applications'); expect(html).toContain('Manage');
+    expect(html).toContain('href="/admin/new-career-tracker"'); expect(html).toContain('Opportunities and applications'); expect(html).toContain('Manage');
     expect(html).not.toContain('/events/create'); expect(html).not.toContain('/media/create');
     expect(html).toContain('aria-label="Published"'); expect(html).toContain('<strong>7</strong>');
     expect(html).toContain('aria-label="Drafts"'); expect(html).toContain('aria-label="To review"');
@@ -50,7 +50,7 @@ it('keeps the chosen branch across workspace and metrics navigation', () => {
   expect(html).toContain('name="view" value="metrics"');
   expect(html).toContain('Website report');
   expect(html).toContain('Published content by section');
-  expect(html).toContain('Add opportunity');
+  expect(html).toContain('Career Tracker');
   expect(html).toContain('aria-label="To review"');
   expect(html).not.toContain('Sponsors');
 });

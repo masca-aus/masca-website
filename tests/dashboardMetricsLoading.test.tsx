@@ -1,6 +1,7 @@
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
 import type { PayloadRequest } from 'payload';
 vi.mock('server-only', () => ({}));
+vi.mock('@/features/careerTracker/store', () => ({ trackerTotals: vi.fn().mockResolvedValue({ published: 3, drafts: 0 }) }));
 vi.mock('@/features/dashboard/dashboardTasks', () => ({loadDashboardTasks:vi.fn().mockResolvedValue([])}));
 vi.mock('@/features/dashboard/dashboardContent', () => ({loadDashboardContent:vi.fn().mockResolvedValue([])}));
 vi.mock('@/features/analytics/websiteAnalytics', () => ({loadWebsiteAnalytics:vi.fn().mockResolvedValue({status:'setup'})}));
@@ -54,7 +55,7 @@ it('renders usable tools while summary queries are still pending, then shares th
  finishTasks([]);
  const summaryChild = shell!.props.summary.props.children;
  const metricsChild = shell!.props.contentMetrics.props.children;
- expect(renderToStaticMarkup(await summaryChild.type(summaryChild.props))).toContain('<strong>8</strong>');
+ expect(renderToStaticMarkup(await summaryChild.type(summaryChild.props))).toContain('<strong>11</strong>');
  expect(renderToStaticMarkup(await metricsChild.type(metricsChild.props))).toContain('Published content by section');
  expect(loadDashboardContent).toHaveBeenCalledOnce();
  expect(loadDashboardTasks).toHaveBeenCalledWith(req, expect.anything(), expect.anything(), { summaryOnly: true });
