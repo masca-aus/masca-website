@@ -1,7 +1,28 @@
 'use client';
 
-import { useState } from 'react';
-import { ArrowUpRight, ChevronDown, Plus, Search, Table2, Pencil, X } from 'lucide-react';
+import { useState, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
+import { CommitteePanel, type Panel, saveProfile } from './CommitteePanel';
+import { EventActionMenu } from './EventActionMenu';
+import {
+  BriefcaseBusiness,
+  FileText,
+  HeartHandshake,
+  Megaphone,
+  Users,
+  Wallet,
+  PanelTop,
+  type LucideIcon,
+  ArrowUpRight,
+  ChevronDown,
+  Plus,
+  Search,
+  Table2,
+  Landmark,
+  LayoutGrid,
+  MapPin,
+  Trash2,
+} from 'lucide-react';
 import { chapterName, groupMembers, termLabel, type Member } from '@/features/committee/directory';
 import type { OwnershipScope } from '@/features/access/workspacePolicy';
 import { AdminLink } from './AdminNavigationContext';
@@ -11,95 +32,377 @@ import './committeeDirectory.css';
 
 const base = '/admin/collections/committee';
 
+const teamIcons: Record<string, LucideIcon> = {
+  chairs: Landmark,
+  secretariat: FileText,
+  treasury: Wallet,
+  careers: BriefcaseBusiness,
+  cares: HeartHandshake,
+  amplifies: Megaphone,
+  unites: Users,
+};
+
 function Portrait({ member }: { member: Member }) {
   const [failed, setFailed] = useState(false);
-  const initials = member.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('');
-  return <span className="cd-avatar" aria-hidden="true">
-    {member.portrait && !failed
-      // eslint-disable-next-line @next/next/no-img-element
-      ? <img src={member.portrait} loading="lazy" alt="" onError={() => setFailed(true)} />
-      : initials.toUpperCase()}
-  </span>;
+  const initials = member.name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('');
+  return (
+    <span className="cd-avatar" aria-hidden="true">
+      {member.portrait && !failed ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={member.portrait} loading="lazy" alt="" onError={() => setFailed(true)} />
+      ) : (
+        initials.toUpperCase()
+      )}
+    </span>
+  );
 }
 
-function Profile({ member, editable }: { member: Member; editable: boolean }) {
-  const href = base + '/' + member.id;
-  return <li className="cd-member">
-    <AdminLink href={href} className="cd-identity"><Portrait member={member} />
-      <span><strong>{member.name}</strong>{member.university && <small>{member.university}</small>}</span>
-    </AdminLink>
-    <span className="cd-role">{member.role}</span>
-    {editable ? <CommitteeStatusCell cellData={member.publication}
-      rowData={{ id: member.id, name: member.name, owningScope: member.chapter }} /> :
-      <span className="cd-read-status">{member.publication.status === 'published' ? 'Published' : 'Draft'}
-        {member.publication.hasChanges && ' · Unpublished changes'}</span>}
-    <AdminLink href={href} className="cd-edit" aria-label={(editable ? 'Edit ' : 'View ') + member.name}>
-      {editable ? <><Pencil size={14} /> Edit</> : 'View'}
-    </AdminLink>
-  </li>;
-}
+type Props = { members: Member[]; editable: OwnershipScope[]; trash?: boolean };
 
-export function CommitteeDirectory({ members, editable }: { members: Member[]; editable: OwnershipScope[] }) {
-  const terms = [...new Set(members.map(m => m.year))].sort().reverse();
+export function CommitteeDirectory({ members, editable, trash }: Props) {
+  const router = useRouter();
+  const [refreshing, start] = useTransition();
+  const terms = [...new Set(members.map((m) => m.year))].sort().reverse();
   const [year, setYear] = useState(terms[0] ?? '');
-  const [search, setSearch] = useState('');
-  const [status, setStatus] = useState('');
-  const [open, setOpen] = useState<Record<string, boolean>>({});
-  const groups = groupMembers(members, year, search, status);
-  const count = groups.reduce((sum, g) => sum + g.count, 0);
-  const matching = Boolean(search.trim() || status);
-  const expandedAt = (scope: OwnershipScope, index: number) => open[scope] ?? (matching || index === 0);
-  const allOpen = groups.every((group, i) => expandedAt(group.scope, i));
-  function reset() { setSearch(''); setStatus(''); setOpen({}); }
-  return <section className="committee-directory">
-    <SectionToolbar collection="committee" actions={<a href="/committee" target="_blank" rel="noopener noreferrer">View public committee <ArrowUpRight size={16} /></a>}>
-      <strong>Committee</strong>
-    </SectionToolbar>
-    <div className="cd-heading">
-      <h1>Committee members</h1>
-      <div>
-        {terms.length > 0 && <select aria-label="Committee term" value={year} onChange={e => {setYear(e.target.value); reset();}}>
-          {terms.map(t => <option key={t} value={t}>{termLabel(t)}</option>)}
-        </select>}
-        {editable.length > 0 && <AdminLink className="cd-add" href={base + '/create'}><Plus size={17} /> Add member</AdminLink>}
-      </div>
-    </div>
-    <div className="cd-controls">
-      <label><Search size={18} /><input type="search" aria-label="Search committee" placeholder="Search members, roles, departments or chapters"
-        value={search} onChange={e => { setSearch(e.target.value); setOpen({}); }} /></label>
-      <div role="group" aria-label="Visibility">
-        {['','published','draft'].map((v,i) => <button key={v} type="button" aria-pressed={status === v}
-          onClick={() => {setStatus(v); setOpen({});}}>{['All','Published','Drafts'][i]}</button>)}
-      </div>
-    </div>
-    <div className="cd-summary">
-      <span aria-live="polite">{count} {count === 1 ? 'member' : 'members'} · {groups.length} {groups.length === 1 ? 'chapter' : 'chapters'}</span>
-      {groups.length > 1 && <button type="button" onClick={() => setOpen(Object.fromEntries(groups.map(g => [g.scope, !allOpen])))}>
-        {allOpen ? 'Collapse all' : 'Expand all'}
-      </button>}
-      <AdminLink href={base + '?mode=table'}><Table2 size={15} /> Table &amp; bulk actions</AdminLink>
-    </div>
-    {!count && <div className="cd-empty">{matching ? <>No matching members. <button onClick={reset}><X size={14} /> Clear filters</button></> : 'No committee members yet.'}</div>}
-    {groups.map(({ scope, teams, count, drafts }, index) => {
-      const expanded = expandedAt(scope, index);
-      const canEdit = editable.includes(scope);
-      return <section className="cd-chapter" key={scope}>
-        <h2><button type="button" aria-expanded={expanded} aria-controls={'chapter-' + scope}
-          onClick={() => setOpen({ ...open, [scope]: !expanded })}>
-          <ChevronDown size={18} /><strong>{chapterName(scope)}</strong>
-          <span>{count} {count === 1 ? 'member' : 'members'}</span>
-          <small>{count - drafts} published{drafts > 0 && <em> · {drafts} {drafts === 1 ? 'draft' : 'drafts'}</em>}</small>
-        </button></h2>
-        <div id={'chapter-' + scope} hidden={!expanded}>
-          {expanded && teams.map(team => <section key={team.value}>
-            <h3>{team.label} <span>{team.entries.length}</span></h3>
-            <ul>{team.entries.map(member => <Profile key={member.id} member={member} editable={canEdit} />)}</ul>
-          </section>)}
-          {canEdit && <AdminLink className="cd-inline" href={base + '/create?branch=' + scope}>
-            <Plus size={16} /> Add member to {chapterName(scope)}
-          </AdminLink>}
+  const [scope, setScope] = useState<string>('');
+  const [query, setQuery] = useState('');
+  const [visibility, setVisibility] = useState('');
+  const [folds, setFolds] = useState<Record<string, boolean>>({});
+  const [matches, setMatches] = useState<Record<string, boolean>>({});
+  const [panel, setPanel] = useState<Panel>();
+  const [notice, setNotice] = useState<{ text: string; undo?: Member }>();
+  const [restoring, setRestoring] = useState(false);
+  const [error, setError] = useState('');
+  const roster = members.filter((m) => !m.deleted);
+  const deleted = members.filter((m) => m.deleted && editable.includes(m.chapter));
+  const groups = groupMembers(roster, year, '', '');
+  const count = groups.reduce((n, g) => n + g.count, 0);
+  const chapters = [
+    { value: '', label: 'All chapters', count, Icon: LayoutGrid },
+    ...groups.map((g) => ({
+      value: g.scope,
+      label: chapterName(g.scope),
+      count: g.count,
+      Icon: g.scope === 'National' ? Landmark : MapPin,
+    })),
+    ...(trash && deleted.length
+      ? [{ value: 'trash', label: 'Recently deleted', count: deleted.length, Icon: Trash2 }]
+      : []),
+  ];
+  const inTrash = scope === 'trash' && !!deleted.length;
+  const selected = chapters.some((c) => c.value === scope) ? scope : '';
+  const filtering = Boolean(query.trim() || visibility);
+  const shown = groupMembers(roster, year, query, visibility).filter(
+    (g) => !selected || selected === g.scope,
+  );
+  const selectedScope = editable.find((s) => s === selected) ?? editable[0];
+  const collapsed = filtering ? matches : folds;
+  const setCollapsed = filtering ? setMatches : setFolds;
+  const teamKey = (chapter: string, team: string) => ['cd', year, chapter, team].join('-');
+  const visibleKeys = shown.flatMap((g) => g.teams.map((t) => teamKey(g.scope, t.value)));
+  const allClosed = visibleKeys.every((key) => collapsed[key]);
+  function toggleAll() {
+    setCollapsed((prev) => ({ ...prev, ...Object.fromEntries(visibleKeys.map((key) => [key, !allClosed])) }));
+  }
+  function choose(next: string) {
+    setScope(next);
+    setQuery('');
+    setVisibility('');
+    setMatches({});
+    setNotice(undefined);
+    setError('');
+  }
+  function refresh() {
+    start(() => router.refresh());
+  }
+  async function restore(m: Member) {
+    setRestoring(true);
+    setError('');
+    try {
+      await saveProfile(m.id, { deletedAt: null, _status: 'draft' }, 'restore');
+      choose('');
+      setYear(m.year);
+      setNotice({ text: m.name + ' restored as a draft.' });
+      refresh();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setRestoring(false);
+    }
+  }
+  function add(chapter: OwnershipScope, department = 'unassigned') {
+    setPanel({ kind: 'add', chapter, department, year });
+  }
+  function profile(m: Member) {
+    const canEdit = editable.includes(m.chapter);
+    const info = (
+      <>
+        <Portrait member={m} />
+        <span>
+          <strong>{m.name}</strong>
+          <small>{m.role}</small>
+        </span>
+      </>
+    );
+    return (
+      <li className="cd-member" key={m.id}>
+        {canEdit ? (
+          <button className="cd-person" onClick={() => setPanel({ kind: 'edit', member: m })}>
+            {info}
+          </button>
+        ) : (
+          <AdminLink className="cd-person" href={base + '/' + m.id}>
+            {info}
+          </AdminLink>
+        )}
+        {canEdit ? (
+          <CommitteeStatusCell
+            cellData={m.publication}
+            rowData={{ id: m.id, name: m.name, owningScope: m.chapter }}
+          />
+        ) : (
+          <small>
+            {m.publication.status === 'published' ? 'Published' : 'Draft'}
+            {m.publication.hasChanges ? ' · Unpublished changes' : ''}
+          </small>
+        )}
+        {canEdit && (
+          <div className="cd-more">
+            <EventActionMenu
+              label={'Actions for ' + m.name}
+              text="•••"
+              options={[
+                { value: 'edit', label: 'Edit profile' },
+                ...(trash ? [{ value: 'remove', label: 'Delete profile…' }] : []),
+              ]}
+              onChoose={(action) => setPanel({ kind: action === 'remove' ? 'remove' : 'edit', member: m })}
+            />
+          </div>
+        )}
+      </li>
+    );
+  }
+  return (
+    <section className="committee-directory">
+      <SectionToolbar
+        collection="committee"
+        actions={
+          <a href="/committee" target="_blank" rel="noopener noreferrer">
+            View public committee <ArrowUpRight size={16} />
+          </a>
+        }
+      >
+        <strong>Committee</strong>
+      </SectionToolbar>
+      <div className="cd-heading">
+        <div>
+          <h1>Committee members</h1>
+          <p>
+            {count} {count === 1 ? 'member' : 'members'} · {groups.length}{' '}
+            {groups.length === 1 ? 'chapter' : 'chapters'}
+          </p>
         </div>
-      </section>;
-    })}
-  </section>;
+        <div className="cd-actions">
+          {!!terms.length && (
+            <select
+              aria-label="Committee term"
+              value={year}
+              onChange={(e) => {
+                choose('');
+                setYear(e.target.value);
+              }}
+            >
+              {!terms.includes(year) && <option value={year}>{termLabel(year)}</option>}
+              {terms.map((t) => (
+                <option key={t} value={t}>
+                  {termLabel(t)}
+                </option>
+              ))}
+            </select>
+          )}
+          {selectedScope && (
+            <button className="cd-add" onClick={() => add(selectedScope)}>
+              <Plus size={17} />
+              Add member
+            </button>
+          )}
+        </div>
+      </div>
+      <div className="cd-layout">
+        <nav aria-label="Committee chapters">
+          <strong>Chapters</strong>
+          {chapters.map(({ value, label, count, Icon }) => (
+            <button key={value} aria-pressed={selected === value} onClick={() => choose(value)}>
+              <Icon size={16} />
+              {label}
+              <span>{count}</span>
+            </button>
+          ))}
+          <AdminLink href={base + '?mode=table'}>
+            <Table2 size={15} />
+            Table &amp; bulk actions
+          </AdminLink>
+        </nav>
+        <div className="cd-content" aria-busy={refreshing}>
+          <div className="cd-mobile">
+            <select aria-label="Chapter" value={selected} onChange={(e) => choose(e.target.value)}>
+              {chapters.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {c.label} ({c.count})
+                </option>
+              ))}
+            </select>
+            <AdminLink href={base + '?mode=table'}>Table view</AdminLink>
+          </div>
+          {!inTrash && (
+            <div className="cd-controls">
+              <label>
+                <Search size={18} />
+                <input
+                  type="search"
+                  aria-label="Search committee"
+                  placeholder="Search members"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setMatches({});
+                  }}
+                />
+              </label>
+              <select
+                aria-label="Visibility"
+                value={visibility}
+                onChange={(e) => {
+                  setVisibility(e.target.value);
+                  setMatches({});
+                }}
+              >
+                <option value="">All statuses</option>
+                <option value="published">Published</option>
+                <option value="draft">Drafts</option>
+              </select>
+              {visibleKeys.length > 1 && (
+                <button className="cd-all" onClick={toggleAll}>
+                  {allClosed ? 'Expand all' : 'Collapse all'}
+                </button>
+              )}
+            </div>
+          )}
+          {notice && (
+            <p role="status">
+              {notice.text}{' '}
+              {notice.undo && (
+                <button
+                  className="cd-link"
+                  disabled={restoring || refreshing}
+                  onClick={() => void restore(notice.undo!)}
+                >
+                  Undo
+                </button>
+              )}
+            </p>
+          )}
+          {error && <p role="alert">{error}</p>}
+          {inTrash ? (
+            <section>
+              <h2>Recently deleted · All terms</h2>
+              {deleted.map((m) => (
+                <div className="cd-member" key={m.id}>
+                  <span>
+                    <strong>{m.name}</strong>
+                    <small>
+                      {chapterName(m.chapter)} · {m.year} · {m.role}
+                    </small>
+                  </span>
+                  <button
+                    className="cd-link"
+                    disabled={restoring || refreshing}
+                    onClick={() => void restore(m)}
+                  >
+                    Restore draft
+                  </button>
+                </div>
+              ))}
+            </section>
+          ) : (
+            shown.map((g) => (
+              <section className="cd-chapter" key={g.scope}>
+                <div className="cd-title">
+                  <h2>{chapterName(g.scope)}</h2>
+                  <small>
+                    {g.count} {g.count === 1 ? 'member' : 'members'} · {g.drafts}{' '}
+                    {g.drafts === 1 ? 'draft' : 'drafts'}
+                  </small>
+                </div>
+                {g.teams.map((team) => {
+                  const id = teamKey(g.scope, team.value);
+                  const folded = !!collapsed[id];
+                  const TeamIcon = teamIcons[team.value] ?? PanelTop;
+                  return (
+                    <section key={id} className="cd-unit">
+                      <div className="cd-team">
+                        <h3>
+                          <button
+                            aria-expanded={!folded}
+                            aria-controls={id}
+                            onClick={() => setCollapsed({ ...collapsed, [id]: !folded })}
+                          >
+                            <span className="cd-team-icon" data-dept={team.value} aria-hidden="true">
+                              <TeamIcon size={16} />
+                            </span>
+                            {team.label}
+                            <small>{team.entries.length}</small>
+                            <ChevronDown size={16} />
+                          </button>
+                        </h3>
+                        {editable.includes(g.scope) && (
+                          <button
+                            aria-label={'Add member to ' + chapterName(g.scope) + ' ' + team.label}
+                            onClick={() => add(g.scope, team.value)}
+                          >
+                            <Plus size={17} />
+                          </button>
+                        )}
+                      </div>
+                      <div id={id} className="cd-fold" inert={folded}>
+                        <ul>{team.entries.map(profile)}</ul>
+                      </div>
+                    </section>
+                  );
+                })}
+              </section>
+            ))
+          )}
+          {!inTrash && !shown.length && (
+            <p>
+              {filtering ? 'No matching members.' : 'No members here yet.'}{' '}
+              <button className="cd-link" onClick={() => choose('')}>
+                Show all members
+              </button>
+            </p>
+          )}
+        </div>
+      </div>
+      {panel && (
+        <CommitteePanel
+          panel={panel}
+          editable={editable}
+          close={() => setPanel(undefined)}
+          saved={(text, undo, term, chapter, department) => {
+            choose(chapter ?? selected);
+            setYear(term);
+            setNotice({ text, undo });
+            if (chapter && department)
+              setFolds((prev) => ({ ...prev, [['cd', term, chapter, department].join('-')]: false }));
+            refresh();
+          }}
+        />
+      )}
+    </section>
+  );
 }

@@ -314,6 +314,7 @@ function workspaceCollections(): import("payload").CollectionConfig[] { return [
     {
       forceSelect: { portrait: true },
       slug: "committee",
+      trash: workspaceSchema() === "cms_auth_preview",
       labels: { singular: "Committee member", plural: "Committee members" },
       versions: { drafts: true, maxPerDoc: 0 },
       admin: {

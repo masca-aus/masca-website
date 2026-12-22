@@ -7,6 +7,9 @@ export type Member = {
   name: string;
   role: string;
   university: string;
+  course?: string;
+  linkedin?: string;
+  deleted?: boolean;
   chapter: OwnershipScope;
   department: string;
   year: string;

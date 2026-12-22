@@ -28,6 +28,11 @@ if (tables.rows[0].count > 0) await connection.query(reviewSchemaSQL("cms_auth_p
 if (tables.rows[0].count > 0) await connection.query(listingEmailSchemaSQL("cms_auth_preview"));
 if (tables.rows[0].count > 0) await connection.query(changeRequestSchemaSQL("cms_auth_preview"));
 if (tables.rows[0].count > 0) await connection.query(departmentSchemaSQL("cms_auth_preview"));
+// Enable reversible removal only in the isolated committee prototype.
+if (tables.rows[0].count > 0) await connection.query(`
+  ALTER TABLE cms_auth_preview.committee ADD COLUMN IF NOT EXISTS deleted_at timestamptz;
+  ALTER TABLE cms_auth_preview._committee_v ADD COLUMN IF NOT EXISTS version_deleted_at timestamptz;
+`);
 await connection.end();
 process.env.WORKSPACE_INIT_SCHEMA =
   tables.rows[0].count === 0 ? "true" : "false";
