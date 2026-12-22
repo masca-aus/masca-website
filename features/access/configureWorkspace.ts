@@ -245,7 +245,11 @@ export function configureWorkspace(
             required: true,
             defaultValue: ({ user, req }) => defaultCreationScope(accountOf(user), area, req?.query?.branch),
             options: [...ownershipScopes],
-            admin: {
+            admin: area === "committee" ? {
+              className: "masca-committee-step masca-committee-step-0",
+              disableBulkEdit: true,
+              components: { Field: "/components/admin/CommitteeChapterField#CommitteeChapterField" },
+            } : {
               hidden: true,
               description:
                 "The team responsible for this record. Independent of the public event/job location.",

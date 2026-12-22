@@ -1,0 +1,110 @@
+.committee-directory {
+  --cd-line: color-mix(in srgb, var(--theme-elevation-200) 62%, var(--theme-bg));
+  --cd-soft: color-mix(in srgb, #8390ba 7%, var(--theme-bg));
+  --cd-tint: color-mix(in srgb, #6174dc 10%, var(--theme-bg));
+  --cd-blue: #222980;
+  --cd-muted: var(--theme-elevation-650);
+  margin: 1rem auto 4rem;
+  max-width: 96rem;
+  padding: 0 var(--gutter-h);
+  container: directory / inline-size;
+}
+[data-theme="dark"] .committee-directory { --cd-blue: #bbc6ff; }
+.committee-directory :is(h1,h2,h3,ul,li) { margin: 0; padding: 0; list-style: none; }
+.committee-directory :where(a,button:not(.masca-status-action__trigger)) { color: inherit; cursor: pointer; font: inherit; text-decoration: none; }
+.committee-directory button:not(.masca-status-action__trigger) { border: none; background: transparent; }
+.committee-directory a, .cd-heading, .cd-heading > div, .cd-controls, .cd-controls label, .cd-controls > div,
+.cd-summary, .cd-chapter h2 button, .cd-chapter h3 {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.committee-directory .masca-section-toolbar a:hover, .committee-directory .cd-summary a:hover, .cd-identity:hover strong { text-decoration: underline; }
+.cd-heading, .cd-summary, .cd-controls { justify-content: space-between; flex-wrap: wrap; }
+.cd-heading { margin: 1.8rem 0 1.5rem; }
+.cd-heading h1 { font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -.035em; font-weight: 600; }
+.cd-heading select, .cd-heading .cd-add, .cd-chapter-field select {
+  border: 1px solid var(--theme-elevation-200);
+  border-radius: .6rem;
+  padding: .6rem .9rem;
+  min-height: 2.9rem;
+  font: inherit;
+  font-weight: 500;
+  color: var(--theme-text);
+  background: var(--theme-bg);
+}
+.cd-heading .cd-add { color: white; background: var(--masca-blue); border-color: transparent; }
+.cd-heading .cd-add:hover { background: #28288c; }
+.cd-controls label { flex: 1 1 22rem; background: var(--cd-soft); border-radius: .75rem; padding: 0 1rem; color: var(--cd-muted); }
+.cd-controls input[type="search"] { border: 0; padding: 0; min-width: 0; width: 100%; height: 3.4rem; color: var(--theme-text); background: transparent; font: inherit; }
+.cd-controls > div { border-radius: .75rem; padding: .25rem; background: var(--cd-soft); gap: .25rem; }
+.cd-controls button { flex: 1; height: 2.9rem; border-radius: .55rem; padding: 0 1.2rem; color: var(--cd-muted); }
+.cd-controls button[aria-pressed=true] { background: var(--theme-bg); color: var(--cd-blue); box-shadow: 0 1px 4px #11134821; font-weight: 600; }
+.cd-summary { margin: 1.3rem 0 1rem; font-size: .95rem; color: var(--cd-muted); }
+.cd-chapter { border-radius: 1rem; border: 1px solid var(--cd-line); margin-bottom: .85rem; }
+.cd-chapter h2 { font-size: 1rem; font-weight: 400; }
+.cd-chapter h2 button { width: 100%; text-align: left; padding: 1.2rem; border-radius: 1rem; gap: 1rem; }
+.cd-chapter h2 button:hover, .cd-member:hover { background: var(--cd-soft); }
+.cd-chapter h2 button[aria-expanded=true] { background: var(--cd-tint); color: var(--cd-blue); border-radius: 1rem 1rem 0 0; }
+.cd-chapter h2 button[aria-expanded=false] svg { transform: rotate(-90deg); }
+.cd-chapter h2 strong { font-size: 1.2rem; font-weight: 650; }
+.cd-chapter h2 span, .cd-chapter h2 small { color: var(--cd-muted); font-size: .95rem; }
+.cd-chapter h2 small { margin-left: auto; }
+.cd-chapter h2 em { font-style: normal; font-weight: 550; }
+.cd-chapter h3 { padding: 1.15rem 1.5rem .55rem; font-size: 1.05rem; font-weight: 650; }
+.cd-chapter h3 span { color: var(--cd-muted); font-size: .9rem; font-weight: 500; }
+.cd-chapter section + section { border-top: 1px solid var(--cd-line); }
+.cd-chapter .cd-member {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(10rem, .65fr) auto;
+  gap: 1rem;
+  padding: .8rem 1.5rem;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.cd-identity { min-width: 0; }
+.cd-identity small { display: block; color: var(--cd-muted); margin-top: .2rem; font-size: .9rem; }
+.cd-avatar {
+  background: var(--cd-tint);
+  color: var(--cd-blue);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  font-weight: 600;
+  font-size: .95rem;
+  overflow: hidden;
+}
+.cd-avatar img { object-fit: cover; width: 100%; height: 100%; }
+.cd-member .cd-edit { border: 1px solid var(--cd-line); border-radius: .55rem; padding: .55rem .85rem; }
+.cd-member .cd-edit:hover { border-color: var(--cd-blue); color: var(--cd-blue); }
+.cd-chapter .cd-inline { border-top: 1px solid var(--cd-line); padding: 1rem 1.5rem; color: var(--cd-blue); font-weight: 550; }
+.cd-empty { padding: 2rem 0; text-align: center; }
+.cd-empty button { text-decoration: underline; }
+.cd-chapter-field { display: grid; gap: .6rem; margin-bottom: 1.5rem; }
+.cd-chapter-field small { color: var(--theme-elevation-650); }
+.committee-directory :is(a,button,input,select):focus-visible { outline: 2px solid #777be0; outline-offset: 2px; }
+@container directory (max-width: 660px) {
+  .cd-controls > div, .cd-heading > div { width: 100%; justify-content: space-between; }
+  .cd-chapter h2 button { display: grid; grid-template-columns: auto 1fr auto; gap: .3rem .7rem; padding: 1rem; }
+  .cd-chapter h2 small { margin: 0; grid-column: 2 / -1; }
+  .cd-chapter .cd-member { grid-template-columns: 1fr auto; padding: .85rem 1rem; gap: .45rem; }
+  .cd-member .cd-edit { grid-area: 1 / 2; }
+  .cd-member .cd-role, .cd-member .masca-status-action, .cd-member .masca-wizard-badge, .cd-member .cd-read-status { grid-column: 1 / -1; margin-left: 3.55rem; }
+  .cd-chapter h3 { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cd-chapter h2 svg, .cd-chapter h2 button, .cd-member { transition: background-color .18s ease, transform .18s ease; }
+  .cd-chapter > div:not([hidden]) { animation: cd-reveal .2s ease-out; }
+}
+@keyframes cd-reveal { from { opacity: 0; transform: translateY(-4px); } }
+.cd-summary button { margin-left: auto; padding: .35rem; }
+.cd-summary button:hover { text-decoration: underline; }
+.cd-read-status { color: var(--cd-muted); font-size: .94rem; }
+@container directory (max-width: 430px) {
+  .cd-summary { font-size: .9rem; gap: .4rem; }
+  .cd-summary a { gap: .25rem; }
+  .cd-heading select { max-width: 48%; }
+}

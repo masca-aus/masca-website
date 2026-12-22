@@ -72,6 +72,7 @@ export function DirectoryTools() {
   const sort = String(query.sort || (committee ? 'name' : '-date'));
   return <div className="nadi-tools">
     <span className="nadi-total" aria-live="polite"><Icon size={17} />{data?.totalDocs} {unit}{data?.totalDocs === 1 ? '' : 's'}</span>
+    {committee && <AdminLink href="/admin/collections/committee">Group by chapter</AdminLink>}
     {committee && <nav aria-label="Profile visibility">
       {['', 'published', 'draft'].map((value, index) => {
         const next = new URLSearchParams(params.toString());

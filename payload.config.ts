@@ -333,7 +333,7 @@ function workspaceCollections(): import("payload").CollectionConfig[] { return [
             PublishButton: "/components/admin/CommitteeEditor#CommitteePublishControl",
             UnpublishButton: "/components/admin/CommitteeEditor#CommitteeUnpublishControl",
           },
-          views: { edit: { default: { Component: "/components/admin/CommitteeEditor#CommitteeEditorView" }, versions: { tab: { label: "Change history" } } } },
+          views: { list: { Component: "/components/admin/CommitteeList#CommitteeList" }, edit: { default: { Component: "/components/admin/CommitteeEditor#CommitteeEditorView" }, versions: { tab: { label: "Change history" } } } },
         },
       },
       // Public requests only see published profiles. Editors can see drafts.

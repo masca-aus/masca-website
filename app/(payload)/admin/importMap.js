@@ -1,3 +1,5 @@
+import { CommitteeChapterField as CommitteeChapterField_910cec99f1b83ab3c81bbb8eeee81053 } from '../../../components/admin/CommitteeChapterField'
+import { CommitteeList as CommitteeList_45567486d4c4de111cd11759bc9159b5 } from '../../../components/admin/CommitteeList'
 import { DirectoryTools as DirectoryTools_519d027e822e887526d4cf3ff0ce7369 } from '../../../components/admin/DirectoryList'
 import { DirectoryCell as DirectoryCell_519d027e822e887526d4cf3ff0ce7369 } from '../../../components/admin/DirectoryList'
 import { CMSStatusHeading as CMSStatusHeading_f45eec8b84c53ac532890f2ee67945df } from '../../../components/admin/CMSStatusHeading'
@@ -108,6 +110,8 @@ export const importMap = {
   "/components/admin/EventReviewField#EventReviewField": EventReviewField_5a421c0e67930f3c32456aa664ce8801,
   "/components/admin/EventEditorFields#EventEditorFooter": EventEditorFooter_cc3f89cc91de38306fe76806fb36c1a8,
   "/components/admin/EventStatusCell#EventPublicationStatusCell": EventPublicationStatusCell_332664cf88e7bd66848f8853819758ec,
+  "/components/admin/CommitteeList#CommitteeList": CommitteeList_45567486d4c4de111cd11759bc9159b5,
+  "/components/admin/CommitteeChapterField#CommitteeChapterField": CommitteeChapterField_910cec99f1b83ab3c81bbb8eeee81053,
   "/components/admin/DirectoryList#DirectoryCell": DirectoryCell_519d027e822e887526d4cf3ff0ce7369,
   "/components/admin/DirectoryList#DirectoryTools": DirectoryTools_519d027e822e887526d4cf3ff0ce7369,
   "/components/admin/EventListTools#EventListFilters": EventListFilters_4ba022488e422c6519ecbc907b2586d7,

@@ -84,7 +84,7 @@ function CommitteeReview({ image }: { image?: string }) {
   return <div className="masca-committee-review">
     <div className="masca-committee-review__identity">{image && /* eslint-disable-next-line @next/next/no-img-element */
       <img src={image} alt={value('name')} width={96} height={120} decoding="async" />}
-      <div><h3>{value('name')}</h3><p>{value('role')} · {value('year')}</p></div></div>
+      <div><h3>{value('name')}</h3><p>{Boolean(data.owningScope) && <>MASCA {String(data.owningScope)} · </>}{value('role')} · {value('year')}</p></div></div>
     {COMMITTEE_STEPS.slice(0, 3).map(({ title }, index) => <section className="masca-overview-section" key={title}><div><h4>{title}</h4>
       {index === 0 && <p>{[data.university, data.course].filter(Boolean).join(' · ') || 'No university or course provided'}</p>}
       {index === 1 && <p>{COMMITTEE_DEPARTMENT_OPTIONS.find(option => option.value === data.department)?.label || value('department')} · {value('year')}</p>}
