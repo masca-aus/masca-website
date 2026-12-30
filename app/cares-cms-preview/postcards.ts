@@ -13,6 +13,14 @@ export type Postcard = {
 };
 
 const notes = [
+  "At Monash Clayton or in the city? Ask who’s heading to the next Malaysian student dinner from your campus.",
+  "New to St Lucia? Ask the Brisbane group where to find halal lunch between classes at UQ.",
+  "Moving to Sydney from Malaysia? Ask how long the trip from your suburb to UNSW or Sydney Uni really takes.",
+  "Shopping for pandan or belacan? Ask which Asian grocer is easiest to reach from Curtin or UWA.",
+  "First Raya in Adelaide? Message MASCA SA on Instagram to ask about open houses or a student potluck.",
+  "Facing your first Canberra winter? Ask students at ANU or UC where to buy a warm jacket second-hand.",
+];
+const previousNotes = [
   "Coming on your own? Try asking in the group chat, “Is anyone going to the next event?”",
   "New to Brisbane? Say hello in the group chat and ask who else is settling in this week.",
   "Looking for familiar faces in Sydney? Ask if anyone from your campus is going to the next meetup.",
@@ -73,7 +81,9 @@ function read(raw: string | null): Postcard[] {
       typeof card.whatsappUrl === "string" &&
       !postcardError(card)
     )
-      return card;
+      return card.note === previousNotes[i]
+        ? { ...card, note: notes[i] }
+        : card;
     return {
       note: notes[i],
       instagramUrl: s.instagramUrl,
