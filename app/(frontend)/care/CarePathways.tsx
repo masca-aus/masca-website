@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useState } from "react";
 import styles from "./care.module.css";
+import { scrollBehavior } from "./scrollBehavior";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -69,6 +70,7 @@ export default function CarePathways({
   return (
     <section
       id="choose-a-path"
+      tabIndex={-1}
       aria-labelledby="choose-a-path-heading"
       className={`container ${styles.section}`}
     >
@@ -80,7 +82,6 @@ export default function CarePathways({
         {pathways.map((path) => {
           const Icon = icons[path.icon];
           const open = active === path.id;
-          const count = path.children.length;
           const id = "path-" + path.slug;
           return (
             <Fragment key={path.id}>
@@ -89,18 +90,33 @@ export default function CarePathways({
                 className={styles.card}
                 id={id}
                 aria-expanded={open}
-                aria-controls={open ? id + "-topics" : undefined}
+                aria-controls={id + "-topics"}
                 onClick={(event) => {
                   const button = event.currentTarget;
-                  if (!open)
-                    requestAnimationFrame(() => {
-                      // Folding a taller panel above can move the new selection off screen.
-                      if (button.getBoundingClientRect().top < 80)
-                        button.scrollIntoView({
-                          block: "start",
-                          behavior: "instant",
-                        });
-                    });
+                  if (!open) {
+                    // On narrow screens, earlier rows can still be folding
+                    // after a quick switch. Aim for the card's final position.
+                    const bounds = button.getBoundingClientRect();
+                    let top = bounds.top;
+                    for (const panel of button.parentElement!.querySelectorAll<HTMLElement>(
+                      '[role="region"]',
+                    )) {
+                      if (panel.offsetTop < button.offsetTop)
+                        top -= panel.offsetHeight;
+                    }
+                    const inset = parseFloat(
+                      getComputedStyle(button).scrollMarginTop,
+                    );
+                    if (
+                      top < inset ||
+                      top + bounds.height + inset > window.innerHeight
+                    ) {
+                      window.scrollBy({
+                        top: top - inset,
+                        behavior: scrollBehavior(),
+                      });
+                    }
+                  }
                   setActive(open ? null : path.id);
                   history.replaceState(
                     history.state,
@@ -123,16 +139,16 @@ export default function CarePathways({
                 </span>
                 <ChevronDown className={styles.chevron} size={19} aria-hidden />
               </button>
-              {open && (
-                <div
-                  key={path.id}
-                  id={id + "-topics"}
-                  role="region"
-                  aria-label={path.title}
-                  className={styles.topics}
-                >
-                  {count ? (
-                    path.children.map((item) => (
+              <div
+                className={styles.panel}
+                id={id + "-topics"}
+                role="region"
+                aria-label={path.title}
+                inert={!open}
+              >
+                <div>
+                  <div className={styles.topics}>
+                    {path.children.map((item) => (
                       <Link href={guidePath(item.slug)} key={item.id}>
                         <strong>{item.title}</strong>
                         <ArrowRight size={18} aria-hidden />
@@ -140,15 +156,10 @@ export default function CarePathways({
                           <span>{item.shortDescription}</span>
                         )}
                       </Link>
-                    ))
-                  ) : (
-                    <p>
-                      Resources for {path.title} are coming soon.{" "}
-                      <a href="mailto:cares@masca.org.au">Email MASCA Cares</a>
-                    </p>
-                  )}
+                    ))}
+                  </div>
                 </div>
-              )}
+              </div>
             </Fragment>
           );
         })}
