@@ -16,7 +16,7 @@ const footerSections: { heading: string; links: FooterLink[] }[] = [
       { label: "Careers", href: "/careers" },
       { label: "Post on our page", href: "/submit" },
       { label: "MASCA NSW", href: "https://www.mascansw.com.au/", external: true },
-      { label: "Welfare", href: "/welfare" },
+      { label: "Cares", href: "/care" },
       { label: "MASCAvoice", href: "https://mascavoice.kit.com/posts", external: true },
       { label: "Muafakat Games", href: "https://muafakatgames.com/?preview=home", external: true },
     ],

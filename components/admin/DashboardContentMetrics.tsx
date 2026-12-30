@@ -1,6 +1,6 @@
 import { AdminLink as Link } from './AdminNavigationContext';
 import type { PermissionArea } from '@/features/access/workspacePolicy';
-const labels: Record<PermissionArea, string> = { events: 'Events', careers: 'Career Tracker', committee: 'Committee', sponsors: 'Sponsors', organisations: 'Organisations', media: 'Media' };
+const labels: Record<PermissionArea, string> = { 'care-pathways': 'Cares', events: 'Events', careers: 'Career Tracker', committee: 'Committee', sponsors: 'Sponsors', organisations: 'Organisations', media: 'Media' };
 
 export function DashboardContentMetrics({ rows, branch }: { rows: { area: PermissionArea; count?: number; href: string }[]; branch: string }) {
   const max = Math.max(1, ...rows.map(row => row.count ?? 0));

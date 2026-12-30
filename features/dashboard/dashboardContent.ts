@@ -9,7 +9,7 @@ export type DashboardContentCount = { area: PermissionArea; count?: number; stat
 /** Count live base documents, never their unpublished draft versions. */
 export async function loadDashboardContent(req: PayloadRequest, account: ApprovedAccount | undefined, context: DashboardContext): Promise<DashboardContentCount[]> {
   if (!req.user) return [];
-  return Promise.all(orderedAreas(account).filter(area => contentAreas.includes(area as ContentArea)).map(async area => {
+  return Promise.all(orderedAreas(account).filter((area): area is ContentArea => contentAreas.includes(area as ContentArea)).map(async area => {
     const clauses: Where[] = [];
     if (contentAreas.includes(area as ContentArea)) {
       const scopes = areaScopes(account, area as ContentArea, context.branch);

@@ -3,7 +3,7 @@ import {mayUseCalendar} from "@/features/mediaCalendar/policy";
 import type {CalendarUser} from "@/features/mediaCalendar/types";
 import { AdminLink as Link } from './AdminNavigationContext';
 import { Suspense, type ReactNode } from 'react';
-import { ArrowUpRight, ArrowRight, Building2, Briefcase, CalendarDays, Handshake, ImageIcon, Users, Globe, FilePenLine, ClipboardCheck } from 'lucide-react';
+import { HeartHandshake, ArrowUpRight, ArrowRight, Building2, Briefcase, CalendarDays, Handshake, ImageIcon, Users, Globe, FilePenLine, ClipboardCheck } from 'lucide-react';
 import type { PayloadRequest } from 'payload';
 import { mayManagePeople, mayEditArea, contentAreas, isWorkspaceEmail, type ApprovedAccount, type ContentArea, type PermissionArea } from '@/features/access/workspacePolicy';
 import { areaScopes, collectionLink, dashboardContext, orderedAreas, type DashboardContext } from '@/features/dashboard/teamDashboard';
@@ -18,6 +18,7 @@ import { DashboardContentMetrics } from './DashboardContentMetrics';
 import './dashboard.css';
 
 const tools = {
+  'care-pathways': { name: 'Cares', Icon: HeartHandshake, description: 'Student guides, helplines and communities', action: 'Add category' },
   careers: { name: 'Career Tracker', Icon: Briefcase, description: 'Opportunities and applications', action: 'Add opportunity' },
   events: { name: 'Events', Icon: CalendarDays, description: 'Events and public submissions', action: 'Create event' },
   committee: { name: 'Committee', Icon: Users, description: 'Members, roles and portraits', action: 'Add member' },
@@ -80,8 +81,8 @@ function ContentRow({ area, account, context }: { area: PermissionArea; account?
   const { name, Icon, description, action } = tools[area];
   const scoped = contentAreas.includes(area as ContentArea);
   const editable = !account || (scoped ? areaScopes(account, area as ContentArea, context.branch).length > 0 : mayEditArea(account, area));
-  const href = area === 'careers' ? '/admin/new-career-tracker' : collectionLink(area, scoped && context.branch !== 'all' ? { owningScope: { equals: context.branch } } : undefined);
-  const createHref = `/admin/collections/${area}/create${scoped && context.branch !== 'all' ? `?branch=${context.branch}` : ''}`;
+  const href = area === 'care-pathways' ? (editable ? '/admin/cares' : '/care') : area === 'careers' ? '/admin/new-career-tracker' : collectionLink(area, scoped && context.branch !== 'all' ? { owningScope: { equals: context.branch } } : undefined);
+  const createHref = area === 'care-pathways' ? '/admin/cares?resource=new-category' : `/admin/collections/${area}/create${scoped && context.branch !== 'all' ? `?branch=${context.branch}` : ''}`;
   return <div className="masca-dashboard__content-row"><span className="masca-dashboard__content-icon" data-area={area}><Icon size={21} aria-hidden="true" /></span><div className="masca-dashboard__content-label"><h3><Link href={href}>{name}</Link></h3><p>{description}</p></div><div className="masca-dashboard__row-actions"><Link className="masca-dashboard__manage" href={href}>{editable ? 'Manage' : 'Browse'}</Link>{editable && area !== 'careers' && <Link className="masca-dashboard__add" href={createHref}>{action}</Link>}</div></div>;
 }
 
@@ -92,7 +93,8 @@ export function DashboardContent({ account, context = dashboardContext(account),
   const isAdmin = !account || mayManagePeople(account);
   const published = publishedRows(account, content);
   const calendarVisible = showMediaCalendarInAdmin() && mayUseCalendar(account as CalendarUser, "view");
-  const sections = [{ title: 'Content', areas: areas.filter(area => contentAreas.includes(area as ContentArea)) }, { title: 'Resources', areas: areas.filter(area => !contentAreas.includes(area as ContentArea)) }];
+  const isContent = (area: PermissionArea) => area === 'care-pathways' || contentAreas.includes(area as ContentArea);
+  const sections = [{ title: 'Content', areas: areas.filter(isContent) }, { title: 'Resources', areas: areas.filter(area => !isContent(area)) }];
   return <DashboardTabs key={`${context.branch}:${view}`} initialView={view} branch={context.branch}
     metrics={<>{websiteInsights}{contentMetrics ?? <DashboardContentMetrics rows={published} branch={context.branch} />}</>}
     workspace={<>

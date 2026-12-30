@@ -19,9 +19,8 @@ export default function MascaCareSection() {
             <h2 className="title text-blue-600">If something&apos;s not right, we&apos;re here</h2>
           </header>
           
-          <p className="font-secondary text-blue-600 italic">“Reach out — no judgement, no paperwork, no problem too small.”</p>
-          <p className="text-gray-700">Whether it&apos;s visa worries, mental health, accommodation, or just needing a sambal fix on a hard week — your chapter has trained student leaders ready to listen and connect you to help.</p>
-          <Button href="/contact" className="self-start mt-4">Get Support <span>&rarr;</span></Button>
+          <p className="text-gray-700">Work out your weekly rent on a ringgit budget, find a GP who accepts your OSHC or meet other Malaysians near campus.</p>
+          <Button href="/care" className="self-start mt-4">Explore MASCA Cares <span>&rarr;</span></Button>
         </div>
 
         <div className="flex justify-center lg:order-1 lg:justify-start">
@@ -56,21 +55,11 @@ function MascaCareCard() {
       onBlur={() => tweenRef.current?.reverse()}
       className="relative isolate overflow-hidden flex flex-col justify-center w-full max-w-xl min-h-105 md:min-h-130 rounded-xl bg-blue-600 shadow-brand p-6 md:p-8 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-yellow-500"
     >
-      <span className="eyebrow text-yellow-500">masca care</span>
-      <p className="text-yellow-500 leading-none mt-2 text-7xl md:text-8xl font-black">1800 <br/> MASCA</p>
-      <span className="text-caption text-white mt-3">Confidential. Free. Staffed by trained MASCA student leaders.</span>
-
+      <span className="eyebrow text-yellow-500">Student support</span>
+      <p className="text-yellow-500 leading-none mt-2 text-7xl md:text-8xl font-black">MASCA <br/> Cares</p>
       <div className="border-t border-blue-100/20 my-6"></div>
-
-      <div className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-4">
-          <span className="eyebrow text-gray-300/50">email</span>
-          <span className="eyebrow text-white">cares@masca.org.au</span>
-          <span className="eyebrow text-gray-300/50">walk-in</span>
-          <span className="eyebrow text-white">Your nearest chapter office</span>
-          <span className="eyebrow text-gray-300/50">Emergency</span>
-          <span className="eyebrow text-white">000 first, then us</span>
-      </div>
-
+      <p className="text-white">Student guides, local communities and helplines</p>
+      <span className="eyebrow text-white mt-3">cares@masca.org.au</span>
       <span className="pointer-events-none absolute bottom-1 -right-6 w-48 md:w-64 opacity-40 -z-10">
         <Kita />
       </span>
