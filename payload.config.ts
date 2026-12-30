@@ -156,6 +156,7 @@ export default buildConfig({
         Icon: "/components/admin/MascaBrand#MascaIcon",
       },
       views: {
+        cares: {Component: "/components/admin/cares/CaresView#CaresView", path: "/cares", exact: true},
         careerTracker: {Component: "/components/admin/careerTracker/TrackerView#TrackerView", path: "/new-career-tracker", exact: true},
         mediaCalendar: {Component: "/components/admin/mediaCalendar/MediaCalendar#MediaCalendar", path: "/media-calendar", exact: true},
         dashboard: {

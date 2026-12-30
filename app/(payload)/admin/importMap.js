@@ -27,6 +27,7 @@ import { CommitteeSaveControl as CommitteeSaveControl_134396005f96c581663d9f2ff7
 import { CommitteeDraftControl as CommitteeDraftControl_134396005f96c581663d9f2ff7dee8de } from '../../../components/admin/CommitteeEditor'
 import { CommitteeUnpublishControl as CommitteeUnpublishControl_134396005f96c581663d9f2ff7dee8de } from '../../../components/admin/CommitteeEditor'
 import { CommitteeEditorView as CommitteeEditorView_134396005f96c581663d9f2ff7dee8de } from '../../../components/admin/CommitteeEditor'
+import { CommitteeList as CommitteeList_45567486d4c4de111cd11759bc9159b5 } from '../../../components/admin/CommitteeList'
 import { SponsorEditorHeader as SponsorEditorHeader_ee68ebb54eea085f9d8083407db3bdb1 } from '../../../components/admin/SponsorEditor'
 import { SponsorEditorFooter as SponsorEditorFooter_ee68ebb54eea085f9d8083407db3bdb1 } from '../../../components/admin/SponsorEditor'
 import { SponsorSaveControl as SponsorSaveControl_ee68ebb54eea085f9d8083407db3bdb1 } from '../../../components/admin/SponsorEditor'
@@ -41,7 +42,6 @@ import { EventReviewStatusCell as EventReviewStatusCell_332664cf88e7bd66848f8853
 import { EventReviewField as EventReviewField_5a421c0e67930f3c32456aa664ce8801 } from '../../../components/admin/EventReviewField'
 import { EventEditorFooter as EventEditorFooter_cc3f89cc91de38306fe76806fb36c1a8 } from '../../../components/admin/EventEditorFields'
 import { EventPublicationStatusCell as EventPublicationStatusCell_332664cf88e7bd66848f8853819758ec } from '../../../components/admin/EventStatusCell'
-import { CommitteeList as CommitteeList_45567486d4c4de111cd11759bc9159b5 } from '../../../components/admin/CommitteeList'
 import { EventListTools as EventListTools_4ba022488e422c6519ecbc907b2586d7 } from '../../../components/admin/EventListTools'
 import { EventPublishControl as EventPublishControl_29871d852b17835450d67512a99716cc } from '../../../components/admin/EventEditorView'
 import { EventSaveController as EventSaveController_7d433fad30eaf863695897f10da698e4 } from '../../../components/admin/EventSaveController'
@@ -56,6 +56,7 @@ import { LoginWelcome as LoginWelcome_a8cc6f5d2dc08727fd6734a3818ec46d } from '.
 import { AdminNavigationEnhancements as AdminNavigationEnhancements_2cf824608624f2d905c46bce1dbb1759 } from '../../../components/admin/AdminNavigationEnhancements'
 import { ImageUploadCompression as ImageUploadCompression_52256fb23a13326be6c2f32a1fd1e14f } from '../../../components/admin/ImageUploadCompression'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
+import { CaresView as CaresView_da4f2a0a636794d20e37fbdc84606905 } from '../../../components/admin/cares/CaresView'
 import { TrackerView as TrackerView_7e906ae4b3fc7d136830d538878f8d54 } from '../../../components/admin/careerTracker/TrackerView'
 import { MediaCalendar as MediaCalendar_a19d5cde59da8da8e3c41e65a240e08a } from '../../../components/admin/mediaCalendar/MediaCalendar'
 import { MascaDashboard as MascaDashboard_72c4387a9706020af1c627168ef507af } from '../../../components/admin/MascaDashboard'
@@ -92,6 +93,7 @@ export const importMap = {
   "/components/admin/CommitteeEditor#CommitteeDraftControl": CommitteeDraftControl_134396005f96c581663d9f2ff7dee8de,
   "/components/admin/CommitteeEditor#CommitteeUnpublishControl": CommitteeUnpublishControl_134396005f96c581663d9f2ff7dee8de,
   "/components/admin/CommitteeEditor#CommitteeEditorView": CommitteeEditorView_134396005f96c581663d9f2ff7dee8de,
+  "/components/admin/CommitteeList#CommitteeList": CommitteeList_45567486d4c4de111cd11759bc9159b5,
   "/components/admin/SponsorEditor#SponsorEditorHeader": SponsorEditorHeader_ee68ebb54eea085f9d8083407db3bdb1,
   "/components/admin/SponsorEditor#SponsorEditorFooter": SponsorEditorFooter_ee68ebb54eea085f9d8083407db3bdb1,
   "/components/admin/SponsorEditor#SponsorSaveControl": SponsorSaveControl_ee68ebb54eea085f9d8083407db3bdb1,
@@ -106,7 +108,6 @@ export const importMap = {
   "/components/admin/EventReviewField#EventReviewField": EventReviewField_5a421c0e67930f3c32456aa664ce8801,
   "/components/admin/EventEditorFields#EventEditorFooter": EventEditorFooter_cc3f89cc91de38306fe76806fb36c1a8,
   "/components/admin/EventStatusCell#EventPublicationStatusCell": EventPublicationStatusCell_332664cf88e7bd66848f8853819758ec,
-  "/components/admin/CommitteeList#CommitteeList": CommitteeList_45567486d4c4de111cd11759bc9159b5,
   "/components/admin/EventListTools#EventListTools": EventListTools_4ba022488e422c6519ecbc907b2586d7,
   "/components/admin/EventEditorView#EventPublishControl": EventPublishControl_29871d852b17835450d67512a99716cc,
   "/components/admin/EventSaveController#EventSaveController": EventSaveController_7d433fad30eaf863695897f10da698e4,
@@ -121,6 +122,7 @@ export const importMap = {
   "/components/admin/AdminNavigationEnhancements#AdminNavigationEnhancements": AdminNavigationEnhancements_2cf824608624f2d905c46bce1dbb1759,
   "/components/admin/ImageUploadCompression#ImageUploadCompression": ImageUploadCompression_52256fb23a13326be6c2f32a1fd1e14f,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
+  "/components/admin/cares/CaresView#CaresView": CaresView_da4f2a0a636794d20e37fbdc84606905,
   "/components/admin/careerTracker/TrackerView#TrackerView": TrackerView_7e906ae4b3fc7d136830d538878f8d54,
   "/components/admin/mediaCalendar/MediaCalendar#MediaCalendar": MediaCalendar_a19d5cde59da8da8e3c41e65a240e08a,
   "/components/admin/MascaDashboard#MascaDashboard": MascaDashboard_72c4387a9706020af1c627168ef507af,

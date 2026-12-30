@@ -16,6 +16,7 @@ if [ "${VERCEL_ENV:-}" != "production" ] && [ "${MEDIA_CALENDAR_ENABLED:-}" = "t
 fi
 if [ "${VERCEL_ENV:-}" = "preview" ] || [ "${VERCEL_ENV:-}" = "production" ]; then
   node --experimental-strip-types scripts/init-career-tracker.mts
+  node --experimental-strip-types scripts/init-cares.mts
 fi
 if [ "${MEDIA_CALENDAR_ENABLED:-}" = "true" ] && [ "${VERCEL_ENV:-}" != "production" ]; then
   node --experimental-strip-types scripts/init-calendar-preview.mts

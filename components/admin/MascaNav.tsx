@@ -7,7 +7,8 @@ import type {CalendarUser} from "@/features/mediaCalendar/types";
 import { NavToggler, useNav, useAuth } from "@payloadcms/ui";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
-import { BriefcaseBusiness, CalendarDays, Handshake, House, Images, Building2, Users, UserRound, PanelLeftClose, PanelLeftOpen, ShieldCheck, LogOut, type LucideIcon } from "lucide-react";
+import {mayEditArea, type ApprovedAccount} from "@/features/access/workspacePolicy";
+import { HeartHandshake, BriefcaseBusiness, CalendarDays, Handshake, House, Images, Building2, Users, UserRound, PanelLeftClose, PanelLeftOpen, ShieldCheck, LogOut, type LucideIcon } from "lucide-react";
 
 import { version } from "@/package.json";
 
@@ -17,6 +18,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const groups: { label: string; items: { slug: string; label: string; icon: LucideIcon; color: string; href?: string }[] }[] = [
   { label: "Content", items: [
+    { slug: "care-pathways", label: "Cares", icon: HeartHandshake, color: "#e79aa9", href: "/admin/cares" },
     { slug: "tracker", label: "Career Tracker", icon: BriefcaseBusiness, color: "#ffcc00", href: "/admin/new-career-tracker" },
     { slug: "events", label: "Events", icon: CalendarDays, color: "#ef476f" },
     { slug: "media-calendar", label: "Media calendar", icon: CalendarDays, color: "#b7b1eb", href: "/admin/media-calendar" },
@@ -61,7 +63,11 @@ export function MascaNav({ visibleEntities }: { visibleEntities: { collections: 
         <nav aria-label="CMS navigation" className="masca-nav__links">
           {<Link restoreContext href="/admin" aria-current={dashboard ? "page" : undefined} className="masca-nav__link"><span className="masca-nav__icon"><House size={18} /></span>Dashboard</Link>}
           {groups.map(group => {
-            const items = group.items.filter(item => item.slug === "media-calendar" ? showMediaCalendarInAdmin() && mayUseCalendar(user as unknown as CalendarUser, "view") : visibleEntities.collections.includes(item.slug === "tracker" ? "careers" : item.slug));
+            const items = group.items.filter(item => {
+              if (item.slug === "care-pathways") return mayEditArea(user as unknown as ApprovedAccount, "care-pathways");
+              if (item.slug === "media-calendar") return showMediaCalendarInAdmin() && mayUseCalendar(user as unknown as CalendarUser, "view");
+              return visibleEntities.collections.includes(item.slug === "tracker" ? "careers" : item.slug);
+            });
             return items.length ? <section key={group.label} aria-label={group.label}>
               <h2>{group.label}</h2>
               {items.map(({ slug, label, icon: Icon, color, href: destination }) => {

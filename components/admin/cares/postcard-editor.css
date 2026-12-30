@@ -1,0 +1,142 @@
+.cares-sandbox {
+  .grid.postcard-grid {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, max(260px, 30%)), 1fr)
+    );
+  }
+  .postcard-grid .tile {
+    align-items: stretch;
+  }
+  .postcard-grid strong {
+    font-size: 18px;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+  .postcard-thumbnail {
+    width: min(90%, 230px);
+    margin: 4px auto 18px;
+  }
+  .postcard-thumbnail span,
+  .postcard-sample div span {
+    font: inherit;
+    color: inherit;
+    display: inline;
+  }
+  .postcard-thumbnail svg,
+  .postcard-sample svg {
+    display: block;
+  }
+  .postcard-status:not(:empty) {
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  dialog.postcard-dialog {
+    width: min(850px, calc(100% - 24px));
+    max-height: calc(100dvh - 32px);
+    overscroll-behavior: contain;
+    background: var(--theme-elevation-0, white);
+    box-shadow: 0 16px 54px #10133026;
+  }
+  .postcard-dialog form {
+    padding: clamp(16px, 3vw, 30px);
+    padding-bottom: 0;
+  }
+  .postcard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .postcard-heading h2 {
+    margin: 0;
+    font-size: clamp(20px, 3vw, 24px);
+  }
+  .postcard-heading button {
+    border: 0;
+    padding: 8px;
+  }
+  .postcard-heading button:hover {
+    background: var(--theme-elevation-100, #f5f6fa);
+  }
+  .postcard-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+    gap: 28px;
+    margin-top: 20px;
+    align-items: center;
+  }
+  .postcard-fields :is(input, textarea) {
+    font-size: 15px;
+    font-weight: 400;
+    background: var(--theme-elevation-0, white);
+    border-color: var(--theme-elevation-250, #cccfd9);
+    color: inherit;
+  }
+  .postcard-fields textarea {
+    resize: vertical;
+  }
+  .postcard-fields :is(input, textarea):focus-visible {
+    outline: 2px solid #7575ca;
+    outline-offset: 1px;
+  }
+  .postcard-fields input:last-child {
+    text-overflow: ellipsis;
+  }
+  .postcard-fields p,
+  .postcard-heading span,
+  .postcard-dialog footer span {
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .postcard-fields p[role="alert"] {
+    color: var(--theme-error-650, #a12a30);
+  }
+  .postcard-sample {
+    background: #f9f9f7;
+    border-radius: 12px;
+    padding: 22px 14px 6px;
+  }
+  .postcard-sample article {
+    max-width: 330px;
+    margin: auto;
+  }
+  .postcard-sample article h3 span {
+    font: 500 13px/1.5 var(--font-sans, sans-serif);
+    color: #526075;
+  }
+  .postcard-sample h3 {
+    color: inherit;
+    margin-bottom: 0;
+  }
+  .postcard-sample article p {
+    color: #465163;
+  }
+  .postcard-sample article a {
+    color: inherit;
+    background: transparent;
+    cursor: default;
+  }
+  .postcard-dialog footer {
+    z-index: 1;
+    border-color: var(--theme-elevation-150, #e3e4e9);
+  }
+  .postcard-dialog footer span {
+    margin-right: auto;
+  }
+  @media (max-width: 700px) {
+    .postcard-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .postcard-fields :is(input, textarea) {
+      font-size: 16px;
+    }
+    .postcard-dialog footer span {
+      flex-basis: 100%;
+    }
+    .postcard-dialog footer {
+      padding: 12px 0;
+    }
+  }
+}

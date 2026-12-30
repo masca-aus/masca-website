@@ -25,7 +25,9 @@ export function areaScopes(account: ApprovedAccount | undefined, area: ContentAr
 export function orderedAreas(account?: ApprovedAccount): PermissionArea[] {
   const departments = account?.departments ?? [];
   const preferred = departments.includes('chairs') ? [] : departments.flatMap(department => priorities[department] ?? []);
-  return [...new Set([...preferred, ...standardAreas])].filter(area => !account || mayView(account, area));
+  const areas = [...new Set([...preferred, ...standardAreas])].filter(area => !account || mayView(account, area));
+  if (account && mayView(account, 'care-pathways')) areas.push('care-pathways');
+  return areas;
 }
 /** Encode the exact same Where used for counts, including arrays and nested conjunctions. */
 export function collectionLink(area: PermissionArea, where?: Where) {
