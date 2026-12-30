@@ -22,7 +22,8 @@ import {
   Ellipsis,
   FileText,
 } from "lucide-react";
-import { stateStamps, LandmarkArt } from "../(frontend)/care/StateCommunities";
+import PostcardEditor from "./PostcardEditor";
+import { resetPostcards } from "./postcards";
 import { useLibrary, path, match, type Entry } from "./library";
 import Editor from "./Editor";
 const sections = ["Resources", "Helplines", "Communities", "Page settings"];
@@ -297,7 +298,7 @@ export default function Board() {
                   : [
                       "Manage the guides students see on the Cares page.",
                       "Review support contacts and phone numbers.",
-                      "Select a state to preview its postcard and social links.",
+                      "Select a postcard to edit its welcome note and social links.",
                       "Edit the wording on the Cares page.",
                     ][index]}
             </p>
@@ -343,30 +344,7 @@ export default function Board() {
           </div>
         </div>
         {index === 2 ? (
-          <div className="grid">
-            {stateStamps.map((s) => (
-              <a
-                className="tile"
-                key={s.code}
-                target="_blank"
-                rel="noreferrer"
-                href={
-                  "/care?editor=communities&state=" + s.code + "#communities"
-                }
-              >
-                <div className="art">
-                  <LandmarkArt stamp={s} />
-                </div>
-                <h2>{s.name}</h2>
-                <p>
-                  {s.whatsappUrl ? "Instagram · WhatsApp" : "Instagram only"}
-                </p>
-                <footer>
-                  Edit postcard <ArrowUpRight size={16} />
-                </footer>
-              </a>
-            ))}
-          </div>
+          <PostcardEditor />
         ) : (
           <>
             <label className="search">
@@ -558,7 +536,7 @@ export default function Board() {
               ) &&
               reset()
             ) {
-              localStorage.removeItem("cares-cards");
+              resetPostcards();
               go("resources");
             }
           }}

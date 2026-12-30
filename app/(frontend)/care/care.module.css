@@ -436,7 +436,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.7rem clamp(1.5rem, 3.4vw, 3.8rem);
 }
-.stamps article {
+.postcard {
   display: flex;
   flex-direction: column;
   padding-inline: 0.65rem;
@@ -513,16 +513,16 @@
     serif;
   letter-spacing: 0.5px;
 }
-.stamps :global(.drawing) {
+.print :global(.drawing) {
   width: 100%;
   aspect-ratio: 300/168;
   filter: saturate(0.55);
   mix-blend-mode: multiply;
 }
-.stamps :global(.tram) {
+.print :global(.tram) {
   transform: translate(410px, 187px);
 }
-.stamps h3 {
+.postcard h3 {
   margin-top: 1.55rem;
   font:
     600 clamp(1.28rem, 1.6vw, 1.5rem)/1.22 Georgia,
@@ -534,12 +534,13 @@
   gap: 0.3rem;
   flex-wrap: wrap;
 }
-.stamps h3 span {
+.postcard h3 span {
   font: 500 0.82rem/1.5 var(--font-sans, sans-serif);
   letter-spacing: 0;
   color: #526075;
 }
-.stamps p {
+.postcard p {
+  overflow-wrap: anywhere;
   font-size: 0.88rem;
   line-height: 1.55;
   margin: 0.55rem 0 1rem;
@@ -592,11 +593,11 @@
   .print {
     transition: transform 0.25s ease-out;
   }
-  .stamps article:focus-within .print {
+  .postcard:focus-within .print {
     transform: rotate(0);
   }
   @media (hover: hover) {
-    .stamps article:hover .print {
+    .postcard:hover .print {
       transform: translateY(-3px);
     }
   }
