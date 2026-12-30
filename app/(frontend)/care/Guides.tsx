@@ -14,10 +14,12 @@ import { carePathwayIcon } from "@/features/care/carePathwayIcons";
 import type { PublicCarePage } from "@/features/care/publicCarePage";
 import type { PublicCarePathway } from "./CarePathways";
 import CarePathways from "./CarePathways";
+import { scrollBehavior } from "./scrollBehavior";
 import "./guides.css";
 
 function SearchBox({ data }: { data: Entry[] }) {
   const [q, set] = useState("");
+  const [focused, setFocused] = useState(false);
   const query = q.trim().toLowerCase();
   const parents = new Map(data.map((e) => [e.id, e]));
   const hits = data.filter((a) => {
@@ -33,34 +35,52 @@ function SearchBox({ data }: { data: Entry[] }) {
     );
   });
   return (
-    <div className="guide-search">
+    <div
+      className="guide-search"
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget))
+          setFocused(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          set("");
+          event.currentTarget.querySelector("input")?.focus();
+        }
+      }}
+    >
       <label>
         <Search size={19} />
         <input
           type="search"
           aria-label="Search guides"
-          placeholder="Search guides, e.g. OSHC, sambal or rent"
+          placeholder="Search guides, e.g. sambal"
           value={q}
           onChange={(e) => set(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") set("");
-          }}
         />
       </label>
-      {q.trim() && (
-        <div>
-          {hits.length ? (
-            hits.map((a) => (
-              <a key={a.id} href={path(a.id)}>
-                {a.title}
-                <ArrowRight size={15} />
-              </a>
-            ))
-          ) : (
-            <p>No guides found. Try another word.</p>
-          )}
-        </div>
-      )}
+      <div
+        className="guide-results"
+        // Safari blurs the search field before it dispatches the link click.
+        // Keep focus here until navigation so the results stay interactive.
+        onMouseDown={(event) => {
+          if (event.button === 0) event.preventDefault();
+        }}
+        inert={!focused || !query}
+        aria-label="Matching guides"
+        role="region"
+      >
+        {hits.length ? (
+          hits.map((a) => (
+            <Link key={a.id} href={path(a.id)}>
+              {a.title}
+              <ArrowRight size={15} />
+            </Link>
+          ))
+        ) : (
+          <p>No guides found. Try another word.</p>
+        )}
+      </div>
     </div>
   );
 }
@@ -129,14 +149,15 @@ export function Reader({ id, rows: data }: { id: string; rows: Entry[] }) {
     [scrolled, scroll] = useState(false);
   useEffect(() => {
     const check = () => scroll(window.scrollY > 450);
-    window.addEventListener("scroll", check);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
     return () => window.removeEventListener("scroll", check);
   }, []);
   if (!item || !topic || !category)
     return <Link href="/care">Back to Cares</Link>;
   const related = articles.filter((e) => e.parent === topic.id && e.id !== id);
   return (
-    <main id="main" className="guide-area">
+    <main id="main" tabIndex={-1} className="guide-area">
       <div className="guide-line">
         <Link href="/care#choose-a-path">
           <ArrowLeft size={16} />
@@ -146,62 +167,65 @@ export function Reader({ id, rows: data }: { id: string; rows: Entry[] }) {
       <button
         className="guide-toggle"
         aria-expanded={menu}
+        aria-controls="guide-topics"
         onClick={() => toggle(!menu)}
       >
         Browse topics <ChevronDown size={17} />
       </button>
       <div className="guide-columns">
-        <aside data-open={menu}>
-          <SearchBox data={data} />
-          {data
-            .filter((e) => e.kind === "Category")
-            .map((c) => (
-              <details key={c.id} open={c.id === category.id}>
-                <summary>
-                  {c.title}
-                  <ChevronDown size={16} />
-                </summary>
-                {topics
-                  .filter((t) => t.parent === c.id)
-                  .map((t) => {
-                    const choices = articles.filter((a) => a.parent === t.id);
-                    if (!choices.length) return null;
-                    return (
-                      <div key={t.id}>
-                        <a
-                          aria-current={
-                            t.id === topic.id ? "location" : undefined
-                          }
-                          href={path(
-                            choices.length === 1 ? choices[0].id : t.id,
-                          )}
-                        >
-                          {t.title}
-                        </a>
-                        {t.id === topic.id &&
-                          choices.length > 1 &&
-                          choices.map((a) => (
-                            <a
-                              className="guide-sub"
-                              aria-current={a.id === id ? "page" : undefined}
-                              key={a.id}
-                              href={path(a.id)}
-                            >
-                              {a.title}
-                            </a>
-                          ))}
-                      </div>
-                    );
-                  })}
-              </details>
-            ))}
+        <aside id="guide-topics" data-open={menu}>
+          <div className="guide-menu">
+            <SearchBox data={data} />
+            {data
+              .filter((e) => e.kind === "Category")
+              .map((c) => (
+                <details key={c.id} open={c.id === category.id}>
+                  <summary>
+                    {c.title}
+                    <ChevronDown size={16} />
+                  </summary>
+                  {topics
+                    .filter((t) => t.parent === c.id)
+                    .map((t) => {
+                      const choices = articles.filter((a) => a.parent === t.id);
+                      if (!choices.length) return null;
+                      return (
+                        <div key={t.id}>
+                          <Link
+                            aria-current={
+                              t.id === topic.id ? "location" : undefined
+                            }
+                            href={path(
+                              choices.length === 1 ? choices[0].id : t.id,
+                            )}
+                          >
+                            {t.title}
+                          </Link>
+                          {t.id === topic.id &&
+                            choices.length > 1 &&
+                            choices.map((a) => (
+                              <Link
+                                className="guide-sub"
+                                aria-current={a.id === id ? "page" : undefined}
+                                key={a.id}
+                                href={path(a.id)}
+                              >
+                                {a.title}
+                              </Link>
+                            ))}
+                        </div>
+                      );
+                    })}
+                </details>
+              ))}
+          </div>
         </aside>
-        <article>
+        <article key={item.id}>
           <nav aria-label="Breadcrumb">
-            <a href={"/care#path-" + (slug(category.title) || category.id)}>
+            <Link href={"/care#path-" + (slug(category.title) || category.id)}>
               {category.title}
-            </a>{" "}
-            / <a href={path(topic.id)}>{topic.title}</a>
+            </Link>{" "}
+            / <Link href={path(topic.id)}>{topic.title}</Link>
           </nav>
           <h1>{item.title}</h1>
 
@@ -217,10 +241,10 @@ export function Reader({ id, rows: data }: { id: string; rows: Entry[] }) {
             <section>
               <h2>{item.kind === "Topic" ? "Guides" : "Related guides"}</h2>
               {related.map((a) => (
-                <a className="guide-link" href={path(a.id)} key={a.id}>
+                <Link className="guide-link" href={path(a.id)} key={a.id}>
                   {a.title}
                   <ArrowRight size={18} />
-                </a>
+                </Link>
               ))}
             </section>
           )}
@@ -229,15 +253,17 @@ export function Reader({ id, rows: data }: { id: string; rows: Entry[] }) {
           </a>
         </article>
       </div>
-      {scrolled && (
-        <button
-          className="guide-top"
-          aria-label="Back to top"
-          onClick={() => window.scrollTo(0, 0)}
-        >
-          <ArrowUp size={19} />
-        </button>
-      )}
+      <button
+        className="guide-top"
+        inert={!scrolled}
+        aria-label="Back to top"
+        onClick={() => {
+          document.getElementById("main")?.focus({ preventScroll: true });
+          window.scrollTo({ top: 0, behavior: scrollBehavior() });
+        }}
+      >
+        <ArrowUp size={19} aria-hidden />
+      </button>
     </main>
   );
 }

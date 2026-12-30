@@ -1,4 +1,5 @@
 .page {
+  --care-ease: cubic-bezier(0.22, 1, 0.36, 1);
   background: white;
   color: var(--color-blue-600);
   overflow-wrap: anywhere;
@@ -25,6 +26,7 @@
   margin: 1.1rem 0;
 }
 .lead h1 span {
+  display: inline-block;
   letter-spacing: 0;
 }
 .lead p {
@@ -32,6 +34,46 @@
   max-width: 61ch;
   color: #e0e1fa;
   margin-bottom: 1.5rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 0.6rem;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  min-height: 46px;
+  border: 1px solid #ffffffa3;
+}
+.actions a:first-child {
+  color: #01004c;
+  background: #ffcc00;
+  border-color: transparent;
+  box-shadow: 0 3px 14px #ffcc0026;
+}
+.actions a:first-child:hover {
+  background: #ffda44;
+}
+.actions a:last-child:hover {
+  background: #ffffff17;
+}
+.page :is(a, button, summary):focus-visible {
+  outline: 3px solid #484ac3;
+  outline-offset: 3px;
+}
+.actions a:focus-visible,
+.closing a:focus-visible {
+  outline-color: white;
+}
+.page :is(.contacts, .section):focus {
+  outline: none;
 }
 .art {
   position: relative;
@@ -186,10 +228,13 @@
 .grid {
   display: grid;
   grid-auto-flow: row dense;
-  gap: 1rem;
-  margin-top: 2rem;
+  --spacing-y: 1rem;
+  column-gap: 1rem;
+  margin-top: 1rem;
+  overflow-anchor: none;
 }
 .card {
+  margin-top: var(--spacing-y);
   display: grid;
   grid-template-columns: auto 1fr auto;
   grid-template-rows: auto 1fr auto;
@@ -258,8 +303,26 @@
 .card[aria-expanded="true"] .chevron {
   transform: rotate(180deg);
 }
-.topics {
+/* A folded row takes no space, even in the two- and four-column layouts.
+   Its links are inert as soon as closing begins. */
+.panel {
   grid-column: 1/-1;
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.panel > div {
+  min-height: 0;
+  overflow: clip;
+}
+.panel[inert] {
+  grid-template-rows: 0fr;
+}
+.panel[inert] .topics {
+  opacity: 0;
+  visibility: hidden;
+}
+.topics {
+  margin-top: var(--spacing-y);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   border-radius: 1rem;
@@ -290,9 +353,8 @@
   color: var(--color-blue-600);
 }
 @media (hover: hover) {
-  .card:hover,
+  .card[aria-expanded="false"]:hover,
   .topics > a:hover {
-    transform: translateY(-2px);
     border-color: #7779b3;
     box-shadow: 0 6px 16px #01006610;
   }
@@ -355,8 +417,9 @@
     grid-column: 1/-1;
   }
   .grid {
-    gap: 0.7rem;
-    margin-top: 1.4rem;
+    column-gap: 0.7rem;
+    --spacing-y: 0.7rem;
+    margin-top: 0.7rem;
   }
   .card {
     padding: 1rem;
@@ -379,27 +442,6 @@
   }
   .topics > a {
     padding: 0.85rem;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .card,
-  .chevron,
-  .topics > a {
-    transition:
-      background 0.18s,
-      transform 0.18s,
-      border-color 0.18s,
-      box-shadow 0.18s;
-  }
-  .topics,
-  .art svg {
-    animation: appear 0.23s ease-out;
-  }
-}
-@keyframes appear {
-  from {
-    opacity: 0.25;
-    transform: translateY(-5px);
   }
 }
 
@@ -589,16 +631,174 @@
     gap: 0.25rem;
   }
 }
+
+/* Keep the emergency strip and all controls available throughout the entrance. */
 @media (prefers-reduced-motion: no-preference) {
-  .print {
-    transition: transform 0.25s ease-out;
+  .lead > div:first-child {
+    animation: arrive 460ms var(--care-ease) backwards;
   }
-  .postcard:focus-within .print {
-    transform: rotate(0);
+  .lead h1 span {
+    animation: brush 480ms 100ms var(--care-ease) backwards;
   }
-  @media (hover: hover) {
-    .postcard:hover .print {
-      transform: translateY(-3px);
+  .art div {
+    animation: arrive 570ms var(--care-ease) backwards;
+  }
+  .art img {
+    animation: rise 510ms 70ms var(--care-ease) backwards;
+  }
+  .art img:nth-child(2) {
+    animation-delay: 115ms;
+  }
+  .art img:nth-child(3) {
+    animation-delay: 155ms;
+  }
+  .art svg path:first-child {
+    stroke-dasharray: 1;
+    animation: trace 440ms 290ms ease-out backwards;
+  }
+  .art svg path:not(:first-child) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sparkle 390ms 310ms var(--care-ease) backwards;
+  }
+  .actions a,
+  .card,
+  .topics a,
+  .call,
+  .save,
+  .socials a,
+  .closing a {
+    transition:
+      transform 240ms var(--care-ease),
+      color 180ms,
+      background-color 180ms,
+      border-color 180ms,
+      box-shadow 220ms,
+      filter 180ms;
+  }
+  .actions svg,
+  .symbol,
+  .chevron,
+  .topics a svg,
+  .save svg,
+  .socials svg,
+  .help summary svg,
+  .closing svg {
+    transition: transform 280ms var(--care-ease);
+  }
+  .actions a:active,
+  .topics a:active,
+  .card:active,
+  .save:active,
+  .call:active {
+    transform: scale(0.985);
+    transition-duration: 85ms;
+  }
+  .panel {
+    transition: grid-template-rows 310ms cubic-bezier(0.25, 0.8, 0.3, 1);
+  }
+  .topics {
+    transition:
+      opacity 185ms 70ms ease-out,
+      transform 260ms 50ms var(--care-ease);
+  }
+  .panel[inert] .topics {
+    transform: translateY(-7px);
+    transition:
+      opacity 105ms,
+      transform 170ms ease,
+      visibility 0s 120ms;
+  }
+  .stamps .print {
+    transition: transform 410ms var(--care-ease);
+  }
+  .stamps .postcard:focus-within .print {
+    transform: translateY(-3px) rotate(0);
+  }
+  .stamps .postcard[data-pending] .postmark {
+    opacity: 0;
+  }
+  .stamps .postcard[data-arrived] .postmark {
+    animation: stamp 340ms 145ms var(--care-ease) backwards;
+  }
+  .stamps .postcard[data-arrived] {
+    animation: arrive 470ms var(--care-ease) backwards;
+  }
+  .stamps .postcard[data-arrived]:nth-child(3n + 2) {
+    animation-delay: 45ms;
+  }
+  .stamps .postcard[data-arrived]:nth-child(3n) {
+    animation-delay: 90ms;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .stamps .postcard:hover .print {
+      transform: translateY(-4px) rotate(0);
     }
+    .actions a:hover:not(:active),
+    .card[aria-expanded="false"]:hover:not(:active),
+    .topics a:hover:not(:active),
+    .call:hover:not(:active),
+    .save:hover:not(:active) {
+      transform: translateY(-2px);
+    }
+    .card:hover .symbol {
+      transform: scale(1.045);
+    }
+    .topics a:hover svg {
+      transform: translateX(3px);
+    }
+    .actions a:hover svg,
+    .help summary:hover svg {
+      transform: translateY(2px);
+    }
+    .save:hover svg,
+    .socials a:hover svg,
+    .closing a:hover svg {
+      transform: translateY(-2px);
+    }
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.65;
+    transform: translateY(10px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0.55;
+    transform: translateY(16px);
+  }
+}
+@keyframes brush {
+  from {
+    clip-path: inset(-15% 100% -15% -10%);
+  }
+  to {
+    clip-path: inset(-15% -10% -15% -10%);
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sparkle {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-18deg) scale(1.2);
+  }
+  55% {
+    opacity: 0.42;
+    transform: rotate(-13deg) scale(0.97);
   }
 }

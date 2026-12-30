@@ -7,11 +7,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
 import styles from "./care.module.css";
-import Button from "@/components/Button";
 import { carePage, dialable } from "@/features/care/publicCarePage";
 import { pageMetadata } from "@/utils/seo";
 import CareHelplines from "./CareHelplines";
-import FindNextStepButton from "./FindNextStepButton";
+import CareHeroActions from "./CareHeroActions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata({
@@ -43,12 +42,11 @@ export default async function MascaCaresPage() {
               )}
             </h1>
             <p>{hero.intro}</p>
-            <div className="flex flex-wrap gap-3">
-              <FindNextStepButton label={hero.primaryButtonLabel} />
-              <Button href={hero.secondaryButtonUrl} variant="outlineLight">
-                {hero.secondaryButtonLabel}
-              </Button>
-            </div>
+            <CareHeroActions
+              primary={hero.primaryButtonLabel}
+              secondary={hero.secondaryButtonLabel}
+              secondaryUrl={hero.secondaryButtonUrl}
+            />
           </div>
           <div className={styles.art} aria-hidden="true">
             <div>
@@ -72,7 +70,13 @@ export default async function MascaCaresPage() {
               <path
                 stroke="white"
                 strokeWidth="4"
-                d="M214 51C172 28 201 1 214 25C234 -5 256 26 214 51Z M38 106l-18 -5m29 -8L37 76m28 9 -2 -16M381 101l18 -14m-13 26 25 -4"
+                pathLength="1"
+                d="M214 51C172 28 201 1 214 25C234 -5 256 26 214 51Z"
+              />
+              <path
+                stroke="white"
+                strokeWidth="4"
+                d="M38 106l-18 -5m29 -8L37 76m28 9 -2 -16M381 101l18 -14m-13 26 25 -4"
               />
               <path
                 fill="#fc0"
@@ -95,7 +99,7 @@ export default async function MascaCaresPage() {
       )}
       <Directory rows={rows} intro={page.pathwaysIntro} />
       <Communities cards={cards} intro={page.statesIntro} />
-      <div id="helplines" className={styles.contacts}>
+      <div id="helplines" tabIndex={-1} className={styles.contacts}>
         <CareHelplines
           intro={page.helplinesIntro}
           helplines={page.helplines}
@@ -105,7 +109,7 @@ export default async function MascaCaresPage() {
       <section
         id="quick-support"
         aria-labelledby="quick-support-heading"
-        className="bg-blue-50"
+        className={`bg-blue-50 ${styles.closing}`}
       >
         <div className="container pb-14">
           <div className="rounded-2xl bg-blue-600 px-6 py-10 text-center">
